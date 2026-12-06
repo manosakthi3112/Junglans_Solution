@@ -61,83 +61,24 @@ export default function EnterpriseAiPage() {
             "addressRegion": "Tamil Nadu",
             "addressCountry": "IN"
           }
-        },
-        "areaServed": [
-          { "@type": "Country", "name": "India" },
-          { "@type": "Country", "name": "United States" },
-          { "@type": "Country", "name": "United Kingdom" },
-          { "@type": "Country", "name": "Germany" },
-          { "@type": "Country", "name": "Singapore" }
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Enterprise AI Portfolio",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Air-Gapped Private LLM Deployments"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Enterprise Multi-Agent Workflow Orchestration"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Private Document Vaults & Sovereign RAG"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Cryptographic Audit Trail Logging (@junglans/trail)"
-              }
-            }
-          ]
         }
       },
       {
         "@type": "BreadcrumbList",
         "@id": `${SITE_URL}/enterprise-ai#breadcrumbs`,
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${SITE_URL}/`
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": `${SITE_URL}/#capabilities`
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Enterprise AI",
-            "item": `${SITE_URL}/enterprise-ai`
-          }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
+          { "@type": "ListItem", "position": 2, "name": "Solutions", "item": `${SITE_URL}/#capabilities` },
+          { "@type": "ListItem", "position": 3, "name": "Enterprise AI", "item": `${SITE_URL}/enterprise-ai` }
         ]
       },
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/enterprise-ai#faq`,
-        "mainEntity": faqs.map(faq => ({
+        "mainEntity": faqs.map((faq) => ({
           "@type": "Question",
           "name": faq.q,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.a
-          }
+          "acceptedAnswer": { "@type": "Answer", "text": faq.a }
         }))
       }
     ]
@@ -153,29 +94,27 @@ export default function EnterpriseAiPage() {
         jsonLd={jsonLd}
       />
 
-      {/* Breadcrumb Navigation */}
       <div className="bg-[#F8FAFC] border-b border-[#A7F3D0]/50 py-3 px-4 sm:px-6 md:px-12">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-mono text-slate-500">
           <Link to="/" className="hover:text-[#10B981] transition">Home</Link>
           <span>/</span>
-          <span className="text-slate-400">Services</span>
+          <span>Solutions</span>
           <span>/</span>
-          <span className="text-[#059669] font-bold">Enterprise AI</span>
+          <span className="text-[#059669] font-medium">Enterprise AI</span>
         </div>
       </div>
 
-      {/* Hero Section */}
-      <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 md:px-12 overflow-hidden bg-gradient-to-b from-[#ECFDF5]/50 via-white to-white">
+      <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 md:px-12 overflow-hidden bg-gradient-to-b from-[#ECFDF5]/60 via-white to-white">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] text-xs font-mono uppercase tracking-wider font-semibold mb-6 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] text-xs font-mono uppercase tracking-wider font-medium mb-6">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
             MISSION-CRITICAL CORPORATE INTELLIGENCE
           </div>
 
-          <h1 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-[#08090c] tracking-tight max-w-4xl mx-auto leading-tight sm:leading-none mb-6">
+          <h1 className="font-heading font-normal text-4xl sm:text-6xl md:text-[64px] text-[#08090c] tracking-[-0.025em] max-w-4xl mx-auto leading-[1.06] mb-6">
             Enterprise AI Solutions: <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-[#059669] via-[#10B981] to-[#047857] bg-clip-text text-transparent">
-              Sovereign, Air-Gapped & Auditable
+            <span className="text-[#059669] italic">
+              Sovereign, Air-Gapped &amp; Auditable
             </span>
           </h1>
 
@@ -183,60 +122,58 @@ export default function EnterpriseAiPage() {
             Empower your organization with custom enterprise artificial intelligence engineered for air-gapped security, zero external telemetry, and absolute intellectual property containment.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 font-mono text-xs">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 font-body text-sm">
             <Link
               to="/contact"
-              className="w-full sm:w-auto bg-[#10B981] hover:bg-[#059669] text-white px-8 py-4 rounded-xl font-bold transition shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm"
+              className="w-full sm:w-auto bg-[#10B981] hover:bg-[#059669] text-white px-7 py-3.5 rounded-lg font-medium transition flex items-center justify-center gap-2"
             >
               <span>Request Enterprise Briefing</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </Link>
 
             <a
-              href="/#enterprise"
-              className="w-full sm:w-auto bg-[#F8FAFC] hover:bg-[#ECFDF5] text-slate-700 hover:text-[#059669] border border-[#A7F3D0] px-8 py-4 rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm"
+              href="/#request-solution"
+              className="w-full sm:w-auto bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#059669] border border-[#A7F3D0] px-7 py-3.5 rounded-lg font-medium transition flex items-center justify-center gap-2"
             >
-              <span>Explore Enterprise Architecture</span>
+              <span>Request Custom Deployment</span>
             </a>
           </div>
 
-          {/* Key Enterprise Guarantees Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto mt-14">
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-5 text-left shadow-sm">
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#059669]">Air-Gapped</div>
-              <div className="font-heading font-semibold text-xs text-slate-800 mt-1">Total Isolation</div>
+            <div className="bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl p-5 text-left">
+              <div className="font-heading font-normal text-2xl sm:text-3xl text-[#059669]">Air-Gapped</div>
+              <div className="font-body font-medium text-xs text-[#08090c] mt-1">Total Isolation</div>
               <div className="font-body text-[11px] text-slate-500 mt-0.5">Runs without public internet access</div>
             </div>
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-5 text-left shadow-sm">
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#059669]">Zero Data Leak</div>
-              <div className="font-heading font-semibold text-xs text-slate-800 mt-1">IP Protection</div>
+            <div className="bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl p-5 text-left">
+              <div className="font-heading font-normal text-2xl sm:text-3xl text-[#059669]">Zero Leak</div>
+              <div className="font-body font-medium text-xs text-[#08090c] mt-1">IP Protection</div>
               <div className="font-body text-[11px] text-slate-500 mt-0.5">No vendor retention or AI retraining</div>
             </div>
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-5 text-left shadow-sm">
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#059669]">WAL Traced</div>
-              <div className="font-heading font-semibold text-xs text-slate-800 mt-1">Cryptographic Audit</div>
+            <div className="bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl p-5 text-left">
+              <div className="font-heading font-normal text-2xl sm:text-3xl text-[#059669]">WAL Traced</div>
+              <div className="font-body font-medium text-xs text-[#08090c] mt-1">Cryptographic Audit</div>
               <div className="font-body text-[11px] text-slate-500 mt-0.5">Immutable local SQLite event trails</div>
             </div>
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-5 text-left shadow-sm">
-              <div className="font-mono text-2xl sm:text-3xl font-bold text-[#059669]">Fixed Cost</div>
-              <div className="font-heading font-semibold text-xs text-slate-800 mt-1">Predictable Budget</div>
+            <div className="bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl p-5 text-left">
+              <div className="font-heading font-normal text-2xl sm:text-3xl text-[#059669]">Fixed Cost</div>
+              <div className="font-body font-medium text-xs text-[#08090c] mt-1">Predictable Budget</div>
               <div className="font-body text-[11px] text-slate-500 mt-0.5">Zero surprise per-token cloud bills</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Enterprise Pillars Grid */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-white border-t border-[#A7F3D0]/50">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-[#F4FBF7] border-t border-[#A7F3D0]/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#059669] font-bold mb-2">
+            <div className="font-mono text-xs uppercase tracking-widest text-[#059669] font-medium mb-2">
               ENTERPRISE PILLARS
             </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-[#08090c]">
+            <h2 className="font-heading font-normal text-3xl sm:text-5xl text-[#08090c]">
               Architected for High-Assurance Workloads
             </h2>
             <p className="font-body text-sm sm:text-base text-slate-600 mt-3">
@@ -245,126 +182,70 @@ export default function EnterpriseAiPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Pillar 1 */}
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-7 hover:shadow-md hover:border-[#10B981] transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] mb-5 group-hover:scale-105 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                </svg>
+            {[
+              {
+                title: 'Sovereign Model Infrastructure',
+                desc: 'Self-hosted model deployments on private bare-metal clusters, AWS GovCloud, or on-premise workstations. Optimized with vLLM, flash-attention, and dynamic batching for peak multi-user throughput.',
+                tag: 'Zero Cloud Vendor Lock-In'
+              },
+              {
+                title: 'Multi-Agent Workflow Automation',
+                desc: 'Deploy autonomous agent networks orchestrating complex internal workflows: contract analysis, financial reconciliations, DevOps incident triage, and automated code review with human-in-the-loop safeguards.',
+                tag: 'Powered by PyPI: jung'
+              },
+              {
+                title: 'Private Enterprise Document Vaults',
+                desc: 'Secure retrieval-augmented generation (RAG) across millions of internal patents, clinical trials, internal wikis, and ERP records. Zero external API leaks with air-gapped vector stores.',
+                tag: 'Hybrid Dense & Sparse Search'
+              },
+              {
+                title: 'Compliance & Zero-Telemetry Architecture',
+                desc: 'Designed to meet strict regulatory expectations (GDPR, HIPAA, and air-gapped standards). Software contains zero tracking scripts, no phone-home mechanisms, and zero hidden analytical beacons.',
+                tag: 'Verifiable Open Source Codebase'
+              },
+              {
+                title: 'Immutable Local Event Auditing',
+                desc: 'Every prompt, model generation, agent step, and authorization decision is persisted immediately to high-speed SQLite Write-Ahead Logs via @junglans/trail.',
+                tag: 'npm: @junglans/trail-server'
+              },
+              {
+                title: 'Continuous Fine-Tuning & Quantization',
+                desc: 'We fine-tune open-weights models (using LoRA, QLoRA, and DPO) directly on your enterprise vocabulary, terminology, and workflows, optimizing them for maximum accuracy and minimal inference latency.',
+                tag: 'Custom Domain Adaptation'
+              }
+            ].map((p, i) => (
+              <div
+                key={i}
+                className="bg-white border border-[#A7F3D0] rounded-xl p-7 hover:border-[#10B981] hover:shadow-md transition group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-10 h-10 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] font-mono text-xs font-medium mb-5">
+                    0{i + 1}
+                  </div>
+                  <h3 className="font-body font-medium text-lg text-[#08090c] mb-2 group-hover:text-[#059669] transition">
+                    {p.title}
+                  </h3>
+                  <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    {p.desc}
+                  </p>
+                </div>
+                <div className="font-mono text-[11px] text-[#059669] font-medium pt-3 border-t border-slate-100">
+                  {p.tag}
+                </div>
               </div>
-              <h3 className="font-heading font-bold text-lg text-[#08090c] mb-2 group-hover:text-[#059669] transition">
-                Sovereign Model Infrastructure
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                Self-hosted model deployments on private bare-metal clusters, AWS GovCloud, or on-premise workstations. Optimized with vLLM, flash-attention, and dynamic batching for peak multi-user throughput.
-              </p>
-              <div className="font-mono text-[11px] text-[#059669] font-semibold">Zero Cloud Vendor Lock-In</div>
-            </div>
-
-            {/* Pillar 2 */}
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-7 hover:shadow-md hover:border-[#10B981] transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] mb-5 group-hover:scale-105 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <h3 className="font-heading font-bold text-lg text-[#08090c] mb-2 group-hover:text-[#059669] transition">
-                Multi-Agent Workflow Automation
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                Deploy autonomous agent networks orchestrating complex internal workflows: contract analysis, financial reconciliations, DevOps incident triage, and automated code review with human-in-the-loop safeguards.
-              </p>
-              <div className="font-mono text-[11px] text-[#059669] font-semibold">Powered by PyPI: jung</div>
-            </div>
-
-            {/* Pillar 3 */}
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-7 hover:shadow-md hover:border-[#10B981] transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] mb-5 group-hover:scale-105 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                  <polyline points="10 9 9 9 8 9"></polyline>
-                </svg>
-              </div>
-              <h3 className="font-heading font-bold text-lg text-[#08090c] mb-2 group-hover:text-[#059669] transition">
-                Private Enterprise Document Vaults
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                Secure retrieval-augmented generation (RAG) across millions of internal patents, clinical trials, internal wikis, and ERP records. Zero external API leaks with air-gapped vector stores.
-              </p>
-              <div className="font-mono text-[11px] text-[#059669] font-semibold">Hybrid Dense & Sparse Search</div>
-            </div>
-
-            {/* Pillar 4 */}
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-7 hover:shadow-md hover:border-[#10B981] transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] mb-5 group-hover:scale-105 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-              </div>
-              <h3 className="font-heading font-bold text-lg text-[#08090c] mb-2 group-hover:text-[#059669] transition">
-                Compliance & Zero-Telemetry Architecture
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                Designed to meet strict regulatory expectations (GDPR, HIPAA, and air-gapped standards). Software contains zero tracking scripts, no phone-home mechanisms, and zero hidden analytical beacons.
-              </p>
-              <div className="font-mono text-[11px] text-[#059669] font-semibold">Verifiable Open Source Codebase</div>
-            </div>
-
-            {/* Pillar 5 */}
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-7 hover:shadow-md hover:border-[#10B981] transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] mb-5 group-hover:scale-105 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </div>
-              <h3 className="font-heading font-bold text-lg text-[#08090c] mb-2 group-hover:text-[#059669] transition">
-                Immutable Local Event Auditing
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                Every prompt, model generation, agent step, and authorization decision is persisted immediately to high-speed SQLite Write-Ahead Logs via <code className="bg-[#ECFDF5] text-[#059669] px-1 rounded font-mono">@junglans/trail</code>.
-              </p>
-              <div className="font-mono text-[11px] text-[#059669] font-semibold">npm: @junglans/trail-server</div>
-            </div>
-
-            {/* Pillar 6 */}
-            <div className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl p-7 hover:shadow-md hover:border-[#10B981] transition group">
-              <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#059669] mb-5 group-hover:scale-105 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-              </div>
-              <h3 className="font-heading font-bold text-lg text-[#08090c] mb-2 group-hover:text-[#059669] transition">
-                Continuous Fine-Tuning & Quantization
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                We fine-tune open-weights models (using LoRA, QLoRA, and DPO) directly on your enterprise vocabulary, terminology, and workflows, optimizing them for maximum accuracy and minimal inference latency.
-              </p>
-              <div className="font-mono text-[11px] text-[#059669] font-semibold">Custom Domain Adaptation</div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Enterprise Deployment Blueprint (100% Light Theme) */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-[#F8FAFC] border-t border-[#A7F3D0]/50">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-white border-t border-[#A7F3D0]/50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#059669] font-bold mb-2">
+            <div className="font-mono text-xs uppercase tracking-widest text-[#059669] font-medium mb-2">
               SYSTEM ARCHITECTURE
             </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-[#08090c]">
+            <h2 className="font-heading font-normal text-3xl sm:text-5xl text-[#08090c]">
               Enterprise Sovereign Pipeline
             </h2>
             <p className="font-body text-sm sm:text-base text-slate-600 mt-2">
@@ -373,49 +254,45 @@ export default function EnterpriseAiPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#A7F3D0] rounded-2xl p-6 shadow-sm">
-              <div className="font-mono text-xs text-[#059669] font-bold mb-2">STEP 01</div>
-              <h4 className="font-heading font-bold text-base text-[#08090c] mb-2">Internal Client Request</h4>
-              <p className="font-body text-xs text-slate-600 leading-relaxed">
-                User interacts via native desktop app (React + @junglans/trail-react) or internal Web UI with zero public internet routing.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#A7F3D0] rounded-2xl p-6 shadow-sm">
-              <div className="font-mono text-xs text-[#059669] font-bold mb-2">STEP 02</div>
-              <h4 className="font-heading font-bold text-base text-[#08090c] mb-2">Audit & State Ingestion</h4>
-              <p className="font-body text-xs text-slate-600 leading-relaxed">
-                @junglans/trail records request timestamp, user role, and parameters directly to local SQLite WAL with cryptographic integrity.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#A7F3D0] rounded-2xl p-6 shadow-sm">
-              <div className="font-mono text-xs text-[#059669] font-bold mb-2">STEP 03</div>
-              <h4 className="font-heading font-bold text-base text-[#08090c] mb-2">Sovereign Model Inference</h4>
-              <p className="font-body text-xs text-slate-600 leading-relaxed">
-                Private on-premise GPU cluster executes quantized LLM or multi-agent swarm using Python 'jung' framework.
-              </p>
-            </div>
-
-            <div className="bg-white border border-[#A7F3D0] rounded-2xl p-6 shadow-sm">
-              <div className="font-mono text-xs text-[#059669] font-bold mb-2">STEP 04</div>
-              <h4 className="font-heading font-bold text-base text-[#08090c] mb-2">Sanitized Output Delivery</h4>
-              <p className="font-body text-xs text-slate-600 leading-relaxed">
-                Output evaluated against enterprise guardrails, returned to client at &lt; 20ms latency with zero data leakage.
-              </p>
-            </div>
+            {[
+              {
+                step: 'STEP 01',
+                title: 'Internal Client Request',
+                desc: 'User interacts via native desktop app (React + @junglans/trail-react) or internal Web UI with zero public internet routing.'
+              },
+              {
+                step: 'STEP 02',
+                title: 'Audit & State Ingestion',
+                desc: '@junglans/trail records request timestamp, user role, and parameters directly to local SQLite WAL with cryptographic integrity.'
+              },
+              {
+                step: 'STEP 03',
+                title: 'Sovereign Model Inference',
+                desc: "Private on-premise GPU cluster executes quantized LLM or multi-agent swarm using Python 'jung' framework."
+              },
+              {
+                step: 'STEP 04',
+                title: 'Sanitized Output Delivery',
+                desc: 'Output evaluated against enterprise guardrails, returned to client at < 20ms latency with zero data leakage.'
+              }
+            ].map((s, i) => (
+              <div key={i} className="bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl p-6">
+                <div className="font-mono text-xs text-[#059669] font-medium mb-2">{s.step}</div>
+                <h4 className="font-body font-medium text-base text-[#08090c] mb-2">{s.title}</h4>
+                <p className="font-body text-xs text-slate-600 leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Enterprise FAQ Section */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-white border-t border-[#A7F3D0]/50">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-[#F4FBF7] border-t border-[#A7F3D0]/50">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <div className="font-mono text-xs uppercase tracking-widest text-[#059669] font-bold mb-2">
-              ENTERPRISE QUESTIONS & COMPLIANCE
+            <div className="font-mono text-xs uppercase tracking-widest text-[#059669] font-medium mb-2">
+              ENTERPRISE QUESTIONS &amp; COMPLIANCE
             </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl text-[#08090c]">
+            <h2 className="font-heading font-normal text-3xl sm:text-5xl text-[#08090c]">
               Enterprise AI FAQ
             </h2>
             <p className="font-body text-sm sm:text-base text-slate-600 mt-2">
@@ -425,13 +302,10 @@ export default function EnterpriseAiPage() {
 
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="bg-[#F8FAFC] border border-[#A7F3D0] rounded-2xl overflow-hidden transition"
-              >
+              <div key={idx} className="bg-white border border-[#A7F3D0] rounded-xl overflow-hidden transition">
                 <button
                   onClick={() => toggleFaq(idx)}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-heading font-bold text-sm sm:text-base text-[#08090c] hover:text-[#059669] transition"
+                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-body font-medium text-sm sm:text-base text-[#08090c] hover:text-[#059669] transition cursor-pointer"
                   aria-expanded={openFaq === idx}
                 >
                   <span>{faq.q}</span>
@@ -442,7 +316,7 @@ export default function EnterpriseAiPage() {
                   </span>
                 </button>
                 {openFaq === idx && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm font-body text-slate-600 leading-relaxed border-t border-[#A7F3D0]/40">
+                  <div className="px-5 sm:px-6 pb-6 pt-3 text-xs sm:text-sm font-body text-slate-600 leading-relaxed border-t border-[#A7F3D0]/40 bg-[#F4FBF7]">
                     {faq.a}
                   </div>
                 )}
@@ -452,28 +326,27 @@ export default function EnterpriseAiPage() {
         </div>
       </section>
 
-      {/* Enterprise Bottom CTA Banner */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 bg-[#F8FAFC] border-t border-[#A7F3D0]/50">
-        <div className="max-w-5xl mx-auto bg-white border-2 border-[#A7F3D0] rounded-3xl p-8 sm:p-12 text-center shadow-lg shadow-emerald-500/10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] text-xs font-mono font-bold uppercase mb-4">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 md:px-12 bg-white border-t border-[#A7F3D0]/50">
+        <div className="max-w-5xl mx-auto bg-gradient-to-r from-[#10B981] to-[#059669] text-white rounded-xl p-8 sm:p-12 text-center shadow-lg">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#047857] text-white text-xs font-mono font-medium uppercase mb-4">
             ENTERPRISE DEPLOYMENT READY
           </div>
-          <h2 className="font-heading font-black text-2xl sm:text-4xl text-[#08090c] mb-4">
+          <h2 className="font-heading font-normal text-3xl sm:text-5xl text-white mb-4">
             Secure Your Enterprise AI Architecture Today
           </h2>
-          <p className="font-body text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+          <p className="font-body text-sm sm:text-base text-emerald-50 max-w-2xl mx-auto mb-8 leading-relaxed">
             Schedule a technical consultation with our engineering architects in Coimbatore, India. We analyze your corporate infrastructure and deliver a sovereign AI deployment roadmap.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 font-mono text-xs">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 font-body text-sm">
             <Link
               to="/contact"
-              className="w-full sm:w-auto bg-[#10B981] hover:bg-[#059669] text-white px-8 py-4 rounded-xl font-bold transition shadow-md shadow-emerald-500/20 text-sm"
+              className="w-full sm:w-auto bg-white hover:bg-[#ECFDF5] text-[#059669] px-7 py-3.5 rounded-lg font-medium transition shadow-sm"
             >
               Contact Enterprise Architecture Team
             </Link>
             <Link
               to="/packages"
-              className="w-full sm:w-auto bg-[#F8FAFC] hover:bg-[#ECFDF5] text-slate-800 border border-[#A7F3D0] px-8 py-4 rounded-xl font-bold transition text-sm"
+              className="w-full sm:w-auto bg-[#047857] hover:bg-[#065f46] text-white border border-emerald-300/40 px-7 py-3.5 rounded-lg font-medium transition"
             >
               Inspect Open Source Codebases ↗
             </Link>

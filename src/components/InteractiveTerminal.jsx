@@ -12,7 +12,7 @@ export default function InteractiveTerminal() {
   const runCommand = (cmdKey) => {
     setActiveCommand(cmdKey);
     setIsRunning(true);
-    
+
     let newLogs = [];
     if (cmdKey === 'scan') {
       newLogs = [
@@ -69,33 +69,37 @@ export default function InteractiveTerminal() {
   };
 
   return (
-    <div className="glass-panel rounded-3xl p-5 sm:p-8 bg-white border border-[#A7F3D0] shadow-xl my-10 sm:my-16 text-left">
+    <div className="rounded-xl p-6 sm:p-8 bg-white text-[#08090c] border border-[#A7F3D0] shadow-sm my-10 sm:my-16 text-left">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E2E8F0]">
         <div>
-          <div className="font-mono text-xs text-[#059669] font-bold uppercase tracking-widest">INTERACTIVE DEMO WIDGET</div>
-          <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#08090c] mt-1">Live Enterprise CLI Terminal Simulator</h3>
+          <div className="font-mono text-xs text-[#059669] font-medium uppercase tracking-widest">
+            INTERACTIVE DEMO WIDGET
+          </div>
+          <h3 className="font-heading font-normal text-2xl sm:text-3xl text-[#08090c] mt-1">
+            Live Enterprise CLI Terminal Simulator
+          </h3>
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs text-[#059669] bg-[#ECFDF5] px-3.5 py-1.5 rounded-full border border-[#A7F3D0] w-fit">
           <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping"></span>
-          <span className="font-bold">LOCAL-FIRST CLI</span>
+          <span className="font-medium">LOCAL-FIRST CLI</span>
         </div>
       </div>
 
       {/* Preset Command Buttons */}
-      <div className="flex flex-wrap gap-2 mb-4 font-mono text-[11px] sm:text-xs">
+      <div className="flex flex-wrap gap-2 mb-5 font-mono text-[11px] sm:text-xs">
         {[
           { key: 'scan', label: '▶ junglans scan' },
           { key: 'sidecar', label: '▶ junglans sidecar' },
           { key: 'ide', label: '▶ junglans ide' },
           { key: 'talktodb', label: '▶ junglans talktodb' },
-          { key: 'trail', label: '▶ junglans trail' },
+          { key: 'trail', label: '▶ junglans trail' }
         ].map((cmd) => (
           <button
             key={cmd.key}
             onClick={() => runCommand(cmd.key)}
-            className={`px-3 py-2 rounded-xl font-bold border transition cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg font-medium border transition cursor-pointer ${
               activeCommand === cmd.key
-                ? 'bg-[#10B981] text-white border-[#10B981] shadow-md'
+                ? 'bg-[#10B981] text-white border-[#10B981]'
                 : 'bg-[#F4FBF7] text-slate-700 border-[#A7F3D0] hover:bg-[#ECFDF5] hover:text-[#059669]'
             }`}
           >
@@ -104,37 +108,38 @@ export default function InteractiveTerminal() {
         ))}
       </div>
 
-      {/* Light Terminal Screen Container */}
-      <div className="bg-[#F8FAFC] text-slate-800 rounded-2xl p-4 sm:p-6 font-mono text-xs shadow-inner relative border border-[#A7F3D0] min-h-[220px] overflow-x-auto">
-        {/* Terminal Header Dots */}
+      {/* Light Terminal Window Card Container */}
+      <div className="bg-[#F4FBF7] text-slate-800 rounded-xl p-4 sm:p-6 font-mono text-xs border border-[#A7F3D0] min-h-[220px] overflow-x-auto">
         <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#A7F3D0]/60 text-slate-500">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>
-            <span className="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
-            <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-            <span className="ml-2 text-[10px] sm:text-[11px] text-slate-600 font-bold truncate max-w-[140px] sm:max-w-none font-mono">bash — junglans-cli</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] inline-block"></span>
+            <span className="ml-2 text-[10px] sm:text-[11px] text-slate-600 font-medium truncate max-w-[140px] sm:max-w-none font-mono">
+              bash — junglans-cli
+            </span>
           </div>
-          <span className="text-[10px] text-[#059669] font-bold bg-[#ECFDF5] px-2 py-0.5 rounded border border-[#A7F3D0]">
+          <span className="text-[10px] text-[#059669] font-medium bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
             LOCAL-FIRST EXECUTION
           </span>
         </div>
 
         {/* Console Logs */}
-        <div className="space-y-1.5 whitespace-pre-wrap break-all sm:break-normal font-mono leading-relaxed">
+        <div className="space-y-1.5 whitespace-pre-wrap break-all sm:break-normal font-mono leading-relaxed text-[13px]">
           {isRunning ? (
-            <div className="text-amber-600 font-semibold animate-pulse">Executing command across local workspace...</div>
+            <div className="text-amber-600 font-medium animate-pulse">Executing command across local workspace...</div>
           ) : (
             terminalOutput.map((line, idx) => (
               <div
                 key={idx}
                 className={
                   line.startsWith('✔')
-                    ? 'text-emerald-700 font-bold'
+                    ? 'text-[#047857] font-medium'
                     : line.startsWith('$')
-                    ? 'text-[#059669] font-bold'
+                    ? 'text-[#059669] font-medium'
                     : line.startsWith('->')
-                    ? 'text-slate-700 font-medium'
-                    : 'text-slate-800'
+                    ? 'text-slate-700'
+                    : 'text-slate-600'
                 }
               >
                 {line}

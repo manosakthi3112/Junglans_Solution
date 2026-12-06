@@ -110,23 +110,22 @@ export default function PackageCliExplorer() {
   };
 
   return (
-    <div className="rounded-3xl border border-[#A7F3D0] bg-white p-4 sm:p-8 shadow-xl text-left font-mono my-8">
-      {/* Top Banner */}
+    <div className="rounded-xl border border-[#A7F3D0] bg-white text-[#08090c] p-5 sm:p-8 text-left font-mono my-8 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#A7F3D0]/60 gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-pulse"></span>
-            <span className="text-xs text-[#059669] font-bold uppercase tracking-widest">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+            <span className="text-xs text-[#059669] font-medium uppercase tracking-widest">
               Interactive CLI Terminal Simulator
             </span>
           </div>
-          <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#08090c]">
+          <h3 className="font-heading font-normal text-2xl sm:text-3xl text-[#08090c]">
             Explore Open-Source CLI Tooling
           </h3>
         </div>
-        <div className="flex items-center gap-2 bg-[#ECFDF5] px-3.5 py-1.5 rounded-xl border border-[#A7F3D0]">
-          <span className="text-[11px] text-slate-500 font-sans">Target:</span>
-          <span className="text-xs text-[#059669] font-bold">{active.package}</span>
+        <div className="flex items-center gap-2 bg-[#ECFDF5] px-3.5 py-1.5 rounded-full border border-[#A7F3D0]">
+          <span className="text-[11px] text-slate-500 font-body">Target:</span>
+          <span className="text-xs text-[#059669] font-medium">{active.package}</span>
         </div>
       </div>
 
@@ -136,9 +135,9 @@ export default function PackageCliExplorer() {
           <button
             key={sim.cmd}
             onClick={() => setSelectedIdx(idx)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 border ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-2 border ${
               selectedIdx === idx
-                ? 'bg-[#10B981] text-white border-[#10B981] shadow-md shadow-emerald-500/20 scale-[1.01]'
+                ? 'bg-[#10B981] text-white border-[#10B981]'
                 : 'bg-[#F4FBF7] text-slate-700 border-[#A7F3D0] hover:bg-[#ECFDF5] hover:text-[#059669]'
             }`}
           >
@@ -148,26 +147,26 @@ export default function PackageCliExplorer() {
         ))}
       </div>
 
-      <div className="text-xs text-slate-600 mb-3 font-sans flex items-center justify-between">
+      <div className="text-xs text-slate-600 mb-3 font-body flex items-center justify-between">
         <span>{active.description}</span>
         <button
           onClick={handleCopy}
-          className="text-[#059669] hover:text-emerald-700 text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer"
+          className="text-[#059669] hover:text-[#10B981] text-xs font-mono font-medium transition flex items-center gap-1 cursor-pointer"
         >
           {copied ? '✓ Copied' : 'Copy command'}
         </button>
       </div>
 
       {/* Light Terminal Display */}
-      <div className="rounded-2xl border border-[#A7F3D0] bg-[#F8FAFC] p-4 sm:p-6 overflow-x-auto shadow-inner">
+      <div className="rounded-xl border border-[#A7F3D0] bg-[#F4FBF7] p-4 sm:p-6 overflow-x-auto">
         <div className="flex items-center justify-between pb-3 border-b border-[#A7F3D0]/60 mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-rose-400"></div>
-            <div className="w-3 h-3 rounded-full bg-amber-400"></div>
-            <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-[#10B981]"></div>
             <span className="text-slate-500 text-[11px] ml-2 font-mono">bash — terminal</span>
           </div>
-          <span className="text-[#059669] text-[10px] tracking-wider uppercase font-bold bg-[#ECFDF5] px-2 py-0.5 rounded border border-[#A7F3D0]">
+          <span className="text-[#059669] text-[10px] tracking-wider uppercase font-medium bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
             Local-First Execution
           </span>
         </div>
@@ -180,10 +179,10 @@ export default function PackageCliExplorer() {
             const isTable = line.includes('Line  Type') || line.includes('Model   ');
 
             let textColor = 'text-slate-800';
-            if (isCommand) textColor = 'text-[#059669] font-bold';
-            else if (isSuccess) textColor = 'text-emerald-700 font-bold';
-            else if (isAttribution) textColor = 'text-teal-700 font-bold';
-            else if (isTable) textColor = 'text-slate-600 font-bold border-b border-slate-200 pb-1';
+            if (isCommand) textColor = 'text-[#059669] font-medium';
+            else if (isSuccess) textColor = 'text-[#047857] font-medium';
+            else if (isAttribution) textColor = 'text-teal-700 font-medium';
+            else if (isTable) textColor = 'text-slate-600 font-medium border-b border-slate-200 pb-1';
 
             return (
               <div key={lIdx} className={`${textColor} whitespace-pre font-mono`}>

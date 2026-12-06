@@ -7,7 +7,6 @@ export default function CapabilitiesMatrix() {
 
   const totalCapabilities = allCapabilitiesList.reduce((acc, cat) => acc + cat.count, 0);
 
-  // Filter categories and items
   const filteredCategories = allCapabilitiesList
     .map((cat) => {
       const matchesCategory = activeCategory === 'all' || cat.category === activeCategory;
@@ -21,25 +20,21 @@ export default function CapabilitiesMatrix() {
 
       if (filteredItems.length === 0) return null;
 
-      return {
-        ...cat,
-        items: filteredItems
-      };
+      return { ...cat, items: filteredItems };
     })
     .filter(Boolean);
 
   return (
-    <div className="rounded-3xl border border-[#A7F3D0]/70 bg-white/90 backdrop-blur-xl p-4 sm:p-8 shadow-xl text-left my-8">
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-[#A7F3D0]/50 gap-4">
+    <div className="rounded-xl border border-[#A7F3D0] bg-white p-5 sm:p-8 text-left my-8 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-[#A7F3D0]/60 gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] animate-ping"></span>
-            <span className="font-mono text-xs text-[#059669] font-bold uppercase tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+            <span className="font-mono text-xs text-[#059669] font-medium uppercase tracking-wider">
               104 Built-in Capabilities
             </span>
           </div>
-          <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#08090c]">
+          <h3 className="font-heading font-normal text-2xl sm:text-3xl text-[#08090c]">
             Junglans Trail Capabilities Taxonomy
           </h3>
           <p className="font-body text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
@@ -48,27 +43,25 @@ export default function CapabilitiesMatrix() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-2 rounded-2xl text-center shadow-sm">
-            <div className="font-heading font-black text-2xl text-[#059669]">{totalCapabilities}</div>
-            <div className="font-mono text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Total Features</div>
+          <div className="bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-2.5 rounded-xl text-center">
+            <div className="font-heading font-normal text-2xl text-[#059669]">{totalCapabilities}</div>
+            <div className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">Total Features</div>
           </div>
-          <div className="bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-2 rounded-2xl text-center shadow-sm">
-            <div className="font-heading font-black text-2xl text-[#10B981]">10</div>
-            <div className="font-mono text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Categories</div>
+          <div className="bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-2.5 rounded-xl text-center">
+            <div className="font-heading font-normal text-2xl text-[#10B981]">10</div>
+            <div className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">Categories</div>
           </div>
         </div>
       </div>
 
-      {/* Controls: Search & Category Filter */}
       <div className="my-6 space-y-4">
-        {/* Search input */}
         <div className="relative">
           <input
             type="text"
             placeholder="Search across all 104 capabilities (e.g. 'rage clicks', 'heatmap', 'LCP', 'GDPR', 'revenue')..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#F4FBF7] border border-[#A7F3D0] text-slate-800 text-xs sm:text-sm rounded-2xl py-3 pl-10 pr-4 focus:outline-none focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/20 font-body placeholder:text-slate-400 shadow-inner"
+            className="w-full editorial-input text-xs sm:text-sm py-3 pl-10 pr-4 font-body placeholder:text-slate-400"
           />
           <svg
             className="absolute left-3.5 top-3.5 text-slate-400"
@@ -77,7 +70,7 @@ export default function CapabilitiesMatrix() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2.2"
           >
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -85,21 +78,20 @@ export default function CapabilitiesMatrix() {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3.5 top-3 text-xs text-slate-400 hover:text-slate-600 font-mono"
+              className="absolute right-3.5 top-3 text-xs text-slate-400 hover:text-[#08090c] font-mono"
             >
               Clear
             </button>
           )}
         </div>
 
-        {/* Category Pills */}
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setActiveCategory('all')}
-            className={`px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-lg font-body text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 border ${
               activeCategory === 'all'
-                ? 'bg-[#10B981] text-white shadow-md shadow-emerald-500/20'
-                : 'bg-[#ECFDF5] text-[#059669] hover:bg-[#A7F3D0]/50 border border-[#A7F3D0]/60'
+                ? 'bg-[#10B981] text-white border-[#10B981]'
+                : 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0] hover:bg-[#D1FAE5]'
             }`}
           >
             <span>All Categories</span>
@@ -110,38 +102,34 @@ export default function CapabilitiesMatrix() {
             <button
               key={cat.category}
               onClick={() => setActiveCategory(cat.category)}
-              className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-lg font-body text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 border ${
                 activeCategory === cat.category
-                  ? 'bg-[#10B981] text-white shadow-md shadow-emerald-500/20'
-                  : 'bg-[#ECFDF5] text-[#059669] hover:bg-[#A7F3D0]/50 border border-[#A7F3D0]/60'
+                  ? 'bg-[#10B981] text-white border-[#10B981]'
+                  : 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0] hover:bg-[#D1FAE5]'
               }`}
             >
               <span>{cat.category}</span>
-              <span className="text-[10px] opacity-80 font-normal">({cat.count})</span>
+              <span className="text-[10px] opacity-80">({cat.count})</span>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Capabilities List */}
       <div className="space-y-6">
         {filteredCategories.length === 0 ? (
-          <div className="p-8 text-center bg-[#F4FBF7] rounded-2xl border border-dashed border-[#A7F3D0]">
+          <div className="p-8 text-center bg-[#F4FBF7] rounded-xl border border-dashed border-[#A7F3D0]">
             <p className="text-slate-500 text-sm font-mono">
-              No capabilities found matching "{searchQuery}". Try searching for another term.
+              No capabilities found matching &quot;{searchQuery}&quot;. Try searching for another term.
             </p>
           </div>
         ) : (
           filteredCategories.map((cat) => (
-            <div
-              key={cat.category}
-              className="p-5 sm:p-6 rounded-2xl bg-[#F4FBF7] border border-[#A7F3D0]/70 shadow-sm"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-[#A7F3D0]/50 gap-2">
+            <div key={cat.category} className="p-5 sm:p-6 rounded-xl bg-[#F4FBF7] border border-[#A7F3D0]/80">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-[#A7F3D0]/60 gap-2">
                 <div>
-                  <h4 className="font-heading font-bold text-lg text-[#08090c] flex items-center gap-2">
+                  <h4 className="font-body font-medium text-lg text-[#08090c] flex items-center gap-2">
                     <span>{cat.category}</span>
-                    <span className="font-mono text-xs text-[#10B981] bg-white px-2 py-0.5 rounded-md border border-[#A7F3D0] font-semibold">
+                    <span className="font-mono text-xs text-[#059669] bg-white px-2.5 py-0.5 rounded-full border border-[#A7F3D0] font-medium">
                       {cat.count} features
                     </span>
                   </h4>
@@ -153,9 +141,9 @@ export default function CapabilitiesMatrix() {
                 {cat.items.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-white border border-[#A7F3D0]/60 hover:border-[#10B981] hover:shadow-md transition-all group"
+                    className="p-3.5 rounded-lg bg-white border border-[#A7F3D0]/70 hover:border-[#10B981] transition-all group"
                   >
-                    <div className="font-heading font-bold text-xs text-[#08090c] group-hover:text-[#10B981] transition flex items-center justify-between mb-1">
+                    <div className="font-body font-medium text-xs text-[#08090c] group-hover:text-[#059669] transition flex items-center justify-between mb-1">
                       <span>{item.name}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
                     </div>

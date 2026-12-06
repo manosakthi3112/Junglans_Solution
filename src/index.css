@@ -1,19 +1,27 @@
 @import "tailwindcss";
 
 @theme {
+  --color-primary: #10B981;
+  --color-primary-active: #059669;
+  --color-primary-deep: #047857;
+  --color-primary-disabled: #D1FAE5;
+  --color-ink: #08090c;
+  --color-body: #334155;
+  --color-body-strong: #1e293b;
+  --color-muted: #475569;
+  --color-muted-soft: #64748B;
+  --color-hairline: #A7F3D0;
+  --color-hairline-soft: #E2E8F0;
   --color-canvas: #FFFFFF;
   --color-canvas-subtle: #F4FBF7;
-  --color-surface: #FFFFFF;
-  --color-[#08090c]: #08090c;
-  --color-slate-soft: #475569;
-  --color-border-soft: #E2E8F0;
-  --color-emerald-glow: #10B981;
-  --color-mint-light: #ECFDF5;
-  --color-mint-border: #A7F3D0;
+  --color-surface-soft: #F4FBF7;
+  --color-surface-card: #ECFDF5;
+  --color-surface-strong: #D1FAE5;
+  --color-on-primary: #FFFFFF;
 
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: "Copernicus", "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --font-body: "StyreneB", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 body {
@@ -25,9 +33,31 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, .font-heading {
+/* Editorial Display Headlines: serif at weight 400 with negative tracking */
+h1, h2, .font-display {
   font-family: var(--font-heading);
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* Card & Sub-section Titles: Humanist sans at weight 500 */
+h3, h4, .font-title {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
 }
 
 /* Light Precision Grid Background with Soft Mint Tint */
@@ -39,46 +69,46 @@ h1, h2, h3, h4, .font-heading {
   background-color: #F4FBF7;
 }
 
-/* White & Light Green Glassmorphism Panels */
+/* White & Light Green Editorial Panels */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.06);
-  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #A7F3D0;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   contain: layout style;
 }
 
 .glass-panel:hover {
-  border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 14px 35px rgba(16, 185, 129, 0.14);
+  border-color: #10B981;
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.1);
 }
 
-/* Dynamic Light Green Glowing Card with 3D Physics */
+/* Dynamic White & Light Green Editorial Card */
 .glow-card {
   position: relative;
   background: #FFFFFF;
-  border: 1px solid rgba(16, 185, 129, 0.22);
-  border-radius: 1.5rem;
+  border: 1px solid #A7F3D0;
+  border-radius: 0.75rem;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.05);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   contain: layout paint;
   will-change: transform, box-shadow;
 }
 
-/* GPU-Accelerated Glow Laser Beam on Top Border (No Reflow) */
+/* GPU-Accelerated Light Green Sweep Beam on Top Border */
 .glow-card::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2.5px;
   background: linear-gradient(90deg, transparent, #10B981, #34D399, transparent);
   transform: translateX(-100%);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
   pointer-events: none;
 }
@@ -88,9 +118,24 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .glow-card:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 25px 45px -12px rgba(16, 185, 129, 0.22);
-  border-color: rgba(16, 185, 129, 0.55);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -10px rgba(16, 185, 129, 0.16);
+  border-color: #10B981;
+}
+
+/* Editorial Text Input Focus Ring (White + Light Green) */
+.editorial-input {
+  background-color: #FFFFFF;
+  color: #08090c;
+  border: 1px solid #A7F3D0;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.editorial-input:focus {
+  outline: none;
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
 }
 
 /* Shimmer Highlight for Light Theme */
@@ -105,16 +150,16 @@ h1, h2, h3, h4, .font-heading {
   left: 0;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.08), transparent);
-  animation: shimmer-slide 3.5s infinite;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.06), transparent);
+  animation: shimmer-slide 4s infinite;
   pointer-events: none;
   will-change: transform;
 }
 
 /* Expandable Pulse Ring Animation */
 @keyframes pulse-ring {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-  70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
   100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
@@ -125,7 +170,7 @@ h1, h2, h3, h4, .font-heading {
 /* Floating Slow Animation */
 @keyframes float-slow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(2deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
 }
 
 .animate-float {
@@ -135,8 +180,8 @@ h1, h2, h3, h4, .font-heading {
 
 /* Ambient Pulse Glow */
 @keyframes pulse-glow-bg {
-  0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(1.08); }
+  0%, 100% { opacity: 0.18; transform: scale(1); }
+  50% { opacity: 0.36; transform: scale(1.06); }
 }
 
 .animate-pulse-glow {
@@ -146,12 +191,12 @@ h1, h2, h3, h4, .font-heading {
 
 /* Fade-In Up Slide Animation */
 @keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -203,6 +248,6 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

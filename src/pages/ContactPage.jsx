@@ -9,7 +9,9 @@ export default function ContactPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const subject = encodeURIComponent(`Enterprise Inquiry from ${form.name} - ${form.company}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nTeam Size: ${form.teamSize}\n\nMessage:\n${form.message}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nTeam Size: ${form.teamSize}\n\nMessage:\n${form.message}`
+    );
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
@@ -46,64 +48,132 @@ export default function ContactPage() {
           }
         ]}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-10 sm:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12 py-12 sm:py-16">
         <div className="inline-flex items-center gap-2 font-mono text-xs text-[#059669] bg-white border border-[#A7F3D0] px-3.5 py-1.5 rounded-full mb-6">
           <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span> CONTACT // ENTERPRISE_SALES
         </div>
-        <h1 className="font-heading text-4xl sm:text-6xl font-bold tracking-tight mb-4">Contact Sales & <span className="bg-gradient-to-r from-[#10B981] to-[#059669] bg-clip-text text-transparent">Request a Pilot.</span></h1>
-        <p className="font-body text-slate-600 text-lg max-w-2xl mb-10">20 products, air-gapped ready, zero telemetry. Fill the form — it opens your email client and sends directly to <span className="font-mono font-bold text-[#059669]">{CONTACT_EMAIL}</span>. No data stored on our servers.</p>
+        <h1 className="font-heading font-normal text-4xl sm:text-6xl tracking-[-0.025em] mb-4 text-[#08090c]">
+          Contact Sales &amp; <span className="text-[#059669] italic">Request a Pilot.</span>
+        </h1>
+        <p className="font-body text-slate-600 text-base sm:text-lg max-w-2xl mb-10 leading-relaxed">
+          20 products, air-gapped ready, zero telemetry. Fill the form — it opens your email client and sends directly to{' '}
+          <span className="font-mono font-medium text-[#059669]">{CONTACT_EMAIL}</span>. No data stored on our servers.
+        </p>
 
         <div className="grid lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 bg-white border border-[#A7F3D0] shadow-xl">
-            <h2 className="font-heading text-2xl font-bold mb-6">Enterprise Inquiry Form</h2>
+          <div className="lg:col-span-7 rounded-xl p-6 sm:p-8 bg-white border border-[#A7F3D0] shadow-sm">
+            <h2 className="font-heading font-normal text-2xl sm:text-3xl mb-6 text-[#08090c]">Enterprise Solution Inquiry</h2>
             <form onSubmit={handleSubmit} className="space-y-4 font-body text-sm">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="font-mono text-xs font-bold text-slate-600">YOUR NAME *</label>
-                  <input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="mt-1 w-full bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#10B981]" placeholder="Aarav Sharma" />
+                  <label className="font-mono text-xs font-medium text-slate-600">YOUR NAME *</label>
+                  <input
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="mt-1 w-full editorial-input px-4 py-2.5 h-10"
+                    placeholder="Aarav Sharma"
+                  />
                 </div>
                 <div>
-                  <label className="font-mono text-xs font-bold text-slate-600">WORK EMAIL *</label>
-                  <input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} className="mt-1 w-full bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#10B981]" placeholder="aarav@company.in" />
+                  <label className="font-mono text-xs font-medium text-slate-600">WORK EMAIL *</label>
+                  <input
+                    required
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="mt-1 w-full editorial-input px-4 py-2.5 h-10"
+                    placeholder="aarav@company.in"
+                  />
                 </div>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="font-mono text-xs font-bold text-slate-600">COMPANY</label>
-                  <input value={form.company} onChange={e=>setForm({...form,company:e.target.value})} className="mt-1 w-full bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#10B981]" placeholder="Acme Pvt Ltd" />
+                  <label className="font-mono text-xs font-medium text-slate-600">COMPANY</label>
+                  <input
+                    value={form.company}
+                    onChange={(e) => setForm({ ...form, company: e.target.value })}
+                    className="mt-1 w-full editorial-input px-4 py-2.5 h-10"
+                    placeholder="Acme Pvt Ltd"
+                  />
                 </div>
                 <div>
-                  <label className="font-mono text-xs font-bold text-slate-600">TEAM SIZE</label>
-                  <select value={form.teamSize} onChange={e=>setForm({...form,teamSize:e.target.value})} className="mt-1 w-full bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#10B981]">
-                    <option>1-10</option><option>10-50</option><option>50-200</option><option>200-500</option><option>500+</option>
+                  <label className="font-mono text-xs font-medium text-slate-600">TEAM SIZE</label>
+                  <select
+                    value={form.teamSize}
+                    onChange={(e) => setForm({ ...form, teamSize: e.target.value })}
+                    className="mt-1 w-full editorial-input px-4 h-10"
+                  >
+                    <option>1-10</option>
+                    <option>10-50</option>
+                    <option>50-200</option>
+                    <option>200-500</option>
+                    <option>500+</option>
                   </select>
                 </div>
               </div>
               <div>
-                <label className="font-mono text-xs font-bold text-slate-600">MESSAGE *</label>
-                <textarea required rows={5} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} className="mt-1 w-full bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl px-4 py-3 focus:outline-none focus:border-[#10B981]" placeholder="We want to pilot Junglans Project Manager + TalkToDB for 50 engineers..." />
+                <label className="font-mono text-xs font-medium text-slate-600">MESSAGE *</label>
+                <textarea
+                  required
+                  rows={5}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className="mt-1 w-full editorial-input px-4 py-3"
+                  placeholder="We want to pilot Junglans Project Manager + TalkToDB for 50 engineers..."
+                />
               </div>
-              <button type="submit" className="w-full font-mono text-sm bg-[#10B981] hover:bg-[#059669] text-white py-4 rounded-xl font-bold shadow-md transition">Send via Email → {CONTACT_EMAIL}</button>
-              {submitted && <div className="p-3 bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl text-[#059669] font-mono text-xs font-bold">✓ Email client opened. If it didn't, email directly to {CONTACT_EMAIL}</div>}
-              <p className="font-mono text-[11px] text-slate-400 text-center">Zero telemetry form — no data stored server-side. Direct mailto only.</p>
+              <button
+                type="submit"
+                className="w-full font-body text-sm bg-[#10B981] hover:bg-[#059669] text-white py-3.5 rounded-lg font-medium transition cursor-pointer"
+              >
+                Send via Email → {CONTACT_EMAIL}
+              </button>
+              {submitted && (
+                <div className="p-3.5 bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg text-[#059669] font-mono text-xs font-medium">
+                  ✓ Email client opened. If it didn&apos;t, email directly to {CONTACT_EMAIL}
+                </div>
+              )}
+              <p className="font-mono text-[11px] text-slate-400 text-center">
+                Zero telemetry form — no data stored server-side. Direct mailto only.
+              </p>
             </form>
           </div>
-          <div className="lg:col-span-5 space-y-4">
-            <div className="glass-panel rounded-3xl p-6 bg-white border border-[#A7F3D0] shadow-md">
-              <div className="font-mono text-xs text-[#059669] font-bold mb-3">DIRECT CONTACT</div>
+
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-xl p-6 bg-white border border-[#A7F3D0] shadow-sm">
+              <div className="font-mono text-xs text-[#059669] font-medium mb-4">DIRECT CONTACT</div>
               <div className="space-y-3 font-body text-sm">
-                <div className="p-3 bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl"><div className="font-mono text-[10px] text-slate-500">ENTERPRISE SALES</div><a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-[#059669] hover:text-[#10B981]">{CONTACT_EMAIL}</a></div>
-                <div className="p-3 bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl"><div className="font-mono text-[10px] text-slate-500">SECURITY REVIEWS</div><a href="mailto:security@junglans.io" className="font-bold text-[#059669] hover:text-[#10B981]">security@junglans.io</a></div>
-                <div className="p-3 bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl"><div className="font-mono text-[10px] text-slate-500">FOUNDERS</div><div className="text-xs text-slate-700">manot6114@gmail.com<br/>kanishpatrick@gmail.com</div></div>
+                <div className="p-3.5 bg-[#F4FBF7] border border-[#A7F3D0] rounded-lg">
+                  <div className="font-mono text-[10px] text-slate-500">ENTERPRISE SALES</div>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-[#059669] hover:text-[#10B981]">
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+                <div className="p-3.5 bg-[#F4FBF7] border border-[#A7F3D0] rounded-lg">
+                  <div className="font-mono text-[10px] text-slate-500">SECURITY REVIEWS</div>
+                  <a href="mailto:security@junglans.io" className="font-medium text-[#059669] hover:text-[#10B981]">
+                    security@junglans.io
+                  </a>
+                </div>
+                <div className="p-3.5 bg-[#F4FBF7] border border-[#A7F3D0] rounded-lg">
+                  <div className="font-mono text-[10px] text-slate-500">FOUNDERS</div>
+                  <div className="text-xs text-slate-700 mt-0.5">
+                    manot6114@gmail.com
+                    <br />
+                    kanishpatrick@gmail.com
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="glass-panel rounded-3xl p-6 bg-white border border-[#A7F3D0] shadow-md">
-              <div className="font-mono text-xs text-[#059669] font-bold mb-3">WHAT HAPPENS NEXT</div>
-              <ol className="space-y-2 font-body text-xs text-slate-600 list-decimal ml-5">
-                <li>We reply within 1 business day with pilot scope & NDA.</li>
+
+            <div className="rounded-xl p-6 bg-[#ECFDF5] border border-[#A7F3D0]">
+              <div className="font-mono text-xs text-[#059669] font-medium mb-3">WHAT HAPPENS NEXT</div>
+              <ol className="space-y-2.5 font-body text-xs sm:text-sm text-slate-700 list-decimal ml-5">
+                <li>We reply within 1 business day with pilot scope &amp; NDA.</li>
                 <li>Air-gapped installer + docs shared (no cloud required).</li>
                 <li>7-14 day pilot with your team, weekly check-ins.</li>
-                <li>Enterprise license + deployment & verification pack on success.</li>
+                <li>Enterprise license + deployment &amp; verification pack on success.</li>
               </ol>
             </div>
           </div>
