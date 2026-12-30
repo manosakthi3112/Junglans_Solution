@@ -1,0 +1,46 @@
+# Junglans Solutions
+
+> Junglans Solutions is an AI and custom software company in Coimbatore, Tamil Nadu, India. It builds AI assistants, private AI that runs on a client’s own servers, internal tools, web apps and apps that work offline.
+
+## Services
+
+- [AI software development](https://www.junglans.in/ai-software-development): Assistants, agents and chatbots connected to a business’s own data and tools.
+- [Private AI](https://www.junglans.in/enterprise-ai): Language models and document search that run on the client’s own servers or private cloud.
+- [Local-first apps](https://www.junglans.in/local-first-software): Desktop, mobile and web apps that store data on the device and work offline.
+
+## Products
+
+- [Junglans Project Manager](https://www.junglans.in/product/junglans-project-manager): A desktop app that lists your software projects, scans their code, logs your time and writes documentation for each one.
+- [Jung AI Version Control Sidecar](https://www.junglans.in/product/jung): A command-line tool that works beside Git and links each code change to the AI conversation, plan and cost behind it.
+- [Junglans IDE](https://www.junglans.in/product/junglans-ide): A code editor where several AI agents understand a task, break it into steps and write the code, while you approve the changes. Status: Beta.
+- [JunglansChat](https://www.junglans.in/product/junglans-chat): A team chat app with encrypted messages, audio and video calls, file sharing, polls and scheduled meetings.
+- [TalkToDB](https://www.junglans.in/product/talktodb): Type or speak a question and TalkToDB writes the database query, runs it and shows the answer as a table, chart and short summary.
+- [Junglans AI Notes](https://www.junglans.in/product/junglans-ai-notes): A notes app that reads what you write and draws a map of the people, projects and ideas in it.
+- [Junglans Expense Tracker](https://www.junglans.in/product/junglans-expense-tracker): A mobile app that reads bank SMS messages on Android, records each transaction and shows where your money goes.
+- [Junglans Leads](https://www.junglans.in/product/junglans-leads): A mobile app for sales teams. Import leads from Excel, call them, record what happened and export the list again, all without internet.
+- [Junglans Focus Calendar](https://www.junglans.in/product/junglans-focus-calendar): A mobile app that puts your events, a task board and a focus timer in one place and stores them on your device. Status: In development.
+- [BotForge](https://www.junglans.in/product/botforge): A web tool for designing a chatbot by dragging steps onto a canvas, adding your company’s information and placing it on your website.
+- [Junglans Offline Expense Tracker](https://www.junglans.in/product/junglans-offline-expense-tracker): A simple expense app that works fully offline. There’s no login or cloud, and everything stays on your phone.
+- [JunglasNCode](https://www.junglans.in/product/junglasncode): A browser tool that runs code step by step and shows the variables, call stack, output and estimated complexity as it goes.
+- [Cinematic AI Engine](https://www.junglans.in/product/cinematic-ai-engine): A command-line tool that scores the frames in a video for sharpness, faces, lighting and composition, then saves the best ones as images.
+- [Automated Video Generator](https://www.junglans.in/product/automated-video-generator): A tool that writes, voices and edits short Tamil videos about civil engineering, then waits for your approval before uploading them to YouTube.
+- [Junglans Arcade](https://www.junglans.in/product/junglans-arcade): A mobile collection of familiar games, including 2048, Sudoku, chess, Ludo and tic-tac-toe. No internet needed.
+- [Junglans Secure Notes](https://www.junglans.in/product/junglans-secure-notes): A notes app that works offline, keeps earlier versions and hides chosen notes behind your fingerprint, face or password. Status: In development.
+- [Stock Video Intelligence](https://www.junglans.in/product/stock-video-intelligence): A research project that combines news, price history and economic data into a stock outlook and presents it as an animated video. Status: Research project.
+- [Junglans ML Visualizer](https://www.junglans.in/product/junglans-ml-visualizer): A browser lab where you can watch 22 machine learning algorithms learn, change their settings and compare the results.
+- [Junglans Anonymous Chat](https://www.junglans.in/product/junglans-anonymous-chat): A Telegram bot that matches adults for one-to-one chats without showing their Telegram names, with tools to report, block or leave.
+- [Pollachi Express](https://www.junglans.in/product/pollachi-express): A food ordering system designed for Pollachi, with one app for customers, the business and delivery riders.
+
+## Developer packages
+
+- [@junglans/trail](https://www.junglans.in/packages/trail): Everything you need to measure how people use your React website. It includes the browser part and the server part, and saves the data in a SQLite file on your server.
+- [@junglans/trail-server](https://www.junglans.in/packages/trail-server): Adds analytics addresses to your Express or Next.js app. It receives events, saves them in SQLite and returns the statistics.
+- [@junglans/trail-react](https://www.junglans.in/packages/trail-react): Wrap your React app once and it starts recording visits, clicks and errors. It sends them to a Trail server that you run.
+- [junglans-trail](https://www.junglans.in/packages/junglans-trail): Adds the same analytics addresses to a FastAPI app, so you can use Trail without Node.js on the server.
+- [jung](https://www.junglans.in/packages/jung): A command-line tool that works beside Git. It links code changes to the AI conversation, plan and cost behind them.
+
+## Company
+
+- [Team](https://www.junglans.in/team): The people who work at Junglans Solutions.
+- [Contact](https://www.junglans.in/contact): How to discuss a project.
+- [Guides](https://www.junglans.in/blogs): Technical articles on machine learning, language models, robotics and security.

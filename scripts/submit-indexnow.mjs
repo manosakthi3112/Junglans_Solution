@@ -15,6 +15,7 @@ const urls = [
   `${SITE_URL}/ai-software-development`,
   `${SITE_URL}/enterprise-ai`,
   `${SITE_URL}/local-first-software`,
+  `${SITE_URL}/products`,
   `${SITE_URL}/packages`,
   ...packagesData.map((p) => `${SITE_URL}/packages/${p.slug}`),
   `${SITE_URL}/blogs`,
@@ -22,7 +23,7 @@ const urls = [
   `${SITE_URL}/contact`,
   `${SITE_URL}/privacy`,
   `${SITE_URL}/terms`,
-  ...projectsData.map((p) => `${SITE_URL}/project/${p.id}`),
+  ...projectsData.map((p) => `${SITE_URL}/product/${p.slug}`),
   ...blogsData.map((b) => `${SITE_URL}/blog/${b.slug}`)
 ];
 

@@ -1,604 +1,676 @@
+// Checked against the published packages (npm and PyPI) on 30 December 2026.
+// Update "version" and re-check options, endpoints and examples with every release.
 export const packagesData = [
   {
     id: "trail",
     slug: "trail",
-    npmPackageName: "@junglans/trail",
+    seoTitle: "@junglans/trail: Website Analytics in Your Own Database",
+    seoDescription: "An npm package that adds website analytics to your app and keeps the visitor data in your own database.",
     name: "@junglans/trail",
-    shortName: "Trail Unified",
+    group: "analytics",
     registry: "npm",
-    registryUrl: "https://www.npmjs.com/package/@junglans/trail",
-    repoUrl: "https://github.com/junglans/trail",
     version: "0.6.0",
-    badge: "Unified Full-Stack Bundle",
-    ecosystem: "javascript",
-    category: "Analytics & Telemetry",
-    runtime: "Node.js & Browser",
-    installCommands: {
-      npm: "npm install @junglans/trail",
-      pnpm: "pnpm add @junglans/trail",
-      yarn: "yarn add @junglans/trail",
-      bun: "bun add @junglans/trail"
-    },
-    tagline: "Unified Local-First Analytics, On-Page Heatmaps & Diagnostic Telemetry for React and Node.js",
-    summary: "A unified enterprise-grade bundle combining both the React client SDK (@junglans/trail-react) and Node.js backend middleware (@junglans/trail-server). Store all customer and user telemetry inside your own SQLite database under /api/jungtrail with zero monthly SaaS fees, zero cloud leakage, and complete privacy compliance.",
-    highlights: [
-      "Unified Full-Stack Distribution",
-      "104 Built-In Capabilities Out of the Box",
-      "Local SQLite WAL Architecture (/api/jungtrail)",
-      "Zero Cloud Tracker Dependence"
-    ],
-    stats: [
-      { label: "CAPABILITIES", value: "104" },
-      { label: "MONTHLY SAAS COST", value: "$0" },
-      { label: "STORAGE ENGINE", value: "SQLite WAL" },
-      { label: "CLOUD LEAKAGE", value: "0.00%" }
-    ],
-    cliCommands: [
-      { name: "jungtrail", desc: "Interactive CLI utility for administering the local analytics SQLite store, viewing sessions, running health checks, and exporting datasets." },
-      { name: "junglans-trail", desc: "Binary alias for running database migrations, inspecting telemetry traffic, and generating summary reports." }
-    ],
-    quickstarts: [
+    runtime: "React 18+ with Express or Next.js",
+    registryUrl: "https://www.npmjs.com/package/@junglans/trail",
+    tagline: "Website analytics that stay in your own database",
+    summary: "Everything you need to measure how people use your React website. It includes the browser part and the server part, and saves the data in a SQLite file on your server.",
+    install: [
       {
-        title: "Express.js Backend",
-        language: "javascript",
+        label: "npm",
+        code: "npm install @junglans/trail"
+      },
+      {
+        label: "pnpm",
+        code: "pnpm add @junglans/trail"
+      },
+      {
+        label: "yarn",
+        code: "yarn add @junglans/trail"
+      },
+      {
+        label: "bun",
+        code: "bun add @junglans/trail"
+      }
+    ],
+    examples: [
+      {
+        label: "Express",
         filename: "server.js",
-        code: `import express from 'express';
-import { jungtrailMiddleware } from '@junglans/trail/server';
-
-const app = express();
-app.use(express.json());
-
-// Mount all 104 analytics, heatmap, e-commerce, and auth endpoints
-app.use('/api/jungtrail', jungtrailMiddleware({
-  dbName: 'analytics.db',
-  dbPath: './data/analytics.db',
-  adminKey: process.env.ADMIN_KEY || 'demo-admin-key',
-}));
-
-app.listen(3000, () => {
-  console.log('Trail server running at http://localhost:3000/api/jungtrail');
-});`
+        code: "import express from 'express';\nimport { jungtrailMiddleware } from '@junglans/trail/server';\n\nif (!process.env.TRAIL_ADMIN_KEY) throw new Error('Set TRAIL_ADMIN_KEY');\n\nconst app = express();\napp.use(express.json());\n\napp.use('/api/jungtrail', jungtrailMiddleware({\n  dbPath: './data/analytics.db',\n  adminKey: process.env.TRAIL_ADMIN_KEY,\n}));\n\napp.listen(3000);"
       },
       {
-        title: "Next.js App Router Backend",
-        language: "typescript",
-        filename: "app/api/jungtrail/[...jungtrail]/route.ts",
-        code: `import { createJungtrailRoute } from '@junglans/trail/server';
-
-const handler = createJungtrailRoute({
-  dbName: 'analytics.db',
-  dbPath: './data/analytics.db',
-  adminKey: process.env.ADMIN_KEY || 'demo-admin-key',
-});
-
-export { handler as GET, handler as POST, handler as DELETE };`
+        label: "Next.js",
+        filename: "route.ts",
+        code: "// app/api/jungtrail/[...jungtrail]/route.ts\nimport { createJungtrailRoute } from '@junglans/trail/server';\n\nif (!process.env.TRAIL_ADMIN_KEY) throw new Error('Set TRAIL_ADMIN_KEY');\n\nexport const { GET, POST, DELETE } = createJungtrailRoute({\n  dbPath: './data/analytics.db',\n  adminKey: process.env.TRAIL_ADMIN_KEY,\n});"
       },
       {
-        title: "React Frontend Integration",
-        language: "tsx",
-        filename: "App.tsx",
-        code: `import React from 'react';
-import { TrailProvider, TrailWidget, useAnalytics } from '@junglans/trail/react';
-
-export default function App() {
-  return (
-    <TrailProvider endpoint="/api/jungtrail">
-      <MainApplication />
-      {/* Floating admin analytics drawer + live on-page radial heatmap */}
-      <TrailWidget adminKey="demo-admin-key" />
-    </TrailProvider>
-  );
-}
-
-function MainApplication() {
-  const { trackPurchase, trackExperiment, trackNps } = useAnalytics();
-
-  return (
-    <button
-      onClick={() => {
-        trackPurchase('ord_1001', 49.99, [
-          { id: 'pro', name: 'Pro Plan', price: 49.99, quantity: 1 }
-        ]);
-        trackNps(10, 'Outstanding performance with local-first privacy!');
-      }}
-    >
-      Buy Now
-    </button>
-  );
-}`
+        label: "React",
+        filename: "App.jsx",
+        code: "import { TrailProvider } from '@junglans/trail/react';\n\nexport default function App() {\n  return (\n    <TrailProvider endpoint=\"/api/jungtrail\">\n      <YourApp />\n    </TrailProvider>\n  );\n}"
+      },
+      {
+        label: "Heatmap panel",
+        filename: "AnalyticsPanel.jsx",
+        code: "import { TrailWidget } from '@junglans/trail/react';\n\n// Put this only on a page your staff sign in to.\n// adminKey should come from your server after sign-in,\n// never from code that every visitor downloads.\nexport function AnalyticsPanel({ adminKey }) {\n  return <TrailWidget adminKey={adminKey} position=\"bottom-right\" />;\n}"
       }
     ],
-    capabilitiesCategories: [
+    features: [
       {
-        title: "Core Tracking",
-        count: 27,
-        items: ["Page views", "Click tracking", "Rage clicks", "Dead clicks", "Scroll funnels (25/50/75/100%)", "Time spent on page", "Exit intent", "Asset downloads", "Clipboard copies", "Web Vitals (LCP/CLS/FID/INP)", "UTM parameters", "Device / OS / Browser breakdown", "Referrer analytics", "Viewport dimensions", "Focus & Blur detection"]
+        title: "Page and click tracking",
+        text: "Records page views, clicks, scroll depth, time on page, downloads and form use."
       },
       {
-        title: "Auth & Identity",
-        count: 18,
-        items: ["Login success/failure rates", "Registration funnels", "Password reset flows", "MFA verification audits", "OAuth distribution", "Role & privilege tracking", "User pseudonym stitching", "Session takeover detection", "Brute-force velocity alerts"]
+        title: "Heatmaps",
+        text: "Shows where people click, drawn on top of your own page."
       },
       {
-        title: "Session Lifecycle",
-        count: 17,
-        items: ["Active concurrent sessions", "Session duration", "Bounce detection", "Idle vs active time ratio", "Multi-tab broadcast sync", "Engagement tiers (Low/Med/High/Power)", "GDPR automated erasure", "Inactivity timeouts"]
+        title: "Signs of trouble",
+        text: "Picks up JavaScript errors, slow pages, and repeated clicks on things that don’t respond."
       },
       {
-        title: "Heatmap & Spatial",
-        count: 7,
-        items: ["Live canvas radial heatmap", "Element click leaderboard", "Target CSS selector tagging", "Device viewport filtering", "Dynamic container scroll recalculation", "Scroll depth gradients", "Heat intensity thresholds"]
+        title: "Shop and sign-in events",
+        text: "Records carts, orders, coupons, sign-ins and registrations when you add the tracking calls."
       },
       {
-        title: "Diagnostics & Performance",
-        count: 8,
-        items: ["Unhandled JS error logging", "Console capture", "Network status & offline detection", "Client diagnostics payload", "Slow API call alerts", "Memory threshold flags", "DOM element leak detection", "Rehydration mismatch logs"]
-      },
-      {
-        title: "Database & Admin",
-        count: 7,
-        items: ["SQLite WAL high-throughput engine", "JSON / CSV bulk exports", "Automatic DB backups", "Admin key token authentication", "Pruning retention policies", "VACUUM optimization routines", "Schema auto-migration"]
-      },
-      {
-        title: "E-Commerce & Revenue",
-        count: 8,
-        items: ["Product impressions", "Add to cart", "Remove from cart", "Checkout funnel progression", "Purchases & revenue tracking", "Cart abandonment alerts", "Discount coupon analytics", "Refund logging"]
-      },
-      {
-        title: "A/B Testing & Feature Flags",
-        count: 4,
-        items: ["Experiment variant exposures", "Variant conversion tracking", "Feature flag evaluation logs", "Statistical confidence calculators"]
-      },
-      {
-        title: "Feedback, NPS & CSAT",
-        count: 4,
-        items: ["NPS scoring (Promoters / Passives / Detractors)", "CSAT satisfaction surveys", "In-app feedback notes", "Sentiment tagging"]
-      },
-      {
-        title: "Resilience & Latency",
-        count: 4,
-        items: ["Client API latency benchmarking", "Health check probes", "IndexedDB offline queue persistence", "Buffer overflow backpressure protection"]
+        title: "Your data, your server",
+        text: "Events are saved in a SQLite file you control. You can export them as JSON or CSV."
       }
+    ],
+    commands: [
+      {
+        name: "npx @junglans/trail init",
+        desc: "Looks at your project and prints setup steps."
+      },
+      {
+        name: "npx @junglans/trail status",
+        desc: "Looks for a local database and shows its size."
+      }
+    ],
+    notes: [
+      "Always set an admin key. Without one, anyone who knows the address can read your statistics.",
+      "It records what visitors do, so tell them in your privacy policy and ask for consent where the law requires it.",
+      "Old events aren’t deleted automatically in version 0.6.0. Plan your own clean-up."
     ],
     faq: [
       {
-        q: "What is @junglans/trail and how does it differ from separate packages?",
-        a: "@junglans/trail is the umbrella bundle containing both @junglans/trail-react and @junglans/trail-server. Installing @junglans/trail gives you direct subpath exports (@junglans/trail/react and @junglans/trail/server) along with the bundled CLI utilities (jungtrail and junglans-trail)."
+        q: "Do I need the other two Trail packages as well?",
+        a: "No. This one installs both. Choose @junglans/trail-server or @junglans/trail-react only if you want one part."
       },
       {
-        q: "Does this require a paid cloud subscription or third-party telemetry server?",
-        a: "No. All telemetry events are received by your own server middleware and stored in your local SQLite database using write-ahead logging (WAL). No data ever leaves your own infrastructure."
+        q: "Is there a monthly fee?",
+        a: "No. The package is free under the MIT licence. You pay only for your own hosting."
       },
       {
-        q: "Can I use @junglans/trail in a monorepo or Next.js application?",
-        a: "Yes. In Next.js, use createJungtrailRoute in your App Router API route (app/api/jungtrail/[...jungtrail]/route.ts) and wrap your client layout in TrailProvider from @junglans/trail/react."
+        q: "Will it work on serverless hosting?",
+        a: "It needs a disk that keeps files between requests, because the data is stored in a SQLite file. Many serverless hosts don’t provide that."
       }
     ]
   },
   {
     id: "trail-server",
     slug: "trail-server",
-    npmPackageName: "@junglans/trail-server",
     name: "@junglans/trail-server",
-    shortName: "Trail Server",
+    group: "analytics",
     registry: "npm",
-    registryUrl: "https://www.npmjs.com/package/@junglans/trail-server",
-    repoUrl: "https://github.com/junglans/trail",
     version: "0.6.0",
-    badge: "Node.js & Express Middleware",
-    ecosystem: "javascript",
-    category: "Backend Middleware",
-    runtime: "Node.js 18+",
-    installCommands: {
-      npm: "npm install @junglans/trail-server",
-      pnpm: "pnpm add @junglans/trail-server",
-      yarn: "yarn add @junglans/trail-server",
-      bun: "bun add @junglans/trail-server"
-    },
-    tagline: "Embedded Analytics & On-Page Heatmap Backend Middleware for Express and Next.js",
-    summary: "An ultra-fast, zero-cloud-telemetry backend middleware that stores all incoming application events in your own local SQLite database under /api/jungtrail. Powered by better-sqlite3 with Write-Ahead Logging (WAL) for sub-millisecond event ingestion.",
-    highlights: [
-      "Native SQLite WAL Engine via better-sqlite3",
-      "Drop-In Support for Express & Next.js App Router",
-      "Role-Based Admin Key Authentication",
-      "Automatic Schema Generation & Migrations"
-    ],
-    stats: [
-      { label: "INGESTION LATENCY", value: "<0.8ms" },
-      { label: "PEER DEPENDENCIES", value: "Express >=4.0" },
-      { label: "DATA PERSISTENCE", value: "Local SQLite" },
-      { label: "EXTERNAL TRAFFIC", value: "Zero Bytes" }
-    ],
-    quickstarts: [
+    runtime: "Node.js with Express or Next.js",
+    registryUrl: "https://www.npmjs.com/package/@junglans/trail-server",
+    tagline: "The server part of Trail, for Node.js",
+    summary: "Adds analytics addresses to your Express or Next.js app. It receives events, saves them in SQLite and returns the statistics.",
+    install: [
       {
-        title: "Express.js Implementation",
-        language: "javascript",
-        filename: "server.js",
-        code: `import express from 'express';
-import { jungtrailMiddleware } from '@junglans/trail-server';
-
-const app = express();
-app.use(express.json());
-
-// Mount the analytics API onto Express
-app.use('/api/jungtrail', jungtrailMiddleware({
-  dbName: 'analytics.db',
-  dbPath: './data/analytics.db',
-  adminKey: process.env.JUNGLANS_ADMIN_KEY || 'production-secret-key',
-  cors: true,
-  retentionDays: 90
-}));
-
-app.listen(8000, () => {
-  console.log('Junglans Trail server active on port 8000');
-});`
+        label: "npm",
+        code: "npm install @junglans/trail-server"
       },
       {
-        title: "Next.js App Router Route Handler",
-        language: "typescript",
-        filename: "app/api/jungtrail/[...jungtrail]/route.ts",
-        code: `import { createJungtrailRoute } from '@junglans/trail-server';
-
-const handler = createJungtrailRoute({
-  dbName: 'analytics.db',
-  dbPath: './data/analytics.db',
-  adminKey: process.env.ADMIN_KEY,
-  maxBatchSize: 100,
-});
-
-export { handler as GET, handler as POST, handler as DELETE };`
+        label: "pnpm",
+        code: "pnpm add @junglans/trail-server"
+      },
+      {
+        label: "yarn",
+        code: "yarn add @junglans/trail-server"
+      },
+      {
+        label: "bun",
+        code: "bun add @junglans/trail-server"
       }
     ],
-    apiReference: [
+    examples: [
       {
-        method: "POST",
-        endpoint: "/api/jungtrail/events",
-        auth: "Public / Write Key",
-        desc: "Ingests client and backend batches of user interactions, clicks, rage clicks, Web Vitals, and errors."
+        label: "Express",
+        filename: "server.js",
+        code: "import express from 'express';\nimport { jungtrailMiddleware } from '@junglans/trail-server';\n\nif (!process.env.TRAIL_ADMIN_KEY) throw new Error('Set TRAIL_ADMIN_KEY');\n\nconst app = express();\napp.use(express.json());\n\napp.use('/api/jungtrail', jungtrailMiddleware({\n  dbPath: './data/analytics.db',\n  adminKey: process.env.TRAIL_ADMIN_KEY,\n}));\n\napp.listen(3000);"
       },
       {
-        method: "GET",
-        endpoint: "/api/jungtrail/heatmap",
-        auth: "Admin Key Required",
-        desc: "Returns coordinates, element selectors, and click density clusters formatted for live canvas heatmap rendering."
+        label: "Next.js",
+        filename: "route.ts",
+        code: "// app/api/jungtrail/[...jungtrail]/route.ts\nimport { createJungtrailRoute } from '@junglans/trail-server';\n\nif (!process.env.TRAIL_ADMIN_KEY) throw new Error('Set TRAIL_ADMIN_KEY');\n\nexport const { GET, POST, DELETE } = createJungtrailRoute({\n  dbPath: './data/analytics.db',\n  adminKey: process.env.TRAIL_ADMIN_KEY,\n});"
+      }
+    ],
+    features: [
+      {
+        title: "Works inside your app",
+        text: "Add it to an existing Express or Next.js project. There’s no separate server to run."
       },
       {
-        method: "GET",
-        endpoint: "/api/jungtrail/stats",
-        auth: "Admin Key Required",
-        desc: "Retrieves aggregate KPIs: unique sessions, total page views, bounce rate, average time-on-page, top referral paths."
+        title: "Creates its own database",
+        text: "The SQLite file and tables are made the first time it starts."
       },
       {
-        method: "GET",
-        endpoint: "/api/jungtrail/stats/ecommerce",
-        auth: "Admin Key Required",
-        desc: "Calculates e-commerce conversion rates, cart abandonment funnel metrics, total revenue, and average order value."
+        title: "Protected statistics",
+        text: "Reading data needs the key you set, sent in the X-Jungtrail-Key header."
       },
       {
-        method: "GET",
-        endpoint: "/api/jungtrail/export",
-        auth: "Admin Key Required",
-        desc: "Streams a full JSON or CSV export of all indexed telemetry records for offline reporting and data warehousing."
+        title: "Export and deletion",
+        text: "Download events as JSON or CSV, or delete one person’s data on request."
       }
     ],
     options: [
-      { name: "dbName", type: "string", default: "'analytics.db'", desc: "Filename of the SQLite database created in the target directory." },
-      { name: "dbPath", type: "string", default: "'./data/analytics.db'", desc: "Relative or absolute filesystem path where database and WAL journal files are maintained." },
-      { name: "adminKey", type: "string", default: "undefined", desc: "Secret passphrase required to access /stats, /heatmap, and /export endpoints." },
-      { name: "cors", type: "boolean", default: "true", desc: "Enables Cross-Origin Resource Sharing headers for multi-domain frontend clients." },
-      { name: "retentionDays", type: "number", default: "90", desc: "Automatic rolling retention period after which old event rows are vacuumed." }
+      {
+        name: "dbName",
+        def: "jungtrail.db",
+        desc: "Name of the database file."
+      },
+      {
+        name: "dbPath",
+        def: "./data/<dbName>",
+        desc: "Where the database file is kept."
+      },
+      {
+        name: "adminKey",
+        def: "None",
+        desc: "Secret needed to read the statistics. Without it, anyone can read them."
+      }
+    ],
+    endpoints: [
+      {
+        method: "POST",
+        path: "/api/jungtrail/events",
+        desc: "Receives events from your site",
+        key: "No"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/heatmap",
+        desc: "Click positions for one page",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats",
+        desc: "Views, clicks, scroll depth, errors and page speed",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/ecommerce",
+        desc: "Orders, revenue and abandoned carts",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/experiments",
+        desc: "Results of A/B tests and feature flags",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/feedback",
+        desc: "Ratings and written feedback",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/auth",
+        desc: "Sign-ins, registrations and password resets",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/session",
+        desc: "Session length, bounce rate and activity",
+        key: "Yes"
+      },
+      {
+        method: "POST",
+        path: "/api/jungtrail/session/purge",
+        desc: "Deletes the data for one session or user",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/export",
+        desc: "Downloads events as JSON or CSV",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/health",
+        desc: "Shows whether the service is running",
+        key: "No"
+      }
+    ],
+    notes: [
+      "Always set an admin key. Without one, anyone who knows the address can read your statistics.",
+      "The settings include retentionDays, but version 0.6.0 doesn’t delete old events by itself."
     ],
     faq: [
       {
-        q: "What database does @junglans/trail-server use?",
-        a: "It uses SQLite via better-sqlite3 with Write-Ahead Logging (WAL) enabled, providing concurrent read/write access and high throughput without requiring a separate database server process."
+        q: "Which database does it use?",
+        a: "SQLite, through the better-sqlite3 package. You don’t need to install a database server."
       },
       {
-        q: "How do I secure the admin dashboard and statistics?",
-        a: "Pass an adminKey option to the middleware. Requests to admin routes like /stats, /heatmap, and /export must supply this key either via the x-admin-key header or as a query parameter."
+        q: "How do I send the admin key?",
+        a: "Send it in the X-Jungtrail-Key request header. It isn’t accepted in the web address."
       }
     ]
   },
   {
     id: "trail-react",
     slug: "trail-react",
-    npmPackageName: "@junglans/trail-react",
     name: "@junglans/trail-react",
-    shortName: "Trail React",
+    group: "analytics",
     registry: "npm",
-    registryUrl: "https://www.npmjs.com/package/@junglans/trail-react",
-    repoUrl: "https://github.com/junglans/trail",
     version: "0.6.0",
-    badge: "React 18 & 19 SDK",
-    ecosystem: "javascript",
-    category: "Frontend UI & Trackers",
-    runtime: "Browser (React 18+)",
-    installCommands: {
-      npm: "npm install @junglans/trail-react",
-      pnpm: "pnpm add @junglans/trail-react",
-      yarn: "yarn add @junglans/trail-react",
-      bun: "bun add @junglans/trail-react"
-    },
-    tagline: "React Components, Automated Trackers, On-Page Visual Heatmaps & Analytics Widget",
-    summary: "A lightweight, battle-tested React library providing automated DOM interaction trackers, rage-click and dead-click detection, Core Web Vitals monitoring, and a floating admin drawer with a live radial heatmap overlay.",
-    highlights: [
-      "Zero-Config Automated DOM Event Capturing",
-      "Live In-Browser Radial Heatmap Canvas Overlay",
-      "Floating Admin Analytics Drawer Component",
-      "Type-Safe useAnalytics Hook for Custom Tracking"
-    ],
-    stats: [
-      { label: "BUNDLE OVERHEAD", value: "<12KB gzip" },
-      { label: "HEATMAP OVERLAY", value: "Real-time" },
-      { label: "REACT COMPATIBILITY", value: "18.x & 19.x" },
-      { label: "OFFLINE RESILIENCE", value: "IndexedDB" }
-    ],
-    quickstarts: [
+    runtime: "React 18 or later",
+    registryUrl: "https://www.npmjs.com/package/@junglans/trail-react",
+    tagline: "The browser part of Trail, for React",
+    summary: "Wrap your React app once and it starts recording visits, clicks and errors. It sends them to a Trail server that you run.",
+    install: [
       {
-        title: "Root Provider & Admin Heatmap Widget",
-        language: "tsx",
-        filename: "App.tsx",
-        code: `import React from 'react';
-import { TrailProvider, TrailWidget } from '@junglans/trail-react';
-
-export default function App() {
-  return (
-    <TrailProvider
-      endpoint="/api/jungtrail"
-      autoTrackPageViews={true}
-      autoTrackClicks={true}
-      autoTrackErrors={true}
-      autoTrackVitals={true}
-    >
-      <RouterView />
-      {/* Floating admin badge that expands into live heatmap and analytics */}
-      <TrailWidget adminKey="demo-admin-key" position="bottom-right" />
-    </TrailProvider>
-  );
-}`
+        label: "npm",
+        code: "npm install @junglans/trail-react"
       },
       {
-        title: "Programmatic Tracking with useAnalytics Hook",
-        language: "tsx",
-        filename: "CartCheckout.tsx",
-        code: `import React from 'react';
-import { useAnalytics } from '@junglans/trail-react';
-
-export function CartCheckout({ cart, total }) {
-  const { trackPurchase, trackClick, trackNps, trackCustom } = useAnalytics();
-
-  const handleCompleteOrder = async () => {
-    trackClick('complete_checkout_button', { itemsCount: cart.length });
-
-    // Send order to backend API
-    const order = await api.submitOrder(cart);
-
-    // Track e-commerce conversion locally
-    trackPurchase(order.id, total, cart);
-
-    // Prompt for Net Promoter Score
-    trackNps(10, 'Seamless checkout flow');
-  };
-
-  return (
-    <button onClick={handleCompleteOrder} className="checkout-btn">
-      Confirm & Pay ₹{total}
-    </button>
-  );
-}`
+        label: "pnpm",
+        code: "pnpm add @junglans/trail-react"
+      },
+      {
+        label: "yarn",
+        code: "yarn add @junglans/trail-react"
+      },
+      {
+        label: "bun",
+        code: "bun add @junglans/trail-react"
       }
     ],
-    componentsList: [
+    examples: [
       {
-        name: "<TrailProvider>",
-        desc: "Context provider wrapping your React application. Manages batch event aggregation, session cookies, offline queue fallback, and telemetry network transport."
+        label: "Set up",
+        filename: "App.jsx",
+        code: "import { TrailProvider } from '@junglans/trail-react';\n\nexport default function App() {\n  return (\n    <TrailProvider endpoint=\"/api/jungtrail\">\n      <YourApp />\n    </TrailProvider>\n  );\n}"
       },
       {
-        name: "<TrailWidget>",
-        desc: "Floating developer/admin widget. Displays a toggleable on-page radial canvas heatmap, real-time visitor count, session timeline, and instant diagnostics drawer."
+        label: "Track an order",
+        filename: "BuyButton.jsx",
+        code: "import { useAnalytics } from '@junglans/trail-react';\n\nexport function BuyButton({ order }) {\n  const { trackPurchase } = useAnalytics();\n\n  return (\n    <button onClick={() => trackPurchase(order.id, order.total, order.items)}>\n      Buy now\n    </button>\n  );\n}"
       },
       {
-        name: "useAnalytics()",
-        desc: "Hook exposing programmatic telemetry methods: trackEvent, trackPurchase, trackCartAdd, trackExperiment, trackNps, trackCsat, trackError, and flush."
+        label: "Heatmap panel",
+        filename: "AnalyticsPanel.jsx",
+        code: "import { TrailWidget } from '@junglans/trail-react';\n\n// Put this only on a page your staff sign in to.\n// adminKey should come from your server after sign-in,\n// never from code that every visitor downloads.\nexport function AnalyticsPanel({ adminKey }) {\n  return <TrailWidget adminKey={adminKey} position=\"bottom-right\" />;\n}"
       }
+    ],
+    features: [
+      {
+        title: "Automatic tracking",
+        text: "Page views, clicks, scrolling, forms and errors are recorded once the provider is in place."
+      },
+      {
+        title: "Turn parts off",
+        text: "Switch off any tracker you don’t want, such as clipboard or form tracking."
+      },
+      {
+        title: "Your own events",
+        text: "The useAnalytics hook has calls for orders, carts, ratings, A/B tests and more."
+      },
+      {
+        title: "Short connection drops",
+        text: "Unsent events are kept in the browser and sent when the connection returns."
+      }
+    ],
+    optionsTitle: "Settings for TrailProvider",
+    options: [
+      {
+        name: "endpoint",
+        def: "Required",
+        desc: "Address of your Trail server, such as /api/jungtrail."
+      },
+      {
+        name: "enableScrollTracking",
+        def: "On",
+        desc: "Scroll depth."
+      },
+      {
+        name: "enableTimeTracking",
+        def: "On",
+        desc: "Time on each page."
+      },
+      {
+        name: "enableErrorTracking",
+        def: "On",
+        desc: "JavaScript errors."
+      },
+      {
+        name: "enableFormTracking",
+        def: "On",
+        desc: "Form use."
+      },
+      {
+        name: "enableClipboardTracking",
+        def: "On",
+        desc: "Copied text events."
+      },
+      {
+        name: "enableWebVitals",
+        def: "On",
+        desc: "Page speed measurements."
+      },
+      {
+        name: "enableAuthTracking",
+        def: "On",
+        desc: "Sign-in and password reset events."
+      }
+    ],
+    notes: [
+      "Never put the admin key in code that visitors download. Anyone could copy it and read your statistics.",
+      "You also need a server part: @junglans/trail-server for Node.js or junglans-trail for Python."
     ],
     faq: [
       {
-        q: "Does @junglans/trail-react slow down page performance?",
-        a: "No. Events are debounced, batched in memory, and sent using navigator.sendBeacon when available or asynchronously via non-blocking fetch. In-browser heatmap calculations run on an isolated HTML5 canvas."
+        q: "Does it work with Next.js?",
+        a: "Yes. Put the provider in a client component by adding “use client” at the top of the file."
       },
       {
-        q: "Does it work with Server-Side Rendering (Next.js, Remix)?",
-        a: "Yes. Wrap your client components or app root. In Next.js App Router, mark the provider container file with 'use client'."
-      }
-    ]
-  },
-  {
-    id: "jung",
-    slug: "jung",
-    pypiPackageName: "jung",
-    name: "jung",
-    shortName: "jung AI Sidecar",
-    registry: "pypi",
-    registryUrl: "https://pypi.org/project/jung/",
-    repoUrl: "https://github.com/jung/jung",
-    version: "0.1.2",
-    badge: "Python 3.11+ / Git Sidecar",
-    ecosystem: "python",
-    category: "AI Version Control",
-    runtime: "Python 3.11+ & Git",
-    installCommands: {
-      pip: "pip install jung",
-      uv: "uv add jung",
-      poetry: "poetry add jung"
-    },
-    tagline: "A Version Control Sidecar for AI-Assisted Development with Prompt, Plan, Cost & Diff Attribution",
-    summary: "Git tracks WHAT changed. jung tracks WHY and WHO (human or AI agent). A local-first development sidecar that captures conversation logs, multi-step plans, tool executions, token expenditures, and human-vs-agent code attribution behind every code change — permanently linked to git diffs.",
-    highlights: [
-      "Permanent AI Prompt-to-Diff Provenance",
-      "Human vs. Agent Line Attribution (jung blame)",
-      "Real-Time Token Usage & Financial Cost Auditing",
-      "Rich CLI with 24+ Commands & Interactive Web Dashboard"
-    ],
-    stats: [
-      { label: "ATTRIBUTION ACCURACY", value: "100%" },
-      { label: "STORAGE ARCHITECTURE", value: "SQLite + SHA-256 Blobs" },
-      { label: "GIT HOOK SPEED", value: "<15ms" },
-      { label: "CLI COMMANDS", value: "24+" }
-    ],
-    cliCommandsList: [
-      { command: "jung init", desc: "Initializes a .jung/ store with SQLite index and content-addressed blob store in the repository. Automatically installs a Git post-commit hook." },
-      { command: "jung watch", desc: "Starts the background daemon to discover IDE sessions (Antigravity, Cursor, Claude Code) and correlate file modifications to conversation turns." },
-      { command: "jung status", desc: "Checks daemon health, active branch, last AI-attributed commit, uncommitted changes, and store statistics." },
-      { command: "jung log", desc: "Lists captured sessions, conversation turns, actor attribution, models used, and estimated USD costs." },
-      { command: "jung show <turn-id>", desc: "Displays full turn context: prompt/response content, multi-step agent plans, tool calls, and syntax-highlighted diffs." },
-      { command: "jung diff [turn-id]", desc: "Compares file changes produced in specific conversation turns or across entire AI sessions." },
-      { command: "jung blame <file>", desc: "Like git blame, but shows whether each line was authored by a human or AI agent, plus turn ID and date." },
-      { command: "jung cost", desc: "Summarizes token expenditures and financial costs grouped by session, calendar day, or AI model (Gemini, Claude, GPT)." },
-      { command: "jung search <query>", desc: "High-speed full-text search across turns, agent reasoning, and markdown artifacts using SQLite FTS5." },
-      { command: "jung dashboard --open", desc: "Spawns a local-first interactive web dashboard to browse conversation threads, diff lineages, and cost charts." },
-      { command: "jung commit -m 'msg'", desc: "Creates an explicit checkpoint snapshot of AI changes and conversation context." },
-      { command: "jung branch <name>", desc: "Branches development context for isolated AI experimentation without disturbing the main timeline." }
-    ],
-    quickstarts: [
-      {
-        title: "Quickstart Workflow",
-        language: "bash",
-        filename: "terminal",
-        code: `# 1. Install the CLI sidecar
-pip install jung
-
-# 2. Initialize in your repository
-cd my-project
-jung init
-
-# 3. Start the background watcher
-jung watch
-
-# 4. Check status and browse captured AI context
-jung status
-jung log
-jung cost
-jung blame src/main.py
-
-# 5. Launch the local web dashboard
-jung dashboard --open`
-      }
-    ],
-    faq: [
-      {
-        q: "Does jung replace Git?",
-        a: "No. jung works alongside git. It reads git state (HEAD commit, diffs) and attaches conversation turns and token attribution to commits, but never alters git history or pushes to remote repositories automatically."
-      },
-      {
-        q: "How does jung blame determine who wrote a line?",
-        a: "jung monitors the filesystem during active IDE assistant sessions and correlates file modification timestamps with assistant tool calls and responses, accurately classifying human edits versus agent generations."
-      },
-      {
-        q: "What IDEs and AI assistants are supported?",
-        a: "Out of the box, jung includes native log adapters for Gemini Antigravity, Cursor, Claude Code, and configurable custom JSONL transcript streams."
+        q: "Does it send data to Junglans?",
+        a: "No. It sends events only to the address you set as the endpoint."
       }
     ]
   },
   {
     id: "junglans-trail",
     slug: "junglans-trail",
-    pypiPackageName: "junglans-trail",
     name: "junglans-trail",
-    shortName: "Trail Python",
-    registry: "pypi",
+    group: "analytics",
+    registry: "PyPI",
+    version: "0.6.0",
+    runtime: "Python 3.8+ with FastAPI",
     registryUrl: "https://pypi.org/project/junglans-trail/",
-    repoUrl: "https://github.com/junglans/trail",
-    version: "0.1.0",
-    badge: "Python / FastAPI Middleware",
-    ecosystem: "python",
-    category: "Backend Middleware",
-    runtime: "Python 3.8+ (FastAPI & Starlette)",
-    installCommands: {
-      pip: "pip install junglans-trail",
-      uv: "uv add junglans-trail",
-      poetry: "poetry add junglans-trail"
-    },
-    tagline: "Embedded Local-First Analytics & On-Page Heatmap Middleware for Python (FastAPI & Starlette)",
-    summary: "Zero standalone servers. Store all telemetry, on-page heatmap coordinates, e-commerce transactions, and diagnostic events directly in your Python application's local SQLite database under /api/jungtrail with 104 capabilities built-in.",
-    highlights: [
-      "Drop-in 3-Line FastAPI / Starlette Middleware",
-      "Python TrailClient for Backend Telemetry Tracking",
-      "Native SQLite WAL Storage under /api/jungtrail",
-      "104 Capabilities: Auth, Heatmaps, E-Commerce, Errors"
-    ],
-    stats: [
-      { label: "CAPABILITIES", value: "104" },
-      { label: "FRAMEWORK", value: "FastAPI / Starlette" },
-      { label: "DATABASE", value: "SQLite WAL" },
-      { label: "SETUP TIME", value: "<30s" }
-    ],
-    quickstarts: [
+    tagline: "The server part of Trail, for Python",
+    summary: "Adds the same analytics addresses to a FastAPI app, so you can use Trail without Node.js on the server.",
+    install: [
       {
-        title: "FastAPI Middleware Setup",
-        language: "python",
-        filename: "main.py",
-        code: `from fastapi import FastAPI
-from junglans_trail import jungtrail_fastapi_middleware
-
-app = FastAPI(title="My Enterprise Service")
-
-# Mount all 104 analytics, heatmap, and telemetry endpoints under /api/jungtrail
-storage = jungtrail_fastapi_middleware(
-    app,
-    db_name="analytics.db",       # Custom SQLite WAL database
-    db_path="data/analytics.db",  # Storage path
-    admin_key="your-admin-secret" # Protects stats, export, and heatmap endpoints
-)
-
-@app.get("/")
-def home():
-    return {"message": "Hello from Junglans Trail"}
-`
+        label: "pip",
+        code: "pip install junglans-trail"
       },
       {
-        title: "Python Backend Event Tracking",
-        language: "python",
-        filename: "services/orders.py",
-        code: `from junglans_trail import TrailClient
-
-client = TrailClient(
-    endpoint="http://localhost:8000/api/jungtrail",
-    write_key="optional-write-key"
-)
-
-# Track an e-commerce purchase from Python
-client.track(
-    event_type="purchase",
-    route="/checkout/success",
-    meta={"order_id": "ord_9901", "revenue": 149.00, "items_count": 2}
-)
-
-# Track authentication & security events
-client.track(
-    event_type="login_success",
-    route="/api/v1/auth/login",
-    meta={"provider": "github", "user_id": "usr_abc"}
-)
-
-client.flush()`
+        label: "uv",
+        code: "uv add junglans-trail"
+      },
+      {
+        label: "poetry",
+        code: "poetry add junglans-trail"
       }
     ],
-    apiEndpoints: [
-      { method: "POST", path: "/api/jungtrail/events", desc: "Ingest batch telemetry events from client or server." },
-      { method: "GET", path: "/api/jungtrail/heatmap", desc: "Retrieve spatial coordinates for live visual DOM heatmaps." },
-      { method: "GET", path: "/api/jungtrail/stats", desc: "Aggregate core metrics: clicks, page views, scroll depth, error rates." },
-      { method: "GET", path: "/api/jungtrail/stats/ecommerce", desc: "Revenue metrics, conversion rates, cart abandonment data." },
-      { method: "GET", path: "/api/jungtrail/export", desc: "Export captured telemetry in JSON or CSV format." }
+    examples: [
+      {
+        label: "FastAPI",
+        filename: "main.py",
+        code: "import os\nfrom fastapi import FastAPI\nfrom junglans_trail import jungtrail_fastapi_middleware\n\napp = FastAPI()\n\njungtrail_fastapi_middleware(\n    app,\n    db_path=\"data/analytics.db\",\n    admin_key=os.environ[\"TRAIL_ADMIN_KEY\"],\n)"
+      },
+      {
+        label: "Track from Python",
+        filename: "orders.py",
+        code: "from junglans_trail import TrailClient\n\nclient = TrailClient(endpoint=\"http://localhost:8000/api/jungtrail\")\n\nclient.track(\n    event_type=\"purchase\",\n    route=\"/checkout/success\",\n    meta={\"order_id\": \"ord_9901\", \"revenue\": 149.00},\n)\n\nclient.flush()"
+      }
+    ],
+    features: [
+      {
+        title: "Fits into FastAPI",
+        text: "One function call adds the analytics addresses to your existing app."
+      },
+      {
+        title: "Same data as the Node.js version",
+        text: "It works with @junglans/trail-react in the browser."
+      },
+      {
+        title: "Track from your backend",
+        text: "Send events such as orders and sign-ins straight from Python."
+      },
+      {
+        title: "Local storage",
+        text: "Events are saved in a SQLite file on your server."
+      }
+    ],
+    options: [
+      {
+        name: "db_name",
+        def: "jungtrail.db",
+        desc: "Name of the database file."
+      },
+      {
+        name: "db_path",
+        def: "./data/<db_name>",
+        desc: "Where the database file is kept."
+      },
+      {
+        name: "admin_key",
+        def: "None",
+        desc: "Secret needed to read the statistics. Without it, anyone can read them."
+      }
+    ],
+    endpoints: [
+      {
+        method: "POST",
+        path: "/api/jungtrail/events",
+        desc: "Receives events from your site",
+        key: "No"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/heatmap",
+        desc: "Click positions for one page",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats",
+        desc: "Views, clicks, scroll depth, errors and page speed",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/ecommerce",
+        desc: "Orders, revenue and abandoned carts",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/experiments",
+        desc: "Results of A/B tests and feature flags",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/feedback",
+        desc: "Ratings and written feedback",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/auth",
+        desc: "Sign-ins, registrations and password resets",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/stats/session",
+        desc: "Session length, bounce rate and activity",
+        key: "Yes"
+      },
+      {
+        method: "POST",
+        path: "/api/jungtrail/session/purge",
+        desc: "Deletes the data for one session or user",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/export",
+        desc: "Downloads events as JSON or CSV",
+        key: "Yes"
+      },
+      {
+        method: "GET",
+        path: "/api/jungtrail/health",
+        desc: "Shows whether the service is running",
+        key: "No"
+      }
+    ],
+    notes: [
+      "Always set an admin key. Without one, anyone who knows the address can read your statistics."
     ],
     faq: [
       {
-        q: "Does junglans-trail support async FastAPI routes?",
-        a: "Yes. Ingestion and dispatch are fully non-blocking and optimized for high-concurrency ASGI servers like Uvicorn and Hypercorn."
+        q: "Can I use it with the React package?",
+        a: "Yes. Point the endpoint in TrailProvider at your FastAPI address."
       },
       {
-        q: "Can I use junglans-trail alongside @junglans/trail-react on the frontend?",
-        a: "Yes, they are 100% interoperable! Mount junglans-trail onto your FastAPI backend and point <TrailProvider endpoint='/api/jungtrail'> from @junglans/trail-react to your FastAPI API."
+        q: "Does it work with Django or Flask?",
+        a: "There’s no ready-made setup for them. It’s built for FastAPI and Starlette."
+      }
+    ]
+  },
+  {
+    id: "jung",
+    slug: "jung",
+    name: "jung",
+    group: "ai",
+    registry: "PyPI",
+    version: "0.4.4",
+    runtime: "Python 3.11+ and Git",
+    registryUrl: "https://pypi.org/project/jung/",
+    productLink: "/product/jung",
+    tagline: "See which code came from AI, and why",
+    summary: "A command-line tool that works beside Git. It links code changes to the AI conversation, plan and cost behind them.",
+    install: [
+      {
+        label: "pip",
+        code: "pip install jung"
+      },
+      {
+        label: "uv",
+        code: "uv add jung"
+      },
+      {
+        label: "poetry",
+        code: "poetry add jung"
+      }
+    ],
+    examples: [
+      {
+        label: "First steps",
+        filename: "Terminal",
+        code: "cd my-project\njung init      # create the .jung folder\njung watch     # start watching in the background\njung log       # see recorded AI sessions\njung cost      # see token use and estimated cost\njung blame src/main.py\n\njung dashboard --open"
+      }
+    ],
+    features: [
+      {
+        title: "Who wrote each line",
+        text: "See whether a line came from a person or an AI agent, with a link to the conversation."
+      },
+      {
+        title: "The full story of a change",
+        text: "Read the prompt, plan and tool calls that led to it."
+      },
+      {
+        title: "Cost by day, session or model",
+        text: "Estimates are based on the tokens each session used."
+      },
+      {
+        title: "Undo and branch",
+        text: "Save checkpoints of AI changes, go back a version or try something on a branch."
+      },
+      {
+        title: "Stored on your computer",
+        text: "History is kept in a .jung folder in your project. Sharing it with a remote is optional."
+      }
+    ],
+    commands: [
+      {
+        name: "jung init",
+        desc: "Sets up jung in the current project."
+      },
+      {
+        name: "jung watch",
+        desc: "Starts watching for AI sessions and file changes."
+      },
+      {
+        name: "jung stop",
+        desc: "Stops watching."
+      },
+      {
+        name: "jung status",
+        desc: "Shows whether it’s running and what has changed."
+      },
+      {
+        name: "jung log",
+        desc: "Lists recorded sessions."
+      },
+      {
+        name: "jung show <turn-id>",
+        desc: "Shows one exchange with the AI in full."
+      },
+      {
+        name: "jung diff <turn-id>",
+        desc: "Shows the file changes from an exchange."
+      },
+      {
+        name: "jung blame <file>",
+        desc: "Shows who or what wrote each line."
+      },
+      {
+        name: "jung cost",
+        desc: "Adds up tokens and estimated cost."
+      },
+      {
+        name: "jung search <query>",
+        desc: "Searches past conversations."
+      },
+      {
+        name: "jung commit",
+        desc: "Saves a checkpoint of AI changes."
+      },
+      {
+        name: "jung revert <file>",
+        desc: "Puts a file or line back to an earlier version."
+      },
+      {
+        name: "jung report",
+        desc: "Creates daily, weekly or cost reports."
+      },
+      {
+        name: "jung dashboard",
+        desc: "Opens the web dashboard."
+      }
+    ],
+    notes: [
+      "Google Antigravity support is ready. Cursor support is in beta and switched off until you enable it.",
+      "Matching a change to an AI session is based on timing, so it can sometimes be wrong.",
+      "The .jung folder holds your AI conversations. Check what’s in it before you share a project."
+    ],
+    faq: [
+      {
+        q: "Does jung replace Git?",
+        a: "No. It works beside Git and doesn’t commit to Git by itself."
+      },
+      {
+        q: "Which AI coding tools does it support?",
+        a: "Google Antigravity is supported, and Cursor support is in beta. There’s a setting for Claude Code, but the documentation doesn’t list it as finished."
+      },
+      {
+        q: "Is it free?",
+        a: "Yes. It’s published under the MIT licence."
       }
     ]
   }

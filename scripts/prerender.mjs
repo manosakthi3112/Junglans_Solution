@@ -33,6 +33,7 @@ const routes = [
   '/ai-software-development',
   '/enterprise-ai',
   '/local-first-software',
+  '/products',
   '/packages',
   ...packagesData.map((p) => `/packages/${p.slug}`),
   '/blogs',
@@ -40,7 +41,8 @@ const routes = [
   '/contact',
   '/privacy',
   '/terms',
-  ...projectsData.map((p) => `/project/${p.id}`),
+  '/404',
+  ...projectsData.map((p) => `/product/${p.slug}`),
   ...blogsData.map((b) => `/blog/${b.slug}`)
 ];
 
@@ -103,7 +105,8 @@ for (const route of routes) {
       `<div id="root">${bodyWithoutHeadTags}</div>`
     );
 
-  const outPath = route === '/' ? join(distDir, 'index.html') : join(distDir, route, 'index.html');
+  // Vercel serves 404.html, with a 404 status, for any address that doesn't exist
+  const outPath = route === '/404' ? join(distDir, '404.html') : route === '/' ? join(distDir, 'index.html') : join(distDir, route, 'index.html');
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, html, 'utf8');
   console.log(`  prerendered ${route}`);

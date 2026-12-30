@@ -42,7 +42,7 @@ export default function FounderSpotlight() {
     <div id="founder" className="rounded-xl p-5 sm:p-8 bg-white border border-[#A7F3D0] my-6 sm:my-10 relative overflow-hidden shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100 relative z-10">
         <div>
-          <div className="flex items-center gap-2 font-mono text-[10px] sm:text-xs text-[#059669] font-medium uppercase tracking-widest">
+          <div className="flex items-center gap-2 font-mono text-[10px] sm:text-xs text-[#047857] font-medium uppercase tracking-widest">
             <span className="w-2 h-2 rounded-full bg-[#10B981]"></span>
             EXECUTIVE LEADERSHIP SPOTLIGHT
           </div>
@@ -50,7 +50,7 @@ export default function FounderSpotlight() {
             Founders &amp; Executive Leadership
           </h2>
         </div>
-        <span className="font-mono text-xs text-[#059669] bg-[#ECFDF5] px-3.5 py-1.5 rounded-full border border-[#A7F3D0] font-medium w-fit">
+        <span className="font-mono text-xs text-[#047857] bg-[#ECFDF5] px-3.5 py-1.5 rounded-full border border-[#A7F3D0] font-medium w-fit">
           JUNGLANS SOLUTIONS
         </span>
       </div>
@@ -69,15 +69,15 @@ export default function FounderSpotlight() {
                 >
                   {founder.avatar}
                 </div>
-                <span className="font-mono text-[10px] font-medium uppercase tracking-wider px-3 py-1 rounded-full bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wider px-3 py-1 rounded-full bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">
                   {founder.badge}
                 </span>
               </div>
 
-              <h3 className="font-body text-xl font-medium text-[#08090c] group-hover:text-[#059669] transition-colors">
+              <h3 className="font-body text-xl font-medium text-[#08090c] group-hover:text-[#047857] transition-colors">
                 {founder.name}
               </h3>
-              <div className="font-mono text-xs text-[#059669] font-medium mt-1 mb-3">
+              <div className="font-mono text-xs text-[#047857] font-medium mt-1 mb-3">
                 {founder.role}
               </div>
 
@@ -96,7 +96,7 @@ export default function FounderSpotlight() {
                     </div>
                     <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
                       {founder.skills.map((skill, sIdx) => (
-                        <span key={sIdx} className="px-2.5 py-1 bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] rounded-full">
+                        <span key={sIdx} className="px-2.5 py-1 bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] rounded-full">
                           {skill}
                         </span>
                       ))}
@@ -106,13 +106,13 @@ export default function FounderSpotlight() {
               )}
 
               <div className="mt-3 mb-4">
-                <span className="font-mono text-[11px] bg-white text-[#059669] px-3 py-1.5 rounded-lg border border-[#A7F3D0] font-medium inline-block">
+                <span className="font-mono text-[11px] bg-white text-[#047857] px-3 py-1.5 rounded-lg border border-[#A7F3D0] font-medium inline-block">
                   {founder.domain}
                 </span>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#A7F3D0]/50 flex items-center justify-between font-mono text-xs font-medium text-[#059669]">
+            <div className="pt-4 border-t border-[#A7F3D0]/50 flex items-center justify-between font-mono text-xs font-medium text-[#047857]">
               <a href={`mailto:${founder.email}`} className="hover:text-[#10B981] transition flex items-center gap-1.5">
                 Email ↗
               </a>
@@ -137,7 +137,7 @@ export default function FounderSpotlight() {
         </span>
         <button
           onClick={() => setExpanded(!expanded)}
-          className="px-4 py-2 rounded-lg bg-[#ECFDF5] hover:bg-[#10B981] text-[#059669] hover:text-white border border-[#A7F3D0] font-medium transition flex items-center justify-center gap-1.5 cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-[#ECFDF5] hover:bg-[#047857] text-[#047857] hover:text-white border border-[#A7F3D0] font-medium transition flex items-center justify-center gap-1.5 cursor-pointer"
         >
           {expanded ? 'Show Less ↑' : 'See Detailed Research Bio ↓'}
         </button>

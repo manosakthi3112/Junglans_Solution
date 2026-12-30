@@ -56,7 +56,9 @@ export default function Seo({
   noIndex = false,
 }) {
   const canonical = `${SITE_URL}${path === '/' ? '/' : path.replace(/\/+$/, '')}`;
-  const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  // Google cuts titles off at roughly 60 characters, so the company name is added only when it fits
+  const branded = `${title} | ${SITE_NAME}`;
+  const fullTitle = title.includes(SITE_NAME) || branded.length > 60 ? title : branded;
   // robots.txt controls crawling; noindex controls indexing — per Google docs, never use Disallow to hide from index
   const robotsContent = noIndex
     ? 'noindex, nofollow'

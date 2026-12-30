@@ -35,7 +35,7 @@ export default function SecurityComplianceSection() {
   return (
     <div className="rounded-xl p-6 sm:p-8 md:p-12 bg-white border border-[#A7F3D0] my-10 sm:my-16 shadow-sm">
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-        <div className="font-mono text-xs text-[#059669] mb-3 font-medium uppercase tracking-widest">
+        <div className="font-mono text-xs text-[#047857] mb-3 font-medium uppercase tracking-widest">
           ENTERPRISE SECURITY &amp; AUDITABILITY
         </div>
         <h2 className="font-heading font-normal text-3xl sm:text-4xl text-[#08090c] tracking-[-0.02em]">
@@ -53,13 +53,13 @@ export default function SecurityComplianceSection() {
             onClick={() => setActiveBadgeIndex(idx)}
             className={`p-3.5 sm:p-4 rounded-xl border transition text-left cursor-pointer ${
               activeBadgeIndex === idx
-                ? 'bg-[#10B981] text-white border-[#10B981]'
+                ? 'bg-[#047857] text-white border-[#047857]'
                 : 'bg-[#F4FBF7] text-[#08090c] border-[#A7F3D0] hover:bg-[#ECFDF5]'
             }`}
           >
             <span
               className={`text-[9px] font-medium px-2 py-0.5 rounded-full uppercase block w-fit mb-2 ${
-                activeBadgeIndex === idx ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669]'
+                activeBadgeIndex === idx ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#047857]'
               }`}
             >
               {badge.tag}
@@ -70,7 +70,7 @@ export default function SecurityComplianceSection() {
       </div>
 
       <div className="p-5 sm:p-6 rounded-xl bg-[#F4FBF7] border border-[#A7F3D0] text-center max-w-2xl mx-auto mb-6">
-        <div className="font-mono text-xs text-[#059669] font-medium mb-1 uppercase tracking-wider">
+        <div className="font-mono text-xs text-[#047857] font-medium mb-1 uppercase tracking-wider">
           {complianceBadges[activeBadgeIndex].tag} DETAILS
         </div>
         <h3 className="font-body text-xl sm:text-2xl font-medium text-[#08090c] mb-2">
@@ -84,7 +84,7 @@ export default function SecurityComplianceSection() {
       <div className="text-center">
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 font-body text-sm bg-[#ECFDF5] hover:bg-[#10B981] text-[#059669] hover:text-white border border-[#A7F3D0] px-6 py-3 rounded-lg font-medium transition"
+          className="inline-flex items-center gap-2 font-body text-sm bg-[#ECFDF5] hover:bg-[#047857] text-[#047857] hover:text-white border border-[#A7F3D0] px-6 py-3 rounded-lg font-medium transition"
         >
           Inquire About Enterprise Compliance Audits ↗
         </Link>

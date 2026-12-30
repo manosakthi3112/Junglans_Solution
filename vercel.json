@@ -21,32 +21,132 @@
     },
     {
       "source": "/products/junglans-project-manager",
-      "destination": "/project/project-0",
+      "destination": "/product/junglans-project-manager",
       "permanent": true
     },
     {
       "source": "/products/junglans-ide",
-      "destination": "/project/project-2",
+      "destination": "/product/junglans-ide",
       "permanent": true
     },
     {
       "source": "/products/junglans-chat",
-      "destination": "/project/project-3",
+      "destination": "/product/junglans-chat",
       "permanent": true
     },
     {
       "source": "/products/talktodb",
-      "destination": "/project/project-5",
+      "destination": "/product/talktodb",
       "permanent": true
     },
     {
       "source": "/products/botforge",
-      "destination": "/project/project-10",
+      "destination": "/product/botforge",
       "permanent": true
     },
     {
       "source": "/products/junglans-ai-notes",
-      "destination": "/project/project-6",
+      "destination": "/product/junglans-ai-notes",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-0",
+      "destination": "/product/junglans-project-manager",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-1",
+      "destination": "/product/jung",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-2",
+      "destination": "/product/junglans-ide",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-3",
+      "destination": "/product/junglans-chat",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-5",
+      "destination": "/product/talktodb",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-6",
+      "destination": "/product/junglans-ai-notes",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-7",
+      "destination": "/product/junglans-expense-tracker",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-8",
+      "destination": "/product/junglans-leads",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-9",
+      "destination": "/product/junglans-focus-calendar",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-10",
+      "destination": "/product/botforge",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-11",
+      "destination": "/product/junglans-offline-expense-tracker",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-12",
+      "destination": "/product/junglasncode",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-13",
+      "destination": "/product/cinematic-ai-engine",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-14",
+      "destination": "/product/automated-video-generator",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-15",
+      "destination": "/product/junglans-arcade",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-16",
+      "destination": "/product/junglans-secure-notes",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-17",
+      "destination": "/product/stock-video-intelligence",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-18",
+      "destination": "/product/junglans-ml-visualizer",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-19",
+      "destination": "/product/junglans-anonymous-chat",
+      "permanent": true
+    },
+    {
+      "source": "/project/project-20",
+      "destination": "/product/pollachi-express",
       "permanent": true
     },
     {
@@ -59,12 +159,6 @@
       ],
       "destination": "https://www.junglans.in/:path*",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [
