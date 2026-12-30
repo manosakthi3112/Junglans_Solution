@@ -1,586 +1,274 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { blogsData } from '../data/blogsData';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
+const services = [
+  { to: '/ai-software-development', label: 'AI software development', text: 'Assistants, agents and automations' },
+  { to: '/enterprise-ai', label: 'Private AI', text: 'Models that run on your own servers' },
+  { to: '/local-first-software', label: 'Local-first apps', text: 'Software that also works offline' }
+];
+
+const links = [
+  { to: '/#websites', label: 'Work' },
+  { to: '/products', label: 'Products', match: /^\/(products?|project)/ },
+  { to: '/packages', label: 'Developers', match: /^\/packages/ },
+  { to: '/blogs', label: 'Blog', match: /^\/blog/ },
+  { to: '/team', label: 'About', match: /^\/team/ }
+];
+
+const pageName = (path) =>
+  services.find((s) => s.to === path)?.label || links.find((l) => l.match?.test(path))?.label || 'Junglans Solutions';
+
+const BAR = 64; // height of the full bar
+const MINI = 48; // height once it has shrunk
+
+// One pill that changes size: the full menu, a small "you are here" view while
+// reading down the page, and a taller panel for the services or the phone menu.
 export default function Navbar() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null); // 'services' | 'products' | 'company' | null
+  const { pathname, key } = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [section, setSection] = useState('');
+  const [size, setSize] = useState(null);
+  const [mark, setMark] = useState(null);
+  const island = useRef(null);
+  const full = useRef(null);
+  const mini = useRef(null);
+  const panel = useRef(null);
+  const row = useRef(null);
+  const ring = useRef(null);
+  const closeTimer = useRef(null);
 
-  const timeoutRef = useRef(null);
-  const navRef = useRef(null);
+  const open = servicesOpen || mobileOpen;
+  const compact = reading && !hovered && !focused && !open;
+  const servicesActive = services.some((s) => s.to === pathname);
 
-  const handleMouseEnter = (name) => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setOpenDropdown(name);
-  };
-
-  const handleMouseLeave = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-    timeoutRef.current = setTimeout(() => {
-      setOpenDropdown(null);
-    }, 180);
-  };
-
-  const handleDropdownClick = (e, name) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setOpenDropdown((prev) => (prev === name ? null : name));
-  };
+  // Close menus after any navigation
+  useEffect(() => {
+    setMobileOpen(false);
+    setServicesOpen(false);
+  }, [key]);
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (navRef.current && !navRef.current.contains(event.target)) {
-        setOpenDropdown(null);
-      }
+    const onPointer = (e) => {
+      if (island.current.contains(e.target)) return;
+      setServicesOpen(false);
+      setMobileOpen(false);
     };
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setOpenDropdown(null);
-        setMobileMenuOpen(false);
-      }
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setServicesOpen(false);
+      setMobileOpen(false);
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('touchstart', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
-
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+      clearTimeout(closeTimer.current);
     };
   }, []);
 
-  const handleNavClick = (sectionId) => {
-    setMobileMenuOpen(false);
-    setOpenDropdown(null);
-    if (location.pathname !== '/') {
-      navigate('/', { state: { scrollTo: sectionId } });
-    } else {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+  // The pill can only animate between known sizes, so its contents are measured.
+  useEffect(() => {
+    const measure = () => setSize({ full: full.current.offsetWidth, mini: mini.current.offsetWidth, panel: panel.current.offsetHeight });
+    const watch = new ResizeObserver(measure);
+    [full, mini, panel].forEach((r) => watch.observe(r.current));
+    return () => watch.disconnect();
+  }, []);
+
+  // Shrinks on the way down, returns on the way up, and tracks progress and the current section.
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      ring.current.style.strokeDashoffset = 1 - (room > 0 ? Math.min(1, Math.max(0, y / room)) : 0);
+      if (y < 140) setReading(false);
+      else if (Math.abs(y - last) > 6) setReading(y > last);
+      if (Math.abs(y - last) > 6) last = y;
+      let current = '';
+      document.querySelectorAll('main h2').forEach((h) => {
+        if (!h.closest('a') && h.getBoundingClientRect().top < window.innerHeight * 0.45) current = h.textContent;
+      });
+      setSection(y < 140 ? '' : current);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  // A highlight slides to the link under the pointer, then back to the current page.
+  const moveMark = (el) => setMark(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
+  const restMark = () => moveMark(row.current?.querySelector('[data-active="true"]'));
+  useEffect(restMark, [pathname, size?.full]);
+
+  const enter = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer.current);
+    setHovered(true);
+  };
+  const leave = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    closeTimer.current = setTimeout(() => {
+      setHovered(false);
+      setServicesOpen(false);
+      restMark();
+    }, 160);
+  };
+  const expand = () => {
+    if (!compact) return;
+    setReading(false);
+    if (window.innerWidth < 1280) setMobileOpen(true);
   };
 
-  const isTeamPage = location.pathname === '/team';
-  const isBlogsPage = location.pathname.startsWith('/blog');
-  const isPackagesPage = location.pathname.startsWith('/packages');
-  const isServicesPage = ['/ai-software-development', '/enterprise-ai', '/local-first-software'].includes(location.pathname);
+  const itemClass = 'relative h-11 px-4 inline-flex items-center rounded-full text-white';
+  const box = size && {
+    width: compact ? size.mini : size.full,
+    height: (compact ? MINI : BAR) + (open ? size.panel : 0)
+  };
 
   return (
-    <nav
-      ref={navRef}
-      className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-[#A7F3D0]/70 px-3 sm:px-6 md:px-12 py-2.5 sm:py-3 shadow-xs"
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Brand Logo & Name */}
-        <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group" onClick={() => setMobileMenuOpen(false)}>
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] p-1 sm:p-1.5 flex items-center justify-center transform group-hover:scale-105 transition-all duration-200 overflow-hidden flex-shrink-0">
-            <img
-              src="/squirrel_logo-128.webp"
-              alt="Junglans Solutions — Enterprise Software & AI Systems"
-              width="48"
-              height="48"
-              loading="eager"
-              decoding="async"
-              className="w-full h-full object-contain rounded-lg"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-heading font-normal text-xl sm:text-2xl leading-none tracking-[-0.02em] text-[#08090c] group-hover:text-[#059669] transition-colors">
-              Junglans Solutions
-            </span>
-            <span className="font-mono text-[8px] sm:text-[9.5px] text-[#059669] mt-0.5 sm:mt-1 tracking-widest uppercase font-medium">
-              SOLUTIONS // ENTERPRISE SYSTEMS
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-7 font-body text-[14px] font-medium text-slate-600">
-          {/* 1. Solutions Dropdown */}
+    <>
+      <div aria-hidden="true" className="h-20 bg-white" />
+      <nav aria-label="Main" className="fixed top-3 inset-x-0 z-50 flex justify-center pointer-events-none">
+        <div
+          ref={island}
+          className={`island pointer-events-auto relative overflow-hidden ${compact ? 'cursor-pointer' : ''}`}
+          style={box || { height: BAR }}
+          onPointerEnter={enter}
+          onPointerLeave={leave}
+          onClick={expand}
+          onFocus={(e) => { if (e.target.matches(':focus-visible')) setFocused(true); }}
+          onBlur={(e) => {
+            if (e.currentTarget.contains(e.relatedTarget)) return;
+            setFocused(false);
+            if (e.relatedTarget) setServicesOpen(false);
+          }}
+        >
           <div
-            className="relative"
-            onMouseEnter={() => handleMouseEnter('services')}
-            onMouseLeave={handleMouseLeave}
+            ref={full}
+            style={{ height: BAR }}
+            className={`island-view relative left-1/2 -translate-x-1/2 w-[calc(100vw-1.5rem)] max-w-md xl:w-max xl:max-w-none pl-3 pr-2.5 flex items-center justify-between xl:gap-8 ${compact ? 'opacity-0 pointer-events-none' : ''}`}
           >
-            <button
-              type="button"
-              onClick={(e) => handleDropdownClick(e, 'services')}
-              aria-expanded={openDropdown === 'services'}
-              className={`flex items-center gap-1.5 hover:text-[#10B981] transition cursor-pointer ${
-                isServicesPage ? 'text-[#059669] underline underline-offset-4' : 'text-[#08090c]'
-              }`}
-            >
-              <span>Solutions</span>
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                className={`transition-transform duration-200 ${openDropdown === 'services' ? 'rotate-180' : ''}`}
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            {openDropdown === 'services' && (
-              <div
-                className="absolute top-full left-0 pt-2 z-50 animate-fade-in-up before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3"
-                onMouseEnter={() => handleMouseEnter('services')}
-                onMouseLeave={handleMouseLeave}
-              >
-                <div className="w-72 bg-white border border-[#A7F3D0] rounded-xl shadow-lg p-2">
-                  <Link
-                    to="/ai-software-development"
-                    onClick={() => { setOpenDropdown(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>AI Software Development</span>
-                      <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">INDIA</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Custom private LLMs &amp; agents</div>
-                  </Link>
-
-                  <Link
-                    to="/enterprise-ai"
-                    onClick={() => { setOpenDropdown(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>Enterprise AI Solutions</span>
-                      <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">AIR-GAPPED</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Sovereign multi-agent swarms</div>
-                  </Link>
-
-                  <Link
-                    to="/local-first-software"
-                    onClick={() => { setOpenDropdown(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>Local-First Software</span>
-                      <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">OFFLINE</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Zero telemetry offline-first apps</div>
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* 2. Products Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => handleMouseEnter('products')}
-            onMouseLeave={handleMouseLeave}
-          >
-            <button
-              type="button"
-              onClick={(e) => handleDropdownClick(e, 'products')}
-              aria-expanded={openDropdown === 'products'}
-              className="flex items-center gap-1.5 hover:text-[#10B981] transition cursor-pointer text-[#08090c]"
-            >
-              <span>Products</span>
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                className={`transition-transform duration-200 ${openDropdown === 'products' ? 'rotate-180' : ''}`}
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            {openDropdown === 'products' && (
-              <div
-                className="absolute top-full left-0 pt-2 z-50 animate-fade-in-up before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3"
-                onMouseEnter={() => handleMouseEnter('products')}
-                onMouseLeave={handleMouseLeave}
-              >
-                <div className="w-64 bg-white border border-[#A7F3D0] rounded-xl shadow-lg p-2">
-                  <a
-                    href="/#ecosystem"
-                    onClick={(e) => { e.preventDefault(); setOpenDropdown(null); handleNavClick('ecosystem'); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>Ecosystem Stage</span>
-                      <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">5 CORE</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Flagship enterprise applications</div>
-                  </a>
-
-                  <a
-                    href="/#showcase"
-                    onClick={(e) => { e.preventDefault(); setOpenDropdown(null); handleNavClick('showcase'); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>Solutions Portfolio</span>
-                      <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">20 APPS</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Full enterprise software suite</div>
-                  </a>
-
-                  <a
-                    href="/#capabilities"
-                    onClick={(e) => { e.preventDefault(); setOpenDropdown(null); handleNavClick('capabilities'); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669]">
-                      Capabilities Matrix
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Technical feature benchmarks</div>
-                  </a>
-
-                  <a
-                    href="/#enterprise"
-                    onClick={(e) => { e.preventDefault(); setOpenDropdown(null); handleNavClick('enterprise'); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669]">
-                      Enterprise Deployment
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Licensing &amp; local-first ROI</div>
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* 3. Packages & Docs */}
-          <Link
-            to="/packages"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className={`transition cursor-pointer flex items-center gap-1.5 ${
-              isPackagesPage ? 'text-[#059669] underline underline-offset-4' : 'hover:text-[#10B981] text-[#08090c]'
-            }`}
-          >
-            <span>Packages</span>
-            <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">DOCS</span>
-          </Link>
-
-          {/* 4. Blogs */}
-          <Link
-            to="/blogs"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className={`transition cursor-pointer flex items-center gap-1.5 ${
-              isBlogsPage ? 'text-[#059669] underline underline-offset-4' : 'hover:text-[#10B981] text-[#08090c]'
-            }`}
-          >
-            <span>Research</span>
-            <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">{blogsData.length}</span>
-          </Link>
-
-          {/* 5. Company Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => handleMouseEnter('company')}
-            onMouseLeave={handleMouseLeave}
-          >
-            <button
-              type="button"
-              onClick={(e) => handleDropdownClick(e, 'company')}
-              aria-expanded={openDropdown === 'company'}
-              className={`flex items-center gap-1.5 hover:text-[#10B981] transition cursor-pointer ${
-                isTeamPage ? 'text-[#059669] underline underline-offset-4' : 'text-[#08090c]'
-              }`}
-            >
-              <span>Company</span>
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                className={`transition-transform duration-200 ${openDropdown === 'company' ? 'rotate-180' : ''}`}
-              >
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            {openDropdown === 'company' && (
-              <div
-                className="absolute top-full right-0 pt-2 z-50 animate-fade-in-up before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3"
-                onMouseEnter={() => handleMouseEnter('company')}
-                onMouseLeave={handleMouseLeave}
-              >
-                <div className="w-72 bg-white border border-[#A7F3D0] rounded-xl shadow-lg p-2">
-                  <a
-                    href="/#request-solution"
-                    onClick={(e) => { e.preventDefault(); setOpenDropdown(null); handleNavClick('request-solution'); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>Request a Solution</span>
-                      <span className="text-[10px] bg-[#10B981] text-white px-2 py-0.5 rounded-full font-mono uppercase">INQUIRE</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Custom enterprise pilots &amp; AI deployments</div>
-                  </a>
-
-                  <a
-                    href="/#solutions"
-                    onClick={(e) => { e.preventDefault(); setOpenDropdown(null); handleNavClick('solutions'); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>About Junglans Solutions</span>
-                      <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">OVERVIEW</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Sovereign, local-first software architecture</div>
-                  </a>
-
-                  <Link
-                    to="/team"
-                    onClick={() => { setOpenDropdown(null); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>Our Team</span>
-                      <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">PROFILES</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Architects, engineers &amp; leadership</div>
-                  </Link>
-
-                  <a
-                    href="/#founder"
-                    onClick={(e) => { e.preventDefault(); setOpenDropdown(null); handleNavClick('founder'); }}
-                    className="p-2.5 rounded-lg hover:bg-[#ECFDF5] transition block group/item mt-1"
-                  >
-                    <div className="font-body font-medium text-[13px] text-[#08090c] group-hover/item:text-[#059669] flex items-center justify-between">
-                      <span>Founder Spotlight</span>
-                      <span className="text-[10px] text-[#059669] font-mono">LEAD</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">Executive engineering background</div>
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Desktop CTA Cluster */}
-        <div className="hidden lg:flex items-center gap-4">
-          <a
-            href="/#request-solution"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('request-solution');
-            }}
-            className="font-body text-[14px] font-medium text-[#08090c] hover:text-[#059669] transition cursor-pointer"
-          >
-            Request Solution
-          </a>
-          <Link
-            to="/contact"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-body text-[14px] bg-[#10B981] hover:bg-[#059669] text-white px-5 h-10 rounded-lg font-medium transition flex items-center gap-2 cursor-pointer"
-          >
-            <span>Contact Sales</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </Link>
-        </div>
-
-        {/* Mobile Hamburger Toggle Button */}
-        <div className="flex items-center lg:hidden">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] hover:bg-[#10B981] hover:text-white transition cursor-pointer focus:outline-none"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            ) : (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Responsive Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden mt-3 pt-4 pb-6 px-4 border-t border-[#A7F3D0]/60 bg-white rounded-xl shadow-lg space-y-3 animate-fade-in-up">
-          <div className="flex flex-col gap-2 font-body text-sm font-medium text-slate-700">
-            <div className="border-b border-[#A7F3D0]/40 pb-2 mb-1">
-              <div className="font-mono text-[10px] text-[#059669] font-medium px-3 pt-1 pb-1 tracking-wider uppercase">
-                1. Enterprise Solutions
-              </div>
-              <Link
-                to="/ai-software-development"
-                onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] transition flex items-center justify-between"
-              >
-                <span>AI Software Development</span>
-                <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">INDIA</span>
-              </Link>
-              <Link
-                to="/enterprise-ai"
-                onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] transition flex items-center justify-between"
-              >
-                <span>Enterprise AI Solutions</span>
-                <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">AIR-GAPPED</span>
-              </Link>
-              <Link
-                to="/local-first-software"
-                onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] transition flex items-center justify-between"
-              >
-                <span>Local-First Software</span>
-                <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-1.5 py-0.5 rounded-full font-mono">OFFLINE</span>
-              </Link>
-            </div>
-
-            <div className="border-b border-[#A7F3D0]/40 pb-2 mb-1">
-              <div className="font-mono text-[10px] text-[#059669] font-medium px-3 pt-1 pb-1 tracking-wider uppercase">
-                2. Products &amp; Ecosystem
-              </div>
-              <a
-                href="/#ecosystem"
-                onClick={(e) => { e.preventDefault(); handleNavClick('ecosystem'); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] transition flex items-center justify-between"
-              >
-                <span>Ecosystem Stage</span>
-                <span className="text-[10px] font-mono text-[#059669]">5 CORE</span>
-              </a>
-              <a
-                href="/#showcase"
-                onClick={(e) => { e.preventDefault(); handleNavClick('showcase'); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] transition flex items-center justify-between"
-              >
-                <span>Solutions Portfolio</span>
-                <span className="text-[10px] font-mono text-[#059669]">20 APPS</span>
-              </a>
-              <a
-                href="/#capabilities"
-                onClick={(e) => { e.preventDefault(); handleNavClick('capabilities'); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] transition flex items-center justify-between"
-              >
-                <span>Capabilities Matrix</span>
-              </a>
-            </div>
-
-            <Link
-              to="/packages"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`text-left px-3 py-2.5 rounded-lg transition flex items-center justify-between ${
-                isPackagesPage ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]' : 'hover:bg-[#ECFDF5] hover:text-[#059669] text-[#08090c]'
-              }`}
-            >
-              <span>Packages &amp; Documentation</span>
-              <span className="text-[10px] bg-[#10B981] text-white px-2 py-0.5 rounded-full font-mono">5 LIBS</span>
+            <Link to="/" className="flex items-center gap-2.5 rounded-full pr-2">
+              <span className="w-10 h-10 rounded-full overflow-hidden bg-white">
+                <img src="/squirrel_logo-128.webp" alt="" width="34" height="34" decoding="async" className="w-full h-full object-contain scale-[1.35]" />
+              </span>
+              <span className="font-heading text-lg text-white whitespace-nowrap">Junglans Solutions</span>
             </Link>
 
-            <Link
-              to="/blogs"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`text-left px-3 py-2.5 rounded-lg transition flex items-center justify-between ${
-                isBlogsPage ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]' : 'hover:bg-[#ECFDF5] hover:text-[#059669] text-[#08090c]'
-              }`}
-            >
-              <span>Engineering &amp; AI Research</span>
-              <span className="text-[10px] bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] px-2 py-0.5 rounded-full font-mono">{blogsData.length} ARTICLES</span>
-            </Link>
-
-            <div className="border-t border-[#A7F3D0]/40 pt-2">
-              <div className="font-mono text-[10px] text-[#059669] font-medium px-3 pt-1 pb-1 tracking-wider uppercase">
-                5. Company &amp; Inquiries
-              </div>
-              <a
-                href="/#request-solution"
-                onClick={(e) => { e.preventDefault(); handleNavClick('request-solution'); }}
-                className="text-left px-3 py-2.5 rounded-lg bg-[#ECFDF5] text-[#059669] transition flex items-center justify-between border border-[#A7F3D0]"
-              >
-                <span>Request a Custom Solution</span>
-                <span className="text-[10px] bg-[#10B981] text-white px-2 py-0.5 rounded-full font-mono">INQUIRE</span>
-              </a>
-              <a
-                href="/#solutions"
-                onClick={(e) => { e.preventDefault(); handleNavClick('solutions'); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] text-slate-700 transition flex items-center justify-between mt-1"
-              >
-                <span>About Junglans Solutions</span>
-                <span className="text-[10px] font-mono text-[#059669]">OVERVIEW</span>
-              </a>
-              <Link
-                to="/team"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+            <div ref={row} className="hidden xl:flex relative items-center text-base font-medium">
+              <span
+                aria-hidden="true"
+                className="island-mark absolute top-0 left-0 h-11 rounded-full bg-white/[0.14]"
+                style={mark ? { width: mark.width, transform: `translateX(${mark.left}px)` } : { opacity: 0 }}
+              />
+              <button
+                type="button"
+                data-active={servicesActive}
+                aria-expanded={servicesOpen}
+                aria-controls="services-menu"
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'mouse') return;
+                  moveMark(e.currentTarget);
+                  setServicesOpen(true);
                 }}
-                className={`text-left px-3 py-2 rounded-lg transition flex items-center justify-between mt-1 ${
-                  isTeamPage ? 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]' : 'hover:bg-[#ECFDF5] hover:text-[#059669] text-[#08090c]'
-                }`}
+                onClick={(e) => {
+                  // A mouse click follows hover-open, so keep it open; keyboard and touch toggle.
+                  const mouse = e.nativeEvent.pointerType === 'mouse';
+                  setServicesOpen((was) => mouse || !was);
+                }}
+                className={`${itemClass} gap-1.5 cursor-pointer`}
               >
-                <span>Our Engineering Team</span>
-                <span className="text-[10px] bg-[#10B981] text-white px-2 py-0.5 rounded-full font-mono">TEAM</span>
-              </Link>
-              <a
-                href="/#founder"
-                onClick={(e) => { e.preventDefault(); handleNavClick('founder'); }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#ECFDF5] hover:text-[#059669] text-slate-700 transition flex items-center justify-between mt-1"
-              >
-                <span>Founder Spotlight</span>
-                <span className="text-[10px] font-mono text-slate-500">LEAD</span>
-              </a>
+                Services
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`}>
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              {links.map((l) => {
+                const active = Boolean(l.match?.test(pathname));
+                return (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    data-active={active}
+                    aria-current={active ? 'page' : undefined}
+                    onPointerEnter={(e) => { moveMark(e.currentTarget); setServicesOpen(false); }}
+                    className={itemClass}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <Link to="/#request-solution" onPointerEnter={() => setServicesOpen(false)} className="press hidden xl:inline-flex h-11 px-5 items-center rounded-full bg-[#6EE7B7] hover:bg-white text-ink text-base font-semibold whitespace-nowrap">
+              Discuss your project
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              className="press xl:hidden w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.14] text-white cursor-pointer"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 8h16" className="island-line" style={mobileOpen ? { transform: 'translateY(4px) rotate(45deg)' } : undefined} />
+                <path d="M4 16h16" className="island-line" style={mobileOpen ? { transform: 'translateY(-4px) rotate(-45deg)' } : undefined} />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            ref={panel}
+            inert={!open}
+            className={`island-view absolute left-1/2 -translate-x-1/2 overflow-y-auto overscroll-contain max-h-[calc(100dvh-5.5rem)] ${open ? '' : 'opacity-0'}`}
+            style={{ top: BAR, width: size?.full }}
+          >
+            <div id="services-menu" className="hidden xl:grid grid-cols-3 gap-1 p-2.5 pt-1">
+              {services.map((s) => (
+                <Link key={s.to} to={s.to} className="press block rounded-3xl p-5 hover:bg-white/[0.12]">
+                  <span className="block font-heading text-xl text-white">{s.label}</span>
+                  <span className="block mt-1 text-base text-[#D1FAE5]">{s.text}</span>
+                </Link>
+              ))}
+            </div>
+            <div id="mobile-menu" className="xl:hidden px-5 pt-2 pb-5">
+              {[...services, ...links].map((l, i) => (
+                <Link key={l.to} to={l.to} className={`block py-2 font-heading text-xl min-[360px]:text-2xl text-white ${i === services.length ? 'mt-4' : ''}`}>{l.label}</Link>
+              ))}
+              <Link to="/#request-solution" className="press mt-5 h-13 flex items-center justify-center rounded-full bg-[#6EE7B7] text-ink text-base font-semibold">Discuss your project</Link>
             </div>
           </div>
 
-          <div className="pt-2">
-            <Link
-              to="/contact"
-              onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="w-full font-body text-sm bg-[#10B981] hover:bg-[#059669] text-white px-5 py-3 rounded-lg font-medium transition flex items-center justify-center gap-2"
-            >
-              <span>Contact Enterprise Sales</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </Link>
+          <div
+            ref={mini}
+            aria-hidden="true"
+            style={{ height: MINI }}
+            className={`island-view absolute top-0 left-1/2 -translate-x-1/2 w-max flex items-center gap-3 pl-2 pr-3 pointer-events-none ${compact ? '' : 'opacity-0'}`}
+          >
+            <span className="w-8 h-8 rounded-full overflow-hidden bg-white">
+              <img src="/squirrel_logo-128.webp" alt="" width="28" height="28" className="w-full h-full object-contain scale-[1.35]" />
+            </span>
+            <span className="max-w-[13rem] sm:max-w-xs truncate text-base font-medium text-white">{section || pageName(pathname)}</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" strokeWidth="3.5" className="-rotate-90">
+              <circle cx="12" cy="12" r="9.5" stroke="rgba(255,255,255,0.2)" />
+              <circle ref={ring} cx="12" cy="12" r="9.5" stroke="#6EE7B7" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset="1" />
+            </svg>
           </div>
         </div>
-      )}
-    </nav>
+      </nav>
+    </>
   );
 }

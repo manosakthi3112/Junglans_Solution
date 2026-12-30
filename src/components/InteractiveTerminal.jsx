@@ -72,14 +72,14 @@ export default function InteractiveTerminal() {
     <div className="rounded-xl p-6 sm:p-8 bg-white text-[#08090c] border border-[#A7F3D0] shadow-sm my-10 sm:my-16 text-left">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E2E8F0]">
         <div>
-          <div className="font-mono text-xs text-[#059669] font-medium uppercase tracking-widest">
+          <div className="font-mono text-xs text-[#047857] font-medium uppercase tracking-widest">
             INTERACTIVE DEMO WIDGET
           </div>
           <h3 className="font-heading font-normal text-2xl sm:text-3xl text-[#08090c] mt-1">
             Live Enterprise CLI Terminal Simulator
           </h3>
         </div>
-        <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs text-[#059669] bg-[#ECFDF5] px-3.5 py-1.5 rounded-full border border-[#A7F3D0] w-fit">
+        <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs text-[#047857] bg-[#ECFDF5] px-3.5 py-1.5 rounded-full border border-[#A7F3D0] w-fit">
           <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping"></span>
           <span className="font-medium">LOCAL-FIRST CLI</span>
         </div>
@@ -99,8 +99,8 @@ export default function InteractiveTerminal() {
             onClick={() => runCommand(cmd.key)}
             className={`px-3.5 py-2 rounded-lg font-medium border transition cursor-pointer ${
               activeCommand === cmd.key
-                ? 'bg-[#10B981] text-white border-[#10B981]'
-                : 'bg-[#F4FBF7] text-slate-700 border-[#A7F3D0] hover:bg-[#ECFDF5] hover:text-[#059669]'
+                ? 'bg-[#047857] text-white border-[#047857]'
+                : 'bg-[#F4FBF7] text-slate-700 border-[#A7F3D0] hover:bg-[#ECFDF5] hover:text-[#047857]'
             }`}
           >
             {cmd.label}
@@ -119,7 +119,7 @@ export default function InteractiveTerminal() {
               bash — junglans-cli
             </span>
           </div>
-          <span className="text-[10px] text-[#059669] font-medium bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
+          <span className="text-[10px] text-[#047857] font-medium bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
             LOCAL-FIRST EXECUTION
           </span>
         </div>
@@ -136,7 +136,7 @@ export default function InteractiveTerminal() {
                   line.startsWith('✔')
                     ? 'text-[#047857] font-medium'
                     : line.startsWith('$')
-                    ? 'text-[#059669] font-medium'
+                    ? 'text-[#047857] font-medium'
                     : line.startsWith('->')
                     ? 'text-slate-700'
                     : 'text-slate-600'

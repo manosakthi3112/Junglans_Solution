@@ -1,31 +1,23 @@
 import React from 'react';
 
-export default function FaqSection({ items, heading = 'Frequently Asked Questions', intro }) {
+export default function FaqSection({ items, heading = 'Frequently asked questions', intro }) {
   return (
-    <section className="rounded-xl p-6 sm:p-8 md:p-10 mb-10 sm:mb-14 bg-white border border-[#A7F3D0] shadow-sm">
-      <div className="font-mono text-xs text-[#059669] mb-2 font-medium uppercase tracking-widest">
-        FAQ // KNOWLEDGE BASE
+    <section id="faq" className="grid lg:grid-cols-12 gap-8 lg:gap-12 py-12 sm:py-16">
+      <div className="lg:col-span-4">
+        <h2 className="text-3xl sm:text-4xl leading-[1.1] text-ink">{heading}</h2>
+        {intro && <p className="mt-4 text-base text-body leading-relaxed max-w-md">{intro}</p>}
       </div>
-      <h2 className="font-heading font-normal text-3xl sm:text-4xl text-[#08090c] mb-3 tracking-[-0.02em]">
-        {heading}
-      </h2>
-      {intro && (
-        <p className="font-body text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed mb-6">
-          {intro}
-        </p>
-      )}
-      <div className="space-y-3">
-        {items.map((item, idx) => (
-          <details
-            key={idx}
-            className="group bg-[#F4FBF7] border border-[#A7F3D0] rounded-xl overflow-hidden"
-            open={idx === 0}
-          >
-            <summary className="cursor-pointer list-none flex items-center justify-between gap-4 px-5 py-4 font-body font-medium text-sm sm:text-base text-[#08090c] hover:text-[#059669] transition">
+      <div className="lg:col-span-8 border-t border-hairline">
+        {items.map((item) => (
+          <details key={item.q} className="group border-b border-hairline">
+            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-6 py-5 text-base sm:text-lg font-medium text-ink hover:text-primary-deep transition-colors">
               <span>{item.q}</span>
-              <span className="text-[#10B981] font-mono text-lg transition-transform group-open:rotate-45 flex-shrink-0">+</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="flex-shrink-0 text-primary-deep transition-transform duration-200 group-open:rotate-45">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
             </summary>
-            <p className="px-5 pb-5 font-body text-sm text-slate-600 leading-relaxed">{item.a}</p>
+            <p className="pb-6 pr-10 text-base text-body leading-relaxed max-w-2xl">{item.a}</p>
           </details>
         ))}
       </div>

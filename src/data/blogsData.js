@@ -1361,62 +1361,83 @@ By training the policy to succeed across all variations, the physical world simp
   {
     id: "blog-23",
     slug: "sovereign-edge-ai-robotics-trail-jung",
-    title: "Sovereign Edge AI & Zero-Telemetry Robotics: Running Local-First Swarms with @junglans/trail and jung",
-    subtitle: "Securing industrial robotics fleets and air-gapped automated inspection cells using local event logging in @junglans/trail and autonomous task state machines in Python jung.",
+    title: "Keeping Robot Data On Site: A Simple Local Event Log with SQLite",
+    subtitle: "How to record robot events on the machine itself, so logging keeps working without internet and sensitive data stays in the building.",
     category: "Edge AI & Security",
     publishDate: "August 10, 2026",
     readTime: "9 min read",
     author: AUTHORS.MANOSAKTHI,
-    tags: ["Sovereign AI", "Zero Telemetry", "@junglans/trail", "jung", "Robotics Swarms"],
+    tags: ["Robotics", "SQLite", "Edge AI", "Data Privacy", "Logging"],
     featured: false,
-    summary: "How defense and semiconductor manufacturing facilities secure robotic automation using local SQLite WAL event streams and zero-cloud telemetry frameworks.",
+    summary: "A short guide to logging robot events in a local SQLite database, with example code and the limits to plan for.",
     content: `
-# Sovereign Edge AI & Zero-Telemetry Robotics
+# Keeping Robot Data On Site
 
-In critical environments such as semiconductor cleanrooms, nuclear facilities, and defense fabrication cells, connecting robots to public cloud APIs violates basic security protocols.
+Some factories and labs can't send robot data to a cloud service. The network may be cut off on purpose, or the data may be too sensitive to leave the building. The robot still needs a reliable record of what it did.
 
-At Junglans Solutions, we architect **Sovereign Local-First Robotics** using our open-source ecosystem: \`@junglans/trail\` and \`jung\`.
-
----
-
-## 1. Local-First Event Journaling with @junglans/trail
-
-Every robot sensor reading, joint fault, and safety stop is recorded directly into a local SQLite Write-Ahead Log (WAL) at microsecond speeds.
-
-\`\`\`javascript
-import { createTrailStore } from '@junglans/trail';
-
-const robotLog = createTrailStore({
-  storage: 'sqlite-wal',
-  databasePath: '/opt/robotics/secure-journal.db',
-  encryption: 'AES-256-GCM'
-});
-
-// Record millisecond joint state event with zero cloud telemetry
-await robotLog.append('robot.arm.joint_state', {
-  robot_id: 'AMR-04',
-  torques: [12.4, 8.2, 4.1, 1.8, 0.9, 0.3],
-  temperature_celsius: 42.1,
-  emergency_stop_tripped: false
-});
-\`\`\`
+A local SQLite database is a simple way to keep that record. It's a single file, needs no server and is included with Python.
 
 ---
 
-## 2. Autonomous Task Orchestration with Python 'jung'
+## 1. Create the log
 
-The \`jung\` framework runs directly on the robot's onboard industrial PC, managing mission state machines without external internet access:
+Write-ahead logging lets other programs read the log while the robot is writing to it.
 
 \`\`\`python
-from jung import AgentSwarm, TaskNode
+import json
+import sqlite3
+import time
 
-swarm = AgentSwarm(local_only=True)
+db = sqlite3.connect("robot-events.db")
+db.execute("PRAGMA journal_mode=WAL")
+db.execute("""
+    CREATE TABLE IF NOT EXISTS events (
+        id INTEGER PRIMARY KEY,
+        recorded_at REAL NOT NULL,
+        kind TEXT NOT NULL,
+        data TEXT NOT NULL
+    )
+""")
 
-@swarm.register_tool
-def inspect_weld_seam(camera_frame):
-    # Local ONNX inference on onboard GPU
-    return detect_weld_porosity(camera_frame)
+def record(kind, data):
+    with db:
+        db.execute(
+            "INSERT INTO events (recorded_at, kind, data) VALUES (?, ?, ?)",
+            (time.time(), kind, json.dumps(data)),
+        )
+
+record("joint_state", {"robot": "AMR-04", "temperature_c": 42.1})
+record("emergency_stop", {"robot": "AMR-04", "pressed": True})
 \`\`\`
+
+---
+
+## 2. Decide what to record
+
+Recording everything fills the disk and makes problems harder to find. Start with these:
+
+- **Safety events:** emergency stops, collisions and entries into restricted areas.
+- **Faults:** motor errors, high temperatures and lost sensors.
+- **Decisions:** which task the robot chose and which model version it used.
+- **People's actions:** manual control, overrides and setting changes.
+
+Store fast sensor data separately. A log that is written hundreds of times a second needs batching or a format made for that purpose.
+
+---
+
+## 3. Plan for the limits
+
+- **Keep logging out of the control loop.** Writing to disk can pause without warning. Pass events to a separate process so a slow write never delays the robot.
+- **SQLite doesn't encrypt the file.** Use disk encryption, and limit who can open the machine.
+- **A local file can be changed.** If you need to prove that nobody edited it, copy it often to storage that can't be overwritten.
+- **Disks fill up.** Set a time limit for old events and an alert for low space.
+- **A log isn't a safety system.** Emergency stops must work even when the computer has failed.
+
+---
+
+## 4. Move data out safely
+
+When someone needs to study the events, export only the period and fields they need. Remove names and other personal details first, and record who took the copy.
 `
   },
   {
@@ -1515,7 +1536,7 @@ Historically, every AI framework implemented custom tool-calling mechanisms. **M
 To prevent infinite loops and runaway agent hallucinations, production systems combine:
 1. **Pydantic / Zod Structured Output Validation:** Every tool output must strictly conform to a typed schema.
 2. **Deterministic State Machine DAGs:** Agents can only transition between explicitly permitted states.
-3. **Local Auditability:** Every decision step is logged through high-speed Write-Ahead Logs via \`@junglans/trail\`.
+3. **Local Auditability:** Every decision step can be written to a local log that your team can review later.
 `
   },
   {
@@ -1661,7 +1682,7 @@ To secure enterprise AI pipelines against indirect injection:
 2. **Cryptographic Tool Approval (Human-in-the-Loop)**:
    - Destructive actions (e.g., SQL writes, external HTTP requests, financial transactions) require out-of-band user signature tokens.
 3. **Local Write-Ahead Audit Logs**:
-   - Record every context chunk and tool invocation trace in tamper-proof local logs using \`@junglans/trail\`.
+   - Record every context chunk and tool call in an append-only log, so you can trace what happened.
 `
   },
   {
@@ -1950,7 +1971,7 @@ By executing high-frequency probe queries, an attacker creates an acoustic and t
 
 To protect against hardware side-channels:
 1. **Eliminate Multi-Tenant GPU Sharing for High-Assurance Workloads**: Run sensitive AI workloads on dedicated hardware instances with physical GPU isolation.
-2. **Local-First On-Premise Execution**: Deploy models locally using sovereign tools like Junglans Local-First repositories, ensuring zero external telemetry or co-located multi-tenant memory risks.
+2. **Local-First On-Premise Execution**: Run models on hardware that only your organisation uses, which removes the risk of sharing memory with other tenants.
 3. **Cache Partitioning & Fixed-Time Batching**: Enforce constant-time attention decodes and pad batch sizes uniformly to obscure microarchitectural timing differences.
 `
   },
@@ -2164,7 +2185,7 @@ Foundation models have become commodities. A company swapping Claude for GPT or 
 
 1. **Security & Governance Enforcement**: Acquirers integrate MCP proxies into their existing Web Application Firewalls (WAF) and Secure Access Service Edge (SASE) platforms.
 2. **Preventing Prompt-Injection at the Middleware Tier**: Sanitizing structured JSON before it reaches the model eliminates indirect prompt injection threats.
-3. **Local Write-Ahead Logging**: Implementing immutable transaction logs (such as the audit architecture pioneered in \`@junglans/trail\`) provides full compliance with EU AI Act provenance mandates.
+3. **Local Write-Ahead Logging**: Append-only transaction logs make it easier to show where data came from. Logging alone doesn't make a system compliant with the EU AI Act.
 `
   },
   {

@@ -30,7 +30,7 @@ export default function CapabilitiesMatrix() {
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-            <span className="font-mono text-xs text-[#059669] font-medium uppercase tracking-wider">
+            <span className="font-mono text-xs text-[#047857] font-medium uppercase tracking-wider">
               104 Built-in Capabilities
             </span>
           </div>
@@ -44,7 +44,7 @@ export default function CapabilitiesMatrix() {
 
         <div className="flex items-center gap-3">
           <div className="bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-2.5 rounded-xl text-center">
-            <div className="font-heading font-normal text-2xl text-[#059669]">{totalCapabilities}</div>
+            <div className="font-heading font-normal text-2xl text-[#047857]">{totalCapabilities}</div>
             <div className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">Total Features</div>
           </div>
           <div className="bg-[#ECFDF5] border border-[#A7F3D0] px-4 py-2.5 rounded-xl text-center">
@@ -90,8 +90,8 @@ export default function CapabilitiesMatrix() {
             onClick={() => setActiveCategory('all')}
             className={`px-3.5 py-2 rounded-lg font-body text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 border ${
               activeCategory === 'all'
-                ? 'bg-[#10B981] text-white border-[#10B981]'
-                : 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0] hover:bg-[#D1FAE5]'
+                ? 'bg-[#047857] text-white border-[#047857]'
+                : 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0] hover:bg-[#D1FAE5]'
             }`}
           >
             <span>All Categories</span>
@@ -104,8 +104,8 @@ export default function CapabilitiesMatrix() {
               onClick={() => setActiveCategory(cat.category)}
               className={`px-3 py-2 rounded-lg font-body text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 border ${
                 activeCategory === cat.category
-                  ? 'bg-[#10B981] text-white border-[#10B981]'
-                  : 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0] hover:bg-[#D1FAE5]'
+                  ? 'bg-[#047857] text-white border-[#047857]'
+                  : 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0] hover:bg-[#D1FAE5]'
               }`}
             >
               <span>{cat.category}</span>
@@ -129,7 +129,7 @@ export default function CapabilitiesMatrix() {
                 <div>
                   <h4 className="font-body font-medium text-lg text-[#08090c] flex items-center gap-2">
                     <span>{cat.category}</span>
-                    <span className="font-mono text-xs text-[#059669] bg-white px-2.5 py-0.5 rounded-full border border-[#A7F3D0] font-medium">
+                    <span className="font-mono text-xs text-[#047857] bg-white px-2.5 py-0.5 rounded-full border border-[#A7F3D0] font-medium">
                       {cat.count} features
                     </span>
                   </h4>
@@ -143,7 +143,7 @@ export default function CapabilitiesMatrix() {
                     key={idx}
                     className="p-3.5 rounded-lg bg-white border border-[#A7F3D0]/70 hover:border-[#10B981] transition-all group"
                   >
-                    <div className="font-body font-medium text-xs text-[#08090c] group-hover:text-[#059669] transition flex items-center justify-between mb-1">
+                    <div className="font-body font-medium text-xs text-[#08090c] group-hover:text-[#047857] transition flex items-center justify-between mb-1">
                       <span>{item.name}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
                     </div>

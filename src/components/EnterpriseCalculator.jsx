@@ -11,7 +11,7 @@ export default function EnterpriseCalculator() {
   return (
     <div className="rounded-xl p-6 sm:p-8 md:p-12 bg-white border border-[#A7F3D0] my-10 sm:my-16 shadow-sm">
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-        <div className="font-mono text-xs text-[#059669] mb-3 font-medium uppercase tracking-widest">
+        <div className="font-mono text-xs text-[#047857] mb-3 font-medium uppercase tracking-widest">
           INTERACTIVE ENTERPRISE CALCULATOR
         </div>
         <h2 className="font-heading font-normal text-3xl sm:text-4xl text-[#08090c] tracking-[-0.02em]">
@@ -27,7 +27,7 @@ export default function EnterpriseCalculator() {
           <div>
             <div className="flex justify-between font-mono text-xs font-medium text-slate-700 mb-2">
               <span>Workforce / Team Size:</span>
-              <span className="text-[#059669]">{workforceSize} Team Members</span>
+              <span className="text-[#047857]">{workforceSize} Team Members</span>
             </div>
             <input
               type="range"
@@ -47,7 +47,7 @@ export default function EnterpriseCalculator() {
                 onClick={() => setSelectedSuite('full-suite')}
                 className={`p-3 rounded-lg border text-center font-medium cursor-pointer transition ${
                   selectedSuite === 'full-suite'
-                    ? 'bg-[#10B981] text-white border-[#10B981]'
+                    ? 'bg-[#047857] text-white border-[#047857]'
                     : 'bg-[#F4FBF7] text-[#08090c] border-[#A7F3D0] hover:bg-[#ECFDF5]'
                 }`}
               >
@@ -57,7 +57,7 @@ export default function EnterpriseCalculator() {
                 onClick={() => setSelectedSuite('flagship-suite')}
                 className={`p-3 rounded-lg border text-center font-medium cursor-pointer transition ${
                   selectedSuite === 'flagship-suite'
-                    ? 'bg-[#10B981] text-white border-[#10B981]'
+                    ? 'bg-[#047857] text-white border-[#047857]'
                     : 'bg-[#F4FBF7] text-[#08090c] border-[#A7F3D0] hover:bg-[#ECFDF5]'
                 }`}
               >
@@ -69,7 +69,7 @@ export default function EnterpriseCalculator() {
 
         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="p-6 bg-[#ECFDF5] rounded-xl border border-[#A7F3D0] text-center">
-            <div className="font-mono text-[10px] text-[#059669] font-medium uppercase mb-2 tracking-wider">
+            <div className="font-mono text-[10px] text-[#047857] font-medium uppercase mb-2 tracking-wider">
               ANNUAL HOURS SAVED
             </div>
             <div className="font-heading text-3xl sm:text-4xl font-normal text-[#08090c]">
@@ -77,10 +77,10 @@ export default function EnterpriseCalculator() {
             </div>
           </div>
           <div className="p-6 bg-[#ECFDF5] rounded-xl border border-[#A7F3D0] text-center">
-            <div className="font-mono text-[10px] text-[#059669] font-medium uppercase mb-2 tracking-wider">
+            <div className="font-mono text-[10px] text-[#047857] font-medium uppercase mb-2 tracking-wider">
               ANNUAL VALUE GENERATED
             </div>
-            <div className="font-heading text-3xl sm:text-4xl font-normal text-[#059669] break-all sm:break-normal">
+            <div className="font-heading text-3xl sm:text-4xl font-normal text-[#047857] break-all sm:break-normal">
               ₹{calculateRupees}
             </div>
           </div>

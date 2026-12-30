@@ -1,37 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
+import { wrap } from '../components/ServiceLayout';
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center bg-[#F4FBF7] bg-precision-grid text-[#08090c]">
-      <Seo
-        path="/404"
-        title="Page Not Found — 404"
-        description="The page you requested does not exist. Explore Junglans Solutions 20 products, blogs, and team."
-        noIndex={true}
-      />
-      <div className="rounded-xl p-8 sm:p-12 bg-white border border-[#A7F3D0] shadow-sm max-w-lg w-full">
-        <div className="font-mono text-xs text-[#059669] font-medium mb-3">ERROR // 404_NOT_FOUND</div>
-        <h1 className="font-heading font-normal text-6xl tracking-[-0.025em] mb-3 text-[#08090c]">404</h1>
-        <h2 className="font-body text-xl font-medium mb-3 text-[#08090c]">Page not found</h2>
-        <p className="font-body text-sm text-slate-600 mb-8">
-          The page you requested does not exist in our solutions catalog. Check the URL or return to the homepage.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center font-body text-sm font-medium">
-          <Link to="/" className="bg-[#10B981] text-white px-6 py-2.5 rounded-lg hover:bg-[#059669] transition">
-            Return to Home
-          </Link>
-          <Link to="/contact" className="bg-white text-[#08090c] border border-[#A7F3D0] px-6 py-2.5 rounded-lg hover:bg-[#ECFDF5] transition">
-            Contact Sales
-          </Link>
-        </div>
-        <div className="mt-6 font-mono text-[11px] text-slate-400">
-          If you followed a link, email{' '}
-          <a href="mailto:enterprise@junglans.io" className="text-[#059669] underline">
-            enterprise@junglans.io
-          </a>
-        </div>
+    <div className={`${wrap} min-h-[60vh] py-20 sm:py-28`}>
+      <Seo path="/404" title="Page Not Found" description="We couldn’t find that page. Go to the Junglans Solutions homepage or browse our products." noIndex />
+      <h1 className="text-4xl sm:text-6xl leading-[1.04] text-ink">We couldn’t find that page</h1>
+      <p className="mt-5 text-lg text-body max-w-xl leading-relaxed">The link may be old or mistyped. These pages should help you find your way.</p>
+      <div className="mt-9 flex flex-col sm:flex-row gap-3">
+        <Link to="/" className="btn btn-primary">Go to the homepage</Link>
+        <Link to="/products" className="btn btn-secondary">See our products</Link>
+        <Link to="/contact" className="btn btn-secondary">Contact us</Link>
       </div>
     </div>
   );

@@ -1,70 +1,66 @@
 import React from 'react';
-import Seo from '../components/Seo';
-import { SITE_URL } from '../config';
+import { Link } from 'react-router-dom';
+import LegalLayout, { ContactLink } from '../components/LegalLayout';
+
+const ext = 'font-medium text-primary-deep underline underline-offset-4';
+
+const sections = [
+  {
+    title: 'Agreeing to these terms',
+    body: <p>By using junglans.in or a Junglans product, you agree to these terms. If you sign a separate agreement with us, that agreement comes first wherever the two differ.</p>
+  },
+  {
+    title: 'Custom projects',
+    body: <p>Work we do for you is covered by a written agreement that sets out the scope, price, ownership and support. Nothing on this website is a fixed offer or quote.</p>
+  },
+  {
+    title: 'Our products',
+    body: (
+      <ul>
+        <li>Unless we say otherwise, Junglans products belong to Junglans Solutions and need a licence from us.</li>
+        <li>A licence is for one organisation and can’t be passed to another.</li>
+        <li>You may not reverse engineer the encryption parts of our products without our written permission, except where the law allows it.</li>
+      </ul>
+    )
+  },
+  {
+    title: 'Our open-source packages',
+    body: <p>The <Link className={ext} to="/packages">packages on npm and PyPI</Link> are published under the MIT licence. That licence applies to them instead of the product terms above.</p>
+  },
+  {
+    title: 'Using them fairly',
+    body: (
+      <ul>
+        <li>Don’t use our products to break the law or handle unlawful content.</li>
+        <li>Don’t try to get around licence checks or audit logs.</li>
+      </ul>
+    )
+  },
+  {
+    title: 'No guarantee',
+    body: (
+      <>
+        <p>This website, its articles and its documentation are provided as they are, without a warranty. Some products are in beta, in development or research projects, and their pages say so.</p>
+        <p>Nothing on this site is financial, legal or medical advice. Any service level we promise will be in a signed agreement.</p>
+      </>
+    )
+  },
+  {
+    title: 'Law and disputes',
+    body: <p>These terms follow the laws of India. Disputes are handled by the courts in Chennai, Tamil Nadu.</p>
+  },
+  { title: 'Contact', body: <p>Questions about these terms? Email <ContactLink />.</p> }
+];
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#F4FBF7] text-[#08090c] bg-precision-grid">
-      <Seo
-        path="/terms"
-        title="Terms of Service"
-        description="Junglans Solutions terms of service: licensing, acceptable use, and enterprise agreements for 20 local-first products."
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'AboutPage',
-          name: 'Terms of Service — Junglans Solutions',
-          url: `${SITE_URL}/terms`
-        }}
-      />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 py-12 sm:py-16">
-        <div className="font-mono text-xs text-[#059669] bg-white border border-[#A7F3D0] px-3.5 py-1.5 rounded-full w-fit mb-6 font-medium">
-          LEGAL // TERMS_OF_SERVICE
-        </div>
-        <h1 className="font-heading font-normal text-4xl sm:text-5xl tracking-[-0.025em] mb-2 text-[#08090c]">
-          Terms of Service
-        </h1>
-        <p className="font-mono text-xs text-slate-500 mb-8">Last updated: August 24, 2026</p>
-        <div className="rounded-xl p-6 sm:p-10 bg-white border border-[#A7F3D0] space-y-8 font-body text-sm sm:text-base text-slate-700 leading-relaxed shadow-sm">
-          <section>
-            <h2 className="font-heading font-normal text-2xl text-[#08090c] mb-3">1. Agreement</h2>
-            <p>
-              By accessing <code className="bg-[#ECFDF5] px-1.5 py-0.5 rounded border border-[#A7F3D0] font-mono text-xs">junglans.in</code> or any Junglans product you agree to these terms. Enterprise licensing is governed by a separate Enterprise Agreement / DPA signed with Junglans Solutions.
-            </p>
-          </section>
-          <section>
-            <h2 className="font-heading font-normal text-2xl text-[#08090c] mb-3">2. Licensing</h2>
-            <p>
-              All 20 products are proprietary local-first software. Enterprise licenses are per-organization, non-transferable, and include air-gapped deployment. No reverse engineering of cryptographic modules without written consent.
-            </p>
-          </section>
-          <section>
-            <h2 className="font-heading font-normal text-2xl text-[#08090c] mb-3">3. Acceptable Use</h2>
-            <ul className="list-disc ml-5 space-y-1.5">
-              <li>Do not use products to violate applicable laws or to process unlawful content.</li>
-              <li>Do not attempt to bypass licensing, telemetry blocks, or audit logs.</li>
-            </ul>
-          </section>
-          <section>
-            <h2 className="font-heading font-normal text-2xl text-[#08090c] mb-3">4. Disclaimer</h2>
-            <p>
-              Website and documentation are provided &ldquo;as is&rdquo; without warranty. Enterprise SLAs are defined in the Enterprise Agreement only.
-            </p>
-          </section>
-          <section>
-            <h2 className="font-heading font-normal text-2xl text-[#08090c] mb-3">5. Governing Law</h2>
-            <p>These terms are governed by laws of India. Disputes subject to jurisdiction of courts in Chennai, Tamil Nadu.</p>
-          </section>
-          <section>
-            <h2 className="font-heading font-normal text-2xl text-[#08090c] mb-3">6. Contact</h2>
-            <p>
-              <a href="mailto:enterprise@junglans.io" className="text-[#059669] font-medium hover:underline">
-                enterprise@junglans.io
-              </a>{' '}
-              • Junglans Solutions
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
+    <LegalLayout
+      path="/terms"
+      title="Terms of service"
+      description="The terms for using the Junglans Solutions website, products and open-source packages, including licensing, fair use and governing law."
+      updated="30 December 2026"
+      intro="The rules for using our website, products and packages, in plain language."
+      sections={sections}
+    />
   );
 }

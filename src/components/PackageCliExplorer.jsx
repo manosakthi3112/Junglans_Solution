@@ -115,7 +115,7 @@ export default function PackageCliExplorer() {
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-            <span className="text-xs text-[#059669] font-medium uppercase tracking-widest">
+            <span className="text-xs text-[#047857] font-medium uppercase tracking-widest">
               Interactive CLI Terminal Simulator
             </span>
           </div>
@@ -125,7 +125,7 @@ export default function PackageCliExplorer() {
         </div>
         <div className="flex items-center gap-2 bg-[#ECFDF5] px-3.5 py-1.5 rounded-full border border-[#A7F3D0]">
           <span className="text-[11px] text-slate-500 font-body">Target:</span>
-          <span className="text-xs text-[#059669] font-medium">{active.package}</span>
+          <span className="text-xs text-[#047857] font-medium">{active.package}</span>
         </div>
       </div>
 
@@ -137,8 +137,8 @@ export default function PackageCliExplorer() {
             onClick={() => setSelectedIdx(idx)}
             className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-2 border ${
               selectedIdx === idx
-                ? 'bg-[#10B981] text-white border-[#10B981]'
-                : 'bg-[#F4FBF7] text-slate-700 border-[#A7F3D0] hover:bg-[#ECFDF5] hover:text-[#059669]'
+                ? 'bg-[#047857] text-white border-[#047857]'
+                : 'bg-[#F4FBF7] text-slate-700 border-[#A7F3D0] hover:bg-[#ECFDF5] hover:text-[#047857]'
             }`}
           >
             <span>{sim.cmd}</span>
@@ -151,7 +151,7 @@ export default function PackageCliExplorer() {
         <span>{active.description}</span>
         <button
           onClick={handleCopy}
-          className="text-[#059669] hover:text-[#10B981] text-xs font-mono font-medium transition flex items-center gap-1 cursor-pointer"
+          className="text-[#047857] hover:text-[#10B981] text-xs font-mono font-medium transition flex items-center gap-1 cursor-pointer"
         >
           {copied ? '✓ Copied' : 'Copy command'}
         </button>
@@ -166,7 +166,7 @@ export default function PackageCliExplorer() {
             <div className="w-2.5 h-2.5 rounded-full bg-[#10B981]"></div>
             <span className="text-slate-500 text-[11px] ml-2 font-mono">bash — terminal</span>
           </div>
-          <span className="text-[#059669] text-[10px] tracking-wider uppercase font-medium bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
+          <span className="text-[#047857] text-[10px] tracking-wider uppercase font-medium bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
             Local-First Execution
           </span>
         </div>
@@ -179,7 +179,7 @@ export default function PackageCliExplorer() {
             const isTable = line.includes('Line  Type') || line.includes('Model   ');
 
             let textColor = 'text-slate-800';
-            if (isCommand) textColor = 'text-[#059669] font-medium';
+            if (isCommand) textColor = 'text-[#047857] font-medium';
             else if (isSuccess) textColor = 'text-[#047857] font-medium';
             else if (isAttribution) textColor = 'text-teal-700 font-medium';
             else if (isTable) textColor = 'text-slate-600 font-medium border-b border-slate-200 pb-1';

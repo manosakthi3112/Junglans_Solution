@@ -1,1069 +1,1358 @@
-export const mainFiveProductIds = ["project-0", "project-1", "project-2", "project-3", "project-5"];
-
+// Product copy. Each entry is written from the notes in /projects.
+// Keep it that way: no speeds, accuracy figures or audit claims without a source.
+// "status" is shown only when the notes state one. "note" is the limits section and is required.
 export const projectsData = [
   {
     id: "project-0",
-    mdFile: "project0.md",
+    slug: "junglans-project-manager",
+    seoTitle: "Junglans Project Manager: Track Your Software Projects",
     name: "Junglans Project Manager",
-    badge: "Codebase Intelligence",
     category: "dev-tools",
-    color: "#10B981", // Emerald
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><path d="M12 11v6"></path><path d="M9 14h6"></path></svg>`,
-    tagline: "Enterprise Codebase Intelligence & Quality Cataloging",
-    summary: "A local-first desktop utility for cataloging, scanning, analyzing, and documenting software repositories with zero cloud telemetry.",
-    highlights: ["Codebase Syntax & Health Scanning", "Local Activity & Progress Tracking", "Automated Documentation Exporter"],
+    platform: "Desktop app",
     isMainProduct: true,
-    ecosystemTag: "DEVELOPER TOOLS",
-    metrics: [
-      { label: "SCAN SPEED", value: "100K+ LOC/s" },
-      { label: "CLOUD TELEMETRY", value: "ZERO" },
-      { label: "REPORTS GENERATED", value: "INSTANT" },
-      { label: "SECURITY AUDIT", value: "VERIFIED" }
+    tagline: "Keep track of every software project on your computer",
+    summary: "A desktop app that lists your software projects, scans their code, logs your time and writes documentation for each one.",
+    highlights: [
+      "Scan a project for size, languages, duplicates and unused files",
+      "Log hours and plan milestones",
+      "Create project documentation with AI"
     ],
     features: [
-      { title: "Deep Codebase & Syntax Scanning", desc: "Instantly analyzes workspace repositories to detect total files, line counts, duplicate code fragments, and unreferenced assets." },
-      { title: "Automated Health & Quality Metrics", desc: "Calculates overall repository health scores, identifies critical execution paths, and highlights code quality improvements." },
-      { title: "Local Activity & Timeline Auditing", desc: "Tracks team revision milestones and development timeline progress completely on-device with zero network telemetry." },
-      { title: "One-Click Documentation Exporter", desc: "Transforms complex project structures into beautifully formatted, standardized Markdown reports and team documentation." },
-      { title: "Global Workspace Discovery", desc: "Performs sub-millisecond workspace search across code references, project notes, architectural decisions, and logs." },
-      { title: "Custom Project Templates & Notes", desc: "Maintains rich project-level documentation, reusable scaffolding patterns, team onboarding guides, and checklists." }
+      {
+        title: "One list of all your projects",
+        desc: "Store each project’s folder, category, tags, notes and links, then search and filter them."
+      },
+      {
+        title: "Code scanning",
+        desc: "See file sizes, languages and line counts, and find duplicate files or files nothing else imports."
+      },
+      {
+        title: "Time and milestones",
+        desc: "Log working hours, plan work on a timeline or Kanban board, and export a weekly report to Excel."
+      },
+      {
+        title: "Website and GitHub checks",
+        desc: "Watch whether a hosted site is up and when its certificate expires, and browse linked GitHub repositories."
+      },
+      {
+        title: "AI documentation",
+        desc: "Create a Markdown report about a project using a model on your computer or a cloud service you choose."
+      }
     ],
-    promotions: {
-      heroHeadline: "Command your entire software ecosystem with absolute local intelligence.",
-      valueProposition: "Junglans Project Manager gives tech leads and architects total visibility over massive codebases without sending a single line of code to external servers.",
-      keyBenefits: [
-        "Eliminate dead code and duplicate effort across team modules.",
-        "Ensure enterprise compliance with local-first security guarantees.",
-        "Streamline technical onboarding with automated documentation."
-      ]
-    },
-    seoKeywords: "codebase intelligence tool, repository health scanner, local code documentation generator, offline codebase analysis tool",
     howItWorks: [
-      { step: "Point the scanner at your workspace repository or monorepo.", desc: "Junglans Project Manager indexes files, line counts, duplicate fragments, and unreferenced assets entirely on-device." },
-      { step: "Health scores and quality metrics are computed locally.", desc: "Repository health scores, critical execution paths, and quality improvement candidates are calculated with zero cloud telemetry." },
-      { step: "Export standardized documentation and reports.", desc: "Generate beautifully formatted Markdown documentation, team onboarding guides, and audit reports in one click." }
+      {
+        step: "Add a project",
+        desc: "Choose its folder and fill in the details, or start from a template."
+      },
+      {
+        step: "Scan it",
+        desc: "The app reads the files and shows what the project contains."
+      },
+      {
+        step: "Export a report",
+        desc: "Save the documentation as Markdown, or the activity log as Excel."
+      }
     ],
-    useCases: [
-      { title: "Monorepo Audits for Engineering Leads", desc: "Give tech leads instant visibility into duplicate code, dead assets, and module health across massive repositories." },
-      { title: "Automated Team Onboarding", desc: "Generate standardized project documentation and architecture notes so new engineers ramp up in days instead of weeks." },
-      { title: "Compliance & Quality Reporting", desc: "Produce verifiable code quality reports for enterprise security reviews without sending a single line of code to external servers." }
-    ],
+    note: "Your project list and logs are stored on your computer. If you choose a cloud AI service for reports, parts of your source code are sent to that service.",
     faq: [
-      { q: "What is Junglans Project Manager?", a: "Junglans Project Manager is a local-first desktop utility for cataloging, scanning, analyzing, and documenting software repositories with zero cloud telemetry." },
-      { q: "Does Junglans Project Manager upload code to the cloud?", a: "No. Every scan, analysis, and report runs 100% on-device. No code, metrics, or logs ever leave your machine." },
-      { q: "What repository types does it support?", a: "It works with any local workspace directory, including monorepos, and analyzes syntax, line counts, duplicate fragments, and unreferenced assets." },
-      { q: "Can it generate project documentation automatically?", a: "Yes. It exports standardized Markdown reports, onboarding guides, and architectural documentation in a single click." }
-    ]
+      {
+        q: "Does it upload my code?",
+        a: "Not by default. Code leaves your computer only if you choose a cloud AI service such as Gemini or OpenRouter to write a report."
+      },
+      {
+        q: "Do I need an account?",
+        a: "No. The app has no account system. You can add your own GitHub token or AI service key if you want those features."
+      },
+      {
+        q: "Can I use it without cloud AI?",
+        a: "Yes. It can write reports with a local model through Ollama, and scanning works without AI."
+      }
+    ],
+    seoKeywords: "project manager for developers, codebase scanner, code documentation tool, desktop project tracker",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"></path><path d=\"M12 11v6\"></path><path d=\"M9 14h6\"></path></svg>"
   },
   {
     id: "project-1",
-    mdFile: "project1.md",
+    slug: "jung",
+    seoTitle: "Jung: See Which Code Came From AI, and Why",
     name: "Jung AI Version Control Sidecar",
-    badge: "AI Lineage & Attribution",
     category: "dev-tools",
-    color: "#3B82F6", // Azure
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path><path d="M12 2v4"></path></svg>`,
-    tagline: "AI Prompt, Plan & Cost Attribution for Enterprise Repositories",
-    summary: "A sidecar system for AI-assisted development that permanently links human prompts, agent plans, and token costs directly to code diffs.",
-    highlights: ["Full Diff & Prompt Attribution", "Token & Cost Audit Tracking", "Interactive History Dashboard"],
+    platform: "Command line, Python 3.11+",
     isMainProduct: true,
-    ecosystemTag: "AI VERSION CONTROL",
-    metrics: [
-      { label: "ATTRIBUTION PRECISION", value: "100%" },
-      { label: "COST AUDITING", value: "REAL-TIME" },
-      { label: "GIT INTEGRATION", value: "SEAMLESS" },
-      { label: "RETENTION", value: "PERMANENT" }
+    packageLink: "/packages/jung",
+    tagline: "See which code came from AI, and why",
+    summary: "A command-line tool that works beside Git and links each code change to the AI conversation, plan and cost behind it.",
+    highlights: [
+      "See which lines came from a person or an AI agent",
+      "Track tokens and cost",
+      "Search past AI conversations"
     ],
     features: [
-      { title: "Complete Diff Lineage & Attribution", desc: "Captures and attributes human vs. AI contribution for every line of code committed, establishing clear provenance across pull requests." },
-      { title: "Prompt & Plan Auditing", desc: "Permanently links the original user instructions and multi-step agent plans directly to resulting code commits for auditing." },
-      { title: "Token & Expenditure Monitoring", desc: "Tracks real-time token consumption, financial costs, and usage efficiency per developer, team, or feature branch." },
-      { title: "Interactive Visual History Dashboard", desc: "Browse a rich visual timeline of past AI interactions, code evolutions, agent decision steps, and session logs." },
-      { title: "Automated Velocity & Impact Reports", desc: "Generates executive analytics on developer productivity, AI tool ROI, code churn, and quality trends." },
-      { title: "Zero-Friction Git Sidecar Hooks", desc: "Runs quietly in the background alongside standard version control workflows without slowing down developer velocity." }
+      {
+        title: "Line-by-line attribution",
+        desc: "Run “jung blame” on a file to see whether each line was written by a person or an AI agent."
+      },
+      {
+        title: "The reason behind a change",
+        desc: "Open a change to see the prompt, the agent’s plan and the tools it used."
+      },
+      {
+        title: "Cost tracking",
+        desc: "See token use and estimated cost by session, day or model."
+      },
+      {
+        title: "Search and dashboard",
+        desc: "Search past conversations in the terminal, or browse them in a local web dashboard."
+      },
+      {
+        title: "Checkpoints",
+        desc: "Save a snapshot of AI changes, try a separate branch, or undo a single change."
+      }
     ],
-    promotions: {
-      heroHeadline: "Complete transparency and attribution for AI-generated enterprise code.",
-      valueProposition: "As AI assists more of your codebase, Jung sidecar guarantees that every AI-generated commit is backed by audit-ready lineage and human accountability.",
-      keyBenefits: [
-        "Unprecedented audit trail for enterprise IP and compliance.",
-        "Granular token cost management across engineering teams.",
-        "Instant clarity on why and how AI code changes were produced."
-      ]
-    },
-    seoKeywords: "AI code attribution tool, AI generated code audit, git AI lineage tracking, token cost monitoring, AI code provenance",
     howItWorks: [
-      { step: "Install the zero-friction git sidecar hook.", desc: "The sidecar runs quietly alongside standard version control workflows without slowing developer velocity." },
-      { step: "AI prompts, plans, and costs are linked to commits.", desc: "Every AI-generated change is permanently attributed to its originating prompt, agent plan, and token spend." },
-      { step: "Audit, analyze, and report from the dashboard.", desc: "Browse the visual history timeline and generate executive analytics on productivity, ROI, and code churn." }
+      {
+        step: "Install it",
+        desc: "Run “pip install jung”, then “jung init” inside your project."
+      },
+      {
+        step: "Start watching",
+        desc: "“jung watch” reads your coding assistant’s logs and notices file changes."
+      },
+      {
+        step: "Look back",
+        desc: "Use “jung log”, “jung blame” or the dashboard to see what happened."
+      }
     ],
-    useCases: [
-      { title: "Enterprise IP & Compliance Audits", desc: "Prove exactly which lines of code came from AI, who approved them, and what prompt produced them." },
-      { title: "Token Budget Controls", desc: "Track real-time token consumption and financial costs per developer, team, or feature branch." },
-      { title: "AI ROI Reporting for Executives", desc: "Generate executive analytics on AI tool ROI, developer productivity, and quality trends automatically." }
-    ],
+    note: "Jung is in active development. It works alongside Git and doesn’t replace it.",
     faq: [
-      { q: "What is Jung AI Version Control Sidecar?", a: "It is a sidecar system for AI-assisted development that permanently links human prompts, agent plans, and token costs directly to code diffs." },
-      { q: "Does it work with existing git workflows?", a: "Yes. It runs as a zero-friction git sidecar hook alongside standard version control without slowing down developers." },
-      { q: "How does token cost tracking work?", a: "It records real-time token consumption and financial cost per developer, team, or feature branch, viewable in an interactive dashboard." },
-      { q: "Is the attribution data permanent?", a: "Yes. Attribution, prompt lineage, and audit logs are retained permanently for compliance and review." }
-    ]
+      {
+        q: "Which coding assistants does it work with?",
+        a: "Google Antigravity is supported, and Cursor support is in beta. More tools can be added through adapters."
+      },
+      {
+        q: "Where is the history stored?",
+        a: "In a folder called .jung inside your project, on your own computer. Syncing to a remote is optional."
+      },
+      {
+        q: "Does it change my Git history?",
+        a: "It reads your Git state and doesn’t commit to Git on its own."
+      }
+    ],
+    seoKeywords: "AI code attribution, AI version control, git blame AI, AI coding cost tracking",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3v12\"></path><circle cx=\"18\" cy=\"6\" r=\"3\"></circle><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><path d=\"M18 9a9 9 0 0 1-9 9\"></path><path d=\"M12 2v4\"></path></svg>"
   },
   {
     id: "project-2",
-    mdFile: "project2.md",
+    slug: "junglans-ide",
     name: "Junglans IDE",
-    badge: "Multi-Agent Workspace",
     category: "ai-tools",
-    color: "#8B5CF6", // Violet
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>`,
-    tagline: "AI-Native Multi-Agent Orchestrated Integrated Workspace",
-    summary: "An AI-native integrated development environment featuring collaborative multi-agent task pipelines, smart auto-context, and review workflows.",
-    highlights: ["Multi-Agent Orchestrator", "Smart Auto-Context Detection", "Interactive Code Change Tracker"],
+    platform: "Desktop and web app",
+    status: "Beta",
     isMainProduct: true,
-    ecosystemTag: "AI WORKSPACE",
-    metrics: [
-      { label: "AGENT PIPELINE", value: "4-STAGE" },
-      { label: "CONTEXT MATCH", value: "AUTOMATED" },
-      { label: "REVIEW WORKFLOW", value: "LIVE DIFF" },
-      { label: "SPEED UP", value: "5X FASTER" }
+    tagline: "A code editor where AI agents work with you",
+    summary: "A code editor where several AI agents understand a task, break it into steps and write the code, while you approve the changes.",
+    highlights: [
+      "Agents plan and write code in steps",
+      "Accept or reject every AI change",
+      "Use local or cloud models"
     ],
     features: [
-      { title: "Multi-Agent Task Orchestration", desc: "Collaborative specialized AI agents (Understanding, Optimizer, Decomposer, Coder) break down and execute complex software tasks." },
-      { title: "Smart Auto-Context Engine", desc: "Automatically identifies and pulls relevant workspace files into context without requiring manual file tagging." },
-      { title: "Dual Execution Modes (Fast vs. Interactive)", desc: "Choose between single-shot rapid edits for quick queries or step-by-step human approval before code execution." },
-      { title: "Integrated Multi-Session Terminal", desc: "Built-in interactive shell supporting tab completion, multi-session workflows, and instant background task management." },
-      { title: "Visual Code Diff Reviewer", desc: "Dedicated workspace for reviewing, fine-tuning, accepting, or rejecting proposed AI modifications line-by-line." },
-      { title: "Semantic Code Memory", desc: "Long-term session and project memory enabling instant semantic context retrieval across enterprise repositories." }
+      {
+        title: "Agents with separate jobs",
+        desc: "One works out the request, others improve it and split it into steps, and another writes the code."
+      },
+      {
+        title: "Finds the right files",
+        desc: "The editor looks for files related to your request, so you don’t have to pick them all."
+      },
+      {
+        title: "You stay in control",
+        desc: "Approve steps before they run, then accept or reject each change after seeing the difference."
+      },
+      {
+        title: "Editor and terminal together",
+        desc: "Edit code, compare versions and run commands in the same window."
+      },
+      {
+        title: "Local or cloud models",
+        desc: "Run models on your computer with Ollama, or connect OpenAI, Anthropic, Groq or OpenRouter."
+      }
     ],
-    promotions: {
-      heroHeadline: "The next-generation workspace where multi-agent AI pair-programs with your team.",
-      valueProposition: "Junglans IDE replaces fragmented AI plugins with a unified environment where autonomous agents understand your codebase context.",
-      keyBenefits: [
-        "Accelerate feature delivery with 4-stage agent collaboration.",
-        "Zero manual file context management required.",
-        "Complete human approval control over every code change."
-      ]
-    },
-    seoKeywords: "multi-agent AI IDE, AI native development environment, agent orchestrated coding, AI code review IDE, AI pair programming tool",
     howItWorks: [
-      { step: "Describe the task in plain language.", desc: "The Understanding agent parses the requirement scope while Smart Auto-Context pulls relevant workspace files automatically." },
-      { step: "Specialized agents plan and execute.", desc: "Decomposer, Optimizer, and Coder agents split the task, audit performance paths, and generate verified patches." },
-      { step: "Review and approve every change.", desc: "Inspect live diffs in the visual reviewer and approve or reject AI modifications line-by-line before they land." }
+      {
+        step: "Describe the task",
+        desc: "Write what you want to change in plain language."
+      },
+      {
+        step: "Review the plan",
+        desc: "Check the steps before the agents start."
+      },
+      {
+        step: "Accept the changes",
+        desc: "Look at each edit and keep only what you want."
+      }
     ],
-    useCases: [
-      { title: "Enterprise Feature Delivery", desc: "Teams ship features up to 5x faster with a 4-stage multi-agent pipeline that understands repository context." },
-      { title: "Safe AI Onboarding for Regulated Teams", desc: "Dual execution modes and human approval gates keep AI assistance controlled and reviewable." },
-      { title: "Semantic Code Memory Across Repos", desc: "Long-term project memory enables instant semantic context retrieval across large enterprise repositories." }
-    ],
+    note: "Junglans IDE is in beta. Cloud fallback can be on by default, so turn it off in the settings if your code must stay on your computer.",
     faq: [
-      { q: "What is Junglans IDE?", a: "Junglans IDE is an AI-native integrated development environment featuring collaborative multi-agent task pipelines, smart auto-context, and review workflows." },
-      { q: "How do the multi-agent pipelines work?", a: "Four specialized agents — Understanding, Decomposer, Optimizer, and Coder — break down and execute complex software tasks collaboratively." },
-      { q: "Can humans control AI-generated code?", a: "Yes. The Visual Code Diff Reviewer lets you accept or reject AI modifications line-by-line before execution." },
-      { q: "Is Junglans IDE local-first?", a: "Yes. It runs on-device with semantic code memory, multi-session terminals, and zero mandatory cloud telemetry." }
-    ]
+      {
+        q: "Can it work with local models only?",
+        a: "Yes. It runs local models through Ollama. Turn off cloud fallback in the settings to keep requests on your computer."
+      },
+      {
+        q: "Do I need a powerful computer?",
+        a: "It depends on the model. Small local models run on many modern computers, while larger ones need a good graphics card or a cloud service."
+      },
+      {
+        q: "Will it change files without asking?",
+        a: "Interactive mode asks before each step, and the code tracker lets you accept or reject what was changed."
+      }
+    ],
+    seoKeywords: "AI code editor, AI IDE, multi-agent coding, Ollama IDE",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"16 18 22 12 16 6\"></polyline><polyline points=\"8 6 2 12 8 18\"></polyline><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect></svg>"
   },
   {
     id: "project-3",
-    mdFile: "project3.md",
+    slug: "junglans-chat",
+    seoTitle: "JunglansChat: Encrypted Team Messages, Calls and Files",
     name: "JunglansChat",
-    badge: "Encrypted Communication",
     category: "productivity",
-    color: "#EC4899", // Pink
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8 11h8"></path><path d="M12 7v8"></path></svg>`,
-    tagline: "End-to-End Encrypted Enterprise Communication & AI Recaps",
-    summary: "Real-time encrypted communication platform designed for enterprise team collaboration, secure audio/video calls, and AI summaries.",
-    highlights: ["End-to-End Encrypted Messaging", "HD Audio & Video Calling", "AI Meeting & Channel Summaries"],
+    platform: "Web app",
     isMainProduct: true,
-    ecosystemTag: "ENTERPRISE CHAT",
-    metrics: [
-      { label: "ENCRYPTION", value: "ZERO-KNOWLEDGE" },
-      { label: "STREAM LATENCY", value: "< 50ms" },
-      { label: "VIDEO QUALITY", value: "4K HD" },
-      { label: "RECAPS", value: "AUTOMATED" }
+    tagline: "Encrypted messages, calls and files for your team",
+    summary: "A team chat app with encrypted messages, audio and video calls, file sharing, polls and scheduled meetings.",
+    highlights: [
+      "Encrypted messages and files",
+      "Audio and video calls",
+      "Groups, polls and meetings"
     ],
     features: [
-      { title: "End-to-End Encrypted Messaging", desc: "Zero-knowledge security protocol protecting direct messages, team channels, and document transfers from unauthorized access." },
-      { title: "High-Definition Video & Voice Calls", desc: "Crystal-clear real-time audio and video conferencing with screen sharing, participant controls, and noise suppression." },
-      { title: "Real-Time Streaming & Presence", desc: "Instant message delivery, live typing indicators, presence status, and low-latency channel event streaming." },
-      { title: "AI Channel & Meeting Recaps", desc: "Automated AI summaries of long channel discussions, meeting key points, decision records, and assigned action items." },
-      { title: "Encrypted Media Vault", desc: "Secure file vault with automated retention rules, file previews, expiration schedules, and access controls." },
-      { title: "Enterprise Access Control & Roles", desc: "Granular administrative control over workspace organization, channel visibility, audit logs, and security policies." }
+      {
+        title: "Encrypted messages",
+        desc: "Messages are designed to be encrypted in the browser before they are sent."
+      },
+      {
+        title: "Audio and video calls",
+        desc: "Call a colleague from the same app you use for messages."
+      },
+      {
+        title: "Groups and threads",
+        desc: "Set up groups with invite codes, reply in threads and forward messages."
+      },
+      {
+        title: "File sharing",
+        desc: "Share files up to 50 MB. They are encrypted when stored on the server."
+      },
+      {
+        title: "Polls and meetings",
+        desc: "Ask the group a question or schedule a meeting without leaving the chat."
+      }
     ],
-    promotions: {
-      heroHeadline: "Uncompromised security and intelligence for enterprise communication.",
-      valueProposition: "JunglansChat gives distributed global organizations a secure messaging platform where confidential communications stay strictly private.",
-      keyBenefits: [
-        "Military-grade privacy for corporate intellectual property.",
-        "Save hours with automated channel and call recaps.",
-        "Seamless unified messaging, file sharing, and video calling."
-      ]
-    },
-    seoKeywords: "encrypted enterprise chat, end to end encrypted messaging app, secure team communication, AI meeting summarizer, zero knowledge encryption chat",
     howItWorks: [
-      { step: "Create a workspace and invite your team.", desc: "Granular roles and channel permissions give administrators full control over visibility and compliance." },
-      { step: "Message, call, and share with zero-knowledge encryption.", desc: "Direct messages, team channels, document transfers, and 4K HD calls are protected end-to-end." },
-      { step: "Get automated AI recaps of every discussion.", desc: "AI summaries capture channel decisions, meeting key points, and assigned action items automatically." }
+      {
+        step: "Set up the server",
+        desc: "JunglansChat runs on a server, which can be your own."
+      },
+      {
+        step: "Invite your team",
+        desc: "People create accounts and join groups with an invite code."
+      },
+      {
+        step: "Start talking",
+        desc: "Send messages, share files and make calls from the browser."
+      }
     ],
-    useCases: [
-      { title: "Distributed Global Organizations", desc: "Keep confidential communications strictly private across time zones with encrypted messaging and calls." },
-      { title: "Regulated & Security-Conscious Teams", desc: "Zero-knowledge encryption and immutable audit logs satisfy strict enterprise compliance standards." },
-      { title: "Meetings Without Manual Notes", desc: "AI channel and meeting recaps save hours of manual note-taking for fast-moving teams." }
-    ],
+    note: "If your organisation has strict security rules, ask us for the technical details and arrange your own review before using it.",
     faq: [
-      { q: "Is JunglansChat end-to-end encrypted?", a: "Yes. JunglansChat uses a zero-knowledge security protocol protecting messages, team channels, and document transfers end-to-end." },
-      { q: "Does JunglansChat support video calls?", a: "Yes. It provides high-definition 4K audio and video conferencing with screen sharing, participant controls, and noise suppression." },
-      { q: "How do AI meeting recaps work?", a: "AI automatically summarizes long channel discussions and meetings into key points, decisions, and assigned action items." },
-      { q: "Can JunglansChat run air-gapped?", a: "JunglansChat is designed for zero-telemetry enterprise deployment with permission controls suitable for air-gapped environments." }
-    ]
+      {
+        q: "Can we host it ourselves?",
+        a: "Yes. It’s built to run on a server you control. We can talk through what that needs."
+      },
+      {
+        q: "Do we have to install an app?",
+        a: "No. It runs in a web browser."
+      },
+      {
+        q: "Has it had an outside security audit?",
+        a: "We don’t claim one. If you need an audit, we can discuss it as part of your project."
+      }
+    ],
+    seoKeywords: "encrypted team chat, self-hosted chat, secure business messaging, team video calls",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path><path d=\"M8 11h8\"></path><path d=\"M12 7v8\"></path></svg>"
   },
   {
     id: "project-5",
-    mdFile: "project5.md",
+    slug: "talktodb",
     name: "TalkToDB",
-    badge: "Natural Language SQL",
     category: "ai-tools",
-    color: "#F59E0B", // Amber
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M12 12v6"></path></svg>`,
-    tagline: "Voice & Text Natural Language Query Assistant for Databases",
-    summary: "Voice and text AI assistant that converts natural language questions into database queries, interactive data charts, and spoken recaps.",
-    highlights: ["Natural Language SQL Generation", "Automated Data Visualizations", "Voice Command & Spoken Recaps"],
+    platform: "Web app you host",
     isMainProduct: true,
-    ecosystemTag: "DATA INFRASTRUCTURE",
-    metrics: [
-      { label: "QUERY SPEED", value: "0.4ms" },
-      { label: "ACCURACY RATE", value: "99.8%" },
-      { label: "VOICE PROCESSING", value: "REAL-TIME" },
-      { label: "SAFETY", value: "READ-ONLY" }
+    tagline: "Ask your database a question in plain language",
+    summary: "Type or speak a question and TalkToDB writes the database query, runs it and shows the answer as a table, chart and short summary.",
+    highlights: [
+      "Ask by typing or speaking",
+      "See the SQL behind each answer",
+      "Answers as tables and charts"
     ],
     features: [
-      { title: "Natural Language Database Querying", desc: "Ask complex business questions in plain English or voice commands and receive immediate, precise data answers." },
-      { title: "Automated Data Visualizations", desc: "Automatically converts query outputs into interactive bar charts, line graphs, pie charts, and executive metric cards." },
-      { title: "Voice Command & Spoken Recaps", desc: "Speak your data queries and hear natural spoken audio summaries of analytical findings for hands-free intelligence." },
-      { title: "Universal Database Connectivity", desc: "Connects securely across various enterprise relational databases and data warehouses with instant schema discovery." },
-      { title: "Read-Only Query Guardrails", desc: "Enforces strict query safety controls preventing accidental data modification or unauthorized database mutation." },
-      { title: "Executive Export & Reports", desc: "Export charts, raw data tables, and summary recaps into CSV spreadsheets, PDF reports, or presentation slides." }
+      {
+        title: "Questions in plain language",
+        desc: "Ask something like “How many orders were placed last month?” without writing SQL."
+      },
+      {
+        title: "Voice questions",
+        desc: "Speak your question and get a short summary back."
+      },
+      {
+        title: "Tables and charts",
+        desc: "Results appear as a table, with a chart when the data suits one."
+      },
+      {
+        title: "Read-only checks",
+        desc: "Queries that try to change data are blocked, and long queries are stopped."
+      },
+      {
+        title: "Local or cloud AI",
+        desc: "Use a model on your own machine, or connect OpenAI, Anthropic or Gemini."
+      }
     ],
-    promotions: {
-      heroHeadline: "Democratize data access across your organization with natural speech.",
-      valueProposition: "TalkToDB turns every executive, product manager, and analyst into a data expert—allowing anyone to query enterprise databases in plain language.",
-      keyBenefits: [
-        "Eliminate data team bottlenecks for routine reports.",
-        "Zero SQL experience required for business users.",
-        "Enterprise-grade security with read-only execution guardrails."
-      ]
-    },
-    seoKeywords: "natural language SQL tool, talk to database AI, text to SQL generator, voice query database, NL2SQL assistant",
     howItWorks: [
-      { step: "Ask your question in plain English or by voice.", desc: "Type or speak business questions naturally — no SQL knowledge or query syntax required." },
-      { step: "TalkToDB generates and safely executes the query.", desc: "Read-only query guardrails enforce strict safety, preventing any accidental data modification." },
-      { step: "See charts, tables, and spoken recaps instantly.", desc: "Results convert automatically into interactive visualizations and natural spoken summaries." }
+      {
+        step: "Connect a database",
+        desc: "It works with PostgreSQL, MySQL, SQL Server and SQLite."
+      },
+      {
+        step: "Ask a question",
+        desc: "TalkToDB finds the right tables and writes the query."
+      },
+      {
+        step: "Check the answer",
+        desc: "See the result and the SQL that produced it."
+      }
     ],
-    useCases: [
-      { title: "Executives & Product Managers", desc: "Query enterprise databases directly in plain language and get instant answers without waiting on the data team." },
-      { title: "Analysts Seeking Fast Answers", desc: "Convert complex analytical questions into charts, tables, and executive reports in seconds." },
-      { title: "Hands-Free Operations Teams", desc: "Use voice commands and spoken recaps for eyes-free data intelligence during operations." }
-    ],
+    note: "AI can misread a question, so check the SQL before using an answer for an important decision. Always connect with a read-only database user.",
     faq: [
-      { q: "What is TalkToDB?", a: "TalkToDB is a voice and text AI assistant that converts natural language questions into database queries, interactive charts, and spoken recaps." },
-      { q: "Which databases does TalkToDB support?", a: "It connects securely across enterprise relational databases and data warehouses with instant schema discovery." },
-      { q: "Can TalkToDB accidentally modify data?", a: "No. Read-only query guardrails enforce strict safety controls preventing accidental data modification or unauthorized mutation." },
-      { q: "Do users need to know SQL?", a: "No. Business users can query data in plain language while analysts can export full SQL, charts, and reports." }
-    ]
+      {
+        q: "Can it change or delete our data?",
+        a: "It allows only queries that read data. We also recommend connecting with a read-only database user as a second safeguard."
+      },
+      {
+        q: "Does our data go to an AI company?",
+        a: "Not if you use a local model. If you choose a cloud model, your question and details about your tables are sent to that provider."
+      },
+      {
+        q: "Is it always right?",
+        a: "No. It can misunderstand unclear questions or table names. Showing the SQL lets someone check how the answer was reached."
+      }
+    ],
+    seoKeywords: "talk to database, natural language SQL, text to SQL, ask database in English",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse><path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"></path><path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"></path><path d=\"M12 12v6\"></path></svg>"
   },
   {
     id: "project-6",
-    mdFile: "project6.md",
+    slug: "junglans-ai-notes",
     name: "Junglans AI Notes",
-    badge: "Visual Knowledge Network",
     category: "ai-tools",
-    color: "#06B6D4", // Cyan
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="12" cy="18" r="3"></circle><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"></line><line x1="7.5" y1="8.5" x2="10.5" y2="15.5"></line><line x1="16.5" y1="8.5" x2="13.5" y2="15.5"></line></svg>`,
-    tagline: "AI-Powered Visual Knowledge Graph & Connected Note Workspace",
-    summary: "An AI-powered note-taking workspace that automatically extracts entities and relationships from plain text to build interactive knowledge graphs.",
-    highlights: ["Interactive Visual Knowledge Graph", "Automated Entity & Link Extraction", "Bi-directional Thought Linking"],
-    isMainProduct: false,
-    metrics: [
-      { label: "ENTITY EXTRACTION", value: "AUTOMATED" },
-      { label: "GRAPH RENDERING", value: "60 FPS" },
-      { label: "SEARCH LATENCY", value: "< 2ms" },
-      { label: "SYNC SECURITY", value: "ENCRYPTED" }
+    platform: "Mobile and web app",
+    tagline: "Notes that show how your ideas connect",
+    summary: "A notes app that reads what you write and draws a map of the people, projects and ideas in it.",
+    highlights: [
+      "Write and tag notes",
+      "See ideas as a connected map",
+      "AI runs through Ollama"
     ],
     features: [
-      { title: "Visual Knowledge Network Graph", desc: "Transforms written notes into an interactive node graph visualizing key concepts, topics, and connections across projects." },
-      { title: "Automated Entity & Relation Extraction", desc: "Intelligent background analysis identifies key entities, people, topics, and relationships as you write." },
-      { title: "Bi-directional Thought Linking", desc: "Links related ideas and research items into fluid, interconnected knowledge networks automatically." },
-      { title: "Instant Semantic Workspace Search", desc: "Search across text content, visual graph nodes, extracted tags, and topic categories in milliseconds." },
-      { title: "Distraction-Free Workspace Editor", desc: "Clean markdown editor with rich text formatting, custom tags, keyboard shortcuts, and theme customization." },
-      { title: "Cross-Device Sync & Encrypted Backups", desc: "Secure encrypted sync ensuring your notes and knowledge networks are accessible everywhere." }
+      {
+        title: "Simple notes",
+        desc: "Write, edit, tag and delete notes, with the newest at the top."
+      },
+      {
+        title: "A map of your ideas",
+        desc: "The app finds people, projects, places and topics in your notes and shows how they relate."
+      },
+      {
+        title: "Back to the source",
+        desc: "Each item on the map points to the note it came from."
+      },
+      {
+        title: "Your own AI model",
+        desc: "It uses an open model through Ollama instead of sending notes to a public AI service."
+      }
     ],
-    promotions: {
-      heroHeadline: "Turn scattered ideas into an interconnected organizational brain.",
-      valueProposition: "Junglans AI Notes uses artificial intelligence to automatically map relationships between notes, turning raw text into a living knowledge graph.",
-      keyBenefits: [
-        "Uncover hidden connections between project notes automatically.",
-        "Accelerate research and knowledge synthesis.",
-        "Maintain absolute privacy with encrypted storage."
-      ]
-    },
-    seoKeywords: "AI knowledge graph notes, visual note taking app, entity extraction notes, connected note workspace, personal knowledge management AI",
     howItWorks: [
-      { step: "Write naturally in the distraction-free editor.", desc: "Take notes in markdown with rich formatting, custom tags, and keyboard shortcuts." },
-      { step: "AI extracts entities and relationships automatically.", desc: "Background analysis identifies key concepts, people, topics, and links as you write." },
-      { step: "Explore your interactive knowledge network.", desc: "Navigate the visual node graph, use semantic search, and surface hidden connections instantly." }
+      {
+        step: "Write notes",
+        desc: "Add them as you normally would."
+      },
+      {
+        step: "Build the map",
+        desc: "AI reads your notes in the background and finds the connections."
+      },
+      {
+        step: "Explore",
+        desc: "Zoom around the map and open the related notes."
+      }
     ],
-    useCases: [
-      { title: "Researchers & Analysts", desc: "Synthesize scattered research into an interconnected knowledge graph that reveals hidden connections." },
-      { title: "Knowledge Teams", desc: "Build a shared organizational brain with automated entity extraction and semantic search." },
-      { title: "Privacy-First Note Takers", desc: "Maintain absolute privacy with encrypted storage, sync, and local-first operation." }
-    ],
+    note: "The app needs a server to store notes and run the AI model. It doesn’t work fully offline.",
     faq: [
-      { q: "What is Junglans AI Notes?", a: "It is an AI-powered note-taking workspace that automatically extracts entities and relationships from plain text to build interactive knowledge graphs." },
-      { q: "How does the knowledge graph work?", a: "Written notes are transformed into an interactive node graph visualizing key concepts, topics, and connections across projects." },
-      { q: "Is my data private?", a: "Yes. Notes use secure encrypted sync and can operate fully offline with zero telemetry." },
-      { q: "Does it support markdown?", a: "Yes. The editor supports markdown, rich text formatting, custom tags, keyboard shortcuts, and theme customization." }
-    ]
+      {
+        q: "Do I have to tag my notes for the map to work?",
+        a: "No. The AI finds names and topics in the text. Tags are optional."
+      },
+      {
+        q: "Where are my notes stored?",
+        a: "In the database on the server the app is connected to. That can be a server you control."
+      },
+      {
+        q: "Can the AI get connections wrong?",
+        a: "Yes. You can edit your notes and build the map again."
+      }
+    ],
+    seoKeywords: "AI notes app, knowledge graph notes, second brain app, mind map from notes",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"6\" r=\"3\"></circle><circle cx=\"18\" cy=\"6\" r=\"3\"></circle><circle cx=\"12\" cy=\"18\" r=\"3\"></circle><line x1=\"8.5\" y1=\"7.5\" x2=\"15.5\" y2=\"7.5\"></line><line x1=\"7.5\" y1=\"8.5\" x2=\"10.5\" y2=\"15.5\"></line><line x1=\"16.5\" y1=\"8.5\" x2=\"13.5\" y2=\"15.5\"></line></svg>"
   },
   {
     id: "project-7",
-    mdFile: "project7.md",
+    slug: "junglans-expense-tracker",
+    seoTitle: "Junglans Expense Tracker: Track Spending From Bank SMS",
     name: "Junglans Expense Tracker",
-    badge: "Enterprise Financial Audit",
     category: "finance",
-    color: "#10B981", // Emerald
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>`,
-    tagline: "Production-Hardened Financial Management & Audit Suite",
-    summary: "Production-hardened financial management suite featuring automated bank transaction extraction, multi-layer encryption, and audit controls.",
-    highlights: ["Automated Bank SMS Parsing", "Multi-Layer Data Encryption", "Budgeting & Financial Auditing"],
-    isMainProduct: false,
-    metrics: [
-      { label: "SECURITY RATING", value: "HARDENED" },
-      { label: "SMS EXTRACTION", value: "AUTOMATED" },
-      { label: "ENCRYPTION", value: "MULTI-LAYER" },
-      { label: "AUDIT LOGS", value: "COMPLIANT" }
+    platform: "Android and iOS app",
+    tagline: "Track spending from your bank messages",
+    summary: "A mobile app that reads bank SMS messages on Android, records each transaction and shows where your money goes.",
+    highlights: [
+      "Adds transactions from bank SMS on Android",
+      "Budgets with warnings",
+      "PIN and fingerprint lock"
     ],
     features: [
-      { title: "Automated SMS Transaction Parsing", desc: "Automatically captures bank SMS alerts to log income and expenditures instantly without manual data entry." },
-      { title: "Hardened Multi-Layer Security Engine", desc: "Cryptographic protection for user transactions, account numbers, receipts, and sensitive financial records." },
-      { title: "Budget Controls & Spend Alerting", desc: "Set monthly spending limits per category with proactive threshold notifications and warning alerts." },
-      { title: "Digital Receipt Archival & Tagging", desc: "Scan and attach digital receipt photos with automatic OCR text detection and category tagging." },
-      { title: "Automated Financial Audit Reports", desc: "Generate compliance-ready financial audits, tax export summaries, and spending trend analytics." },
-      { title: "Encrypted Cloud Sync & Restoration", desc: "Secure multi-device sync with scheduled backup restoration and data export options." }
+      {
+        title: "Fewer manual entries",
+        desc: "On Android, the app can read bank messages and turn them into transactions."
+      },
+      {
+        title: "Budgets",
+        desc: "Set a limit for each category and get a warning at 80% and 100%."
+      },
+      {
+        title: "Clear charts",
+        desc: "See spending by week, month or year, and by category."
+      },
+      {
+        title: "App lock",
+        desc: "Protect the app with a PIN or your phone’s fingerprint or face unlock."
+      },
+      {
+        title: "Export",
+        desc: "Download your records as CSV or JSON."
+      }
     ],
-    promotions: {
-      heroHeadline: "Production-hardened expense management for security-conscious teams.",
-      valueProposition: "Built from the ground up with military-grade security controls, Junglans Expense Tracker automates transaction tracking while safeguarding corporate spend.",
-      keyBenefits: [
-        "Zero manual data entry with automated bank notification parsing.",
-        "Total audit readiness for tax and accounting compliance.",
-        "Hardened encryption protecting sensitive corporate spend."
-      ]
-    },
-    seoKeywords: "expense tracker with bank SMS parsing, enterprise expense management, automated expense auditing, secure expense tracking app",
     howItWorks: [
-      { step: "Connect bank SMS alerts to the tracker.", desc: "Transactions are parsed automatically from bank SMS notifications with zero manual entry." },
-      { step: "Categorize, budget, and set spend alerts.", desc: "Monthly limits per category trigger proactive threshold notifications and warnings." },
-      { step: "Generate audit-ready financial reports.", desc: "Export compliance-ready audits, tax summaries, and spending trend analytics on demand." }
+      {
+        step: "Create an account",
+        desc: "Sign in and set a PIN."
+      },
+      {
+        step: "Add transactions",
+        desc: "Allow SMS access on Android, or enter them yourself."
+      },
+      {
+        step: "Review your spending",
+        desc: "Check charts and budgets as the month goes on."
+      }
     ],
-    useCases: [
-      { title: "Finance & Accounting Teams", desc: "Automate transaction capture and generate compliance-ready audits with hardened encryption." },
-      { title: "Security-Conscious SMEs", desc: "Track corporate spend with multi-layer encryption and complete audit trails." },
-      { title: "Freelancers & Small Businesses", desc: "Skip manual entry entirely with automated bank SMS parsing and instant categorization." }
-    ],
+    note: "Bank message reading needs your permission and works only on Android. Transactions are sent to the app’s server to be processed and stored with encryption.",
     faq: [
-      { q: "What is Junglans Expense Tracker?", a: "It is a production-hardened financial management suite featuring automated bank transaction extraction, multi-layer encryption, and audit controls." },
-      { q: "How does SMS parsing work?", a: "Bank SMS alerts are automatically captured and parsed to log income and expenditures instantly without manual data entry." },
-      { q: "Is the data encrypted?", a: "Yes. Transactions, account numbers, receipts, and sensitive financial records are protected with multi-layer cryptographic controls." },
-      { q: "Can it produce audit reports?", a: "Yes. It generates compliance-ready financial audits, tax export summaries, and spending trend analytics." }
-    ]
+      {
+        q: "Does it connect to my bank account?",
+        a: "No. It reads transaction messages on your phone and never asks for your bank login."
+      },
+      {
+        q: "Does message reading work on iPhone?",
+        a: "No. iOS doesn’t let apps read SMS messages, so you add transactions by hand."
+      },
+      {
+        q: "Which currencies can I use?",
+        a: "Rupees, US dollars, euros, pounds, yen, and Canadian and Australian dollars."
+      }
+    ],
+    seoKeywords: "expense tracker India, bank SMS expense tracker, budget app Android",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"16\"></line><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"></line></svg>"
   },
   {
     id: "project-8",
-    mdFile: "project8.md",
+    slug: "junglans-leads",
+    seoTitle: "Junglans Leads: Turn a Spreadsheet Into a Call List",
     name: "Junglans Leads",
-    badge: "Field Sales CRM",
     category: "finance",
-    color: "#6366F1", // Indigo
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>`,
-    tagline: "Offline-First Mobile Sales Pipeline & Lead Management CRM",
-    summary: "Mobile sales CRM built for field teams to import spreadsheets, track lead pipelines, and manage customer communications offline.",
-    highlights: ["Spreadsheet Import & Mapping", "Lead Status Pipeline Workflow", "One-Tap Dialing & Activity History"],
-    isMainProduct: false,
-    metrics: [
-      { label: "IMPORT FORMATS", value: "EXCEL / CSV" },
-      { label: "OFFLINE OPERATION", value: "100%" },
-      { label: "DIALING SPEED", value: "ONE-TAP" },
-      { label: "PIPELINE STAGES", value: "CUSTOMIZABLE" }
+    platform: "Mobile app",
+    tagline: "Turn a spreadsheet of leads into a call list",
+    summary: "A mobile app for sales teams. Import leads from Excel, call them, record what happened and export the list again, all without internet.",
+    highlights: [
+      "Import Excel and CSV files",
+      "Tap to call and record the result",
+      "Works offline"
     ],
     features: [
-      { title: "Visual Spreadsheet Column Mapping", desc: "Import spreadsheet files and visually map columns to lead attributes with instant data verification." },
-      { title: "Lead Status Pipeline Workflow", desc: "Track sales leads across custom status stages (Not Called, Called, Interested, Follow Up, Closed)." },
-      { title: "One-Tap Dialing & Integrated Call Logs", desc: "Call leads directly from the app and immediately capture post-call outcome notes and follow-up tasks." },
-      { title: "Activity Timeline & Customer History", desc: "Complete historical timeline recording all call interactions, status updates, and sales notes per lead." },
-      { title: "Spreadsheet & Complete Data Export", desc: "Export updated lead lists back into custom spreadsheet files or complete offline database backups." },
-      { title: "Offline-First Mobile Reliability", desc: "Full operational access offline, allowing sales representatives to manage leads anywhere without connection drops." }
+      {
+        title: "Spreadsheet import",
+        desc: "Choose an Excel or CSV file and match its columns to name, phone and other details."
+      },
+      {
+        title: "Tap to call",
+        desc: "Call a lead straight from the list."
+      },
+      {
+        title: "Clear statuses",
+        desc: "Mark leads as not called, called, interested, not interested or follow up."
+      },
+      {
+        title: "Notes and history",
+        desc: "See every call, note and status change for a lead."
+      },
+      {
+        title: "Export and backup",
+        desc: "Save the updated list to Excel, or move a full backup to another phone."
+      }
     ],
-    promotions: {
-      heroHeadline: "Empower your field sales force with high-speed offline lead management.",
-      valueProposition: "Junglans Leads gives sales teams an intuitive mobile CRM where spreadsheet leads turn into closed deals through streamlined pipeline tracking.",
-      keyBenefits: [
-        "Import thousands of sales leads in seconds.",
-        "Maintain 100% productivity even without internet connectivity.",
-        "Complete visibility into sales activities and lead conversion."
-      ]
-    },
-    seoKeywords: "offline field sales CRM, mobile lead management app, spreadsheet CRM import, sales pipeline tracker mobile",
     howItWorks: [
-      { step: "Import leads from spreadsheets.", desc: "Visually map spreadsheet columns to lead attributes with instant data verification." },
-      { step: "Move leads through your pipeline.", desc: "Track leads across custom stages — Not Called, Called, Interested, Follow Up, Closed — with one-tap dialing." },
-      { step: "Export updated lists and full backups.", desc: "Export updated lead spreadsheets or complete offline database backups anytime." }
+      {
+        step: "Import your list",
+        desc: "Pick the file and match the columns."
+      },
+      {
+        step: "Work through it",
+        desc: "Call, update the status and add notes."
+      },
+      {
+        step: "Export the results",
+        desc: "Send the updated Excel file to your manager or team."
+      }
     ],
-    useCases: [
-      { title: "Field Sales Teams", desc: "Manage hundreds of leads on the road with 100% offline operation and one-tap dialing." },
-      { title: "SME Sales Departments", desc: "Convert spreadsheet leads into a structured pipeline without complex CRM onboarding." },
-      { title: "Event & Expo Lead Capture", desc: "Import thousands of event leads in seconds and follow up systematically with activity history." }
-    ],
+    note: "Leads are stored on one phone and don’t sync between team members. Follow-up reminders need extra setup.",
     faq: [
-      { q: "What is Junglans Leads?", a: "It is a mobile sales CRM built for field teams to import spreadsheets, track lead pipelines, and manage customer communications offline." },
-      { q: "Does Junglans Leads work offline?", a: "Yes. It is 100% offline-first, allowing sales representatives to manage leads anywhere without connection drops." },
-      { q: "Which import formats are supported?", a: "Leads can be imported from Excel and CSV files with visual column mapping and instant verification." },
-      { q: "Can I export my data?", a: "Yes. You can export updated lead lists back into spreadsheet files or complete offline database backups." }
-    ]
+      {
+        q: "Does it need the internet?",
+        a: "No. Leads, notes and history are stored on the phone."
+      },
+      {
+        q: "Can several people share one list?",
+        a: "Not live. You can pass on an Excel export or a backup file. If you need live sharing, we can discuss building it."
+      },
+      {
+        q: "What if I change phones?",
+        a: "Export a backup from the old phone and restore it on the new one."
+      }
+    ],
+    seoKeywords: "offline CRM app, lead management app, Excel lead import, sales calling app",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"8.5\" cy=\"7\" r=\"4\"></circle><polyline points=\"17 11 19 13 23 9\"></polyline></svg>"
   },
   {
     id: "project-9",
-    mdFile: "project9.md",
+    slug: "junglans-focus-calendar",
+    seoTitle: "Junglans Focus Calendar: Calendar, Tasks and Timer",
     name: "Junglans Focus Calendar",
-    badge: "Agenda & Focus Timer",
     category: "productivity",
-    color: "#84CC16", // Lime
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><circle cx="12" cy="15" r="2"></circle></svg>`,
-    tagline: "Cross-Platform Calendar, Kanban & Pomodoro Focus Suite",
-    summary: "Cross-platform calendar and productivity suite combining month agendas, Kanban task management, and Pomodoro focus timers.",
-    highlights: ["Interactive Calendar & Agenda", "Kanban Board with Focus Timer", "Habit Streaks & Holiday Tracking"],
-    isMainProduct: false,
-    metrics: [
-      { label: "FOCUS METHOD", value: "POMODORO" },
-      { label: "STREAK TRACKING", value: "GAMIFIED" },
-      { label: "TASK VIEWS", value: "KANBAN & GRID" },
-      { label: "NOTIFICATIONS", value: "LOCAL PUSH" }
+    platform: "Mobile app",
+    status: "In development",
+    tagline: "Your calendar, tasks and focus timer together",
+    summary: "A mobile app that puts your events, a task board and a focus timer in one place and stores them on your device.",
+    highlights: [
+      "Month and day calendar",
+      "Task board with subtasks",
+      "Focus timer and streaks"
     ],
     features: [
-      { title: "Interactive Month & Daily Agenda", desc: "Month grid overview with daily agenda views and rapid double-tap event creation." },
-      { title: "Kanban Task Board", desc: "Organize tasks into To-Do, In-Progress, and Completed columns with drag-and-drop workflow." },
-      { title: "Pomodoro Focus Timer", desc: "Integrated focus timer with customizable work/rest intervals to boost productivity flow." },
-      { title: "Daily Habit & Streak Tracking", desc: "Gamified streak counters and daily habit badges to foster consistent productive routines." },
-      { title: "Holiday & Event Reminders", desc: "Built-in holiday observance calendars, custom event reminders, and scheduled notification alerts." },
-      { title: "Priority & Time Estimate Badges", desc: "Assign priority levels, completion estimates, and habit tags to tasks for optimized daily planning." }
+      {
+        title: "Calendar",
+        desc: "See your month or day, add events and set reminders. Indian holidays are included up to 2026."
+      },
+      {
+        title: "Task board",
+        desc: "Move tasks between To Do, In Progress and Done, with priorities and subtasks."
+      },
+      {
+        title: "Focus timer",
+        desc: "Start a timer from a task and work until it ends."
+      },
+      {
+        title: "Streaks",
+        desc: "Build a streak by finishing focus sessions and daily habits."
+      },
+      {
+        title: "Quick scheduling",
+        desc: "Turn a task into a calendar event at the start of the next hour with one tap."
+      }
     ],
-    promotions: {
-      heroHeadline: "Master your schedule and maximize deep work focus.",
-      valueProposition: "Junglans Focus Calendar combines calendar management, Kanban task tracking, and Pomodoro focus sessions into a unified productivity hub.",
-      keyBenefits: [
-        "Seamlessly transition from monthly planning to daily deep focus.",
-        "Build long-term habits with gamified streak tracking.",
-        "Never miss important deadlines or team milestones."
-      ]
-    },
-    seoKeywords: "calendar with pomodoro timer, kanban calendar app, focus planner, habit streak tracker, cross platform productivity suite",
     howItWorks: [
-      { step: "Plan your month and schedule events.", desc: "Use the interactive month grid, daily agendas, and rapid double-tap event creation." },
-      { step: "Organize work on the Kanban board.", desc: "Drag tasks across To-Do, In-Progress, and Completed columns with priority and time badges." },
-      { step: "Focus with the Pomodoro timer and track streaks.", desc: "Run customizable focus sessions and build daily habits with gamified streaks." }
+      {
+        step: "Add your tasks",
+        desc: "Give each one a priority and a time estimate."
+      },
+      {
+        step: "Put them on the calendar",
+        desc: "Schedule a task or add an event."
+      },
+      {
+        step: "Focus",
+        desc: "Start the timer and mark the task done."
+      }
     ],
-    useCases: [
-      { title: "Deep Work Planning", desc: "Combine monthly planning, Kanban task organization, and Pomodoro sessions into one flow." },
-      { title: "Team Milestone Tracking", desc: "Track deadlines, holidays, and event reminders with local push notifications." },
-      { title: "Habit Building", desc: "Maintain consistent productive routines with gamified streak counters and badges." }
-    ],
+    note: "This app is still in development. Repeating events aren’t available yet.",
     faq: [
-      { q: "What is Junglans Focus Calendar?", a: "It is a cross-platform calendar and productivity suite combining month agendas, Kanban task management, and Pomodoro focus timers." },
-      { q: "Does it include a Pomodoro timer?", a: "Yes. An integrated focus timer supports customizable work and rest intervals to boost productivity flow." },
-      { q: "Can I manage tasks on a Kanban board?", a: "Yes. Tasks can be organized into To-Do, In-Progress, and Completed columns with drag-and-drop workflow." },
-      { q: "Does it track habits?", a: "Yes. Gamified streak counters and daily habit badges help build consistent productive routines." }
-    ]
+      {
+        q: "Do I need an account?",
+        a: "No. Events and tasks are stored on your device."
+      },
+      {
+        q: "Does it sync with Google Calendar?",
+        a: "No, not at the moment."
+      },
+      {
+        q: "How long is a focus session?",
+        a: "It uses the task’s time estimate, or 25 minutes if you haven’t set one."
+      }
+    ],
+    seoKeywords: "focus calendar app, pomodoro calendar, kanban calendar app",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"></rect><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"></line><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"></line><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"></line><circle cx=\"12\" cy=\"15\" r=\"2\"></circle></svg>"
   },
   {
     id: "project-10",
-    mdFile: "project10.md",
+    slug: "botforge",
     name: "BotForge",
-    badge: "AI Chatbot Builder",
     category: "ai-tools",
-    color: "#F43F5E", // Rose
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="15" x2="8.01" y2="15"></line><line x1="16" y1="15" x2="16.01" y2="15"></line></svg>`,
-    tagline: "Enterprise No-Code AI Chatbot Building & Knowledge Platform",
-    summary: "SaaS chatbot building platform enabling businesses to create, customize, and embed AI agents on any website without coding.",
-    highlights: ["No-Code Flow Builder", "Knowledge Base Ingestion", "One-Line Website Embed"],
-    isMainProduct: false,
-    metrics: [
-      { label: "SETUP TIME", value: "< 5 MINS" },
-      { label: "INGESTION SOURCES", value: "URL / PDF / FAQ" },
-      { label: "LIVE HANDOFF", value: "UNIFIED INBOX" },
-      { label: "EMBED CODE", value: "1-LINE" }
+    platform: "Web app",
+    tagline: "Build a chatbot for your website without code",
+    summary: "A web tool for designing a chatbot by dragging steps onto a canvas, adding your company’s information and placing it on your website.",
+    highlights: [
+      "Drag-and-drop conversation builder",
+      "Answers based on your information",
+      "Add it with one line of code"
     ],
     features: [
-      { title: "No-Code Visual Flow Builder", desc: "Drag-and-drop conversational flow editor to design custom decision trees, logic paths, and response templates." },
-      { title: "Custom Knowledge Base Ingestion", desc: "Ingest website URLs, product documentation, FAQs, and support articles to train personalized chatbot models." },
-      { title: "One-Line Script Website Embedding", desc: "Instantly embed responsive chat widgets onto any web page or customer portal using a simple script tag." },
-      { title: "Live Human Agent Handoff", desc: "Seamless transition from AI chatbot to live human customer support agents with a unified inbox." },
-      { title: "Conversation Analytics & Sentiment", desc: "Track chat volume, user engagement rates, resolution success, and customer sentiment analytics." },
-      { title: "Custom Branding & Widget Styling", desc: "Full control over widget avatar icons, color palettes, welcome popups, and launcher buttons." }
+      {
+        title: "Visual builder",
+        desc: "Drag greetings, questions, conditions and AI replies onto a canvas and connect them."
+      },
+      {
+        title: "Your own knowledge",
+        desc: "Add questions and answers yourself, or import text from your website."
+      },
+      {
+        title: "Your branding",
+        desc: "Set the name, logo, colour and tone of the bot."
+      },
+      {
+        title: "Collect details",
+        desc: "Ask visitors for a name, email or phone number during the chat."
+      },
+      {
+        title: "Work as a team",
+        desc: "Invite colleagues with different levels of access and read past conversations."
+      }
     ],
-    promotions: {
-      heroHeadline: "Deploy custom AI support and sales agents on any website in minutes.",
-      valueProposition: "BotForge empowers customer success and marketing teams to build intelligent AI chatbots trained directly on company knowledge bases.",
-      keyBenefits: [
-        "Reduce support ticket volumes by up to 70%.",
-        "Ingest custom website and document knowledge seamlessly.",
-        "Maintain brand alignment with fully customizable widgets."
-      ]
-    },
-    seoKeywords: "no-code AI chatbot builder, custom chatbot for website, knowledge base chatbot, embed chatbot no code",
     howItWorks: [
-      { step: "Ingest your knowledge sources.", desc: "Upload website URLs, product documentation, FAQs, and support articles to train your chatbot." },
-      { step: "Design conversational flows visually.", desc: "Drag-and-drop decision trees, logic paths, and response templates in the no-code builder." },
-      { step: "Embed and hand off to humans.", desc: "Paste a one-line script to embed the widget and route complex cases to live agents." }
+      {
+        step: "Design the chat",
+        desc: "Set out what the bot says and asks."
+      },
+      {
+        step: "Add your information",
+        desc: "Enter answers or import them from your website."
+      },
+      {
+        step: "Put it on your site",
+        desc: "Paste one line of code into your web page."
+      }
     ],
-    useCases: [
-      { title: "Customer Support Automation", desc: "Resolve routine tickets automatically and reduce support volumes by up to 70%." },
-      { title: "Sales & Lead Qualification Bots", desc: "Engage website visitors instantly and qualify leads before human handoff." },
-      { title: "Internal Knowledge Assistants", desc: "Build employee-facing bots trained on internal docs, FAQs, and policies." }
-    ],
+    note: "BotForge works on websites. WhatsApp, Telegram and usage analytics are planned but not available yet.",
     faq: [
-      { q: "What is BotForge?", a: "BotForge is an enterprise no-code AI chatbot building platform for creating, customizing, and embedding AI agents on any website without coding." },
-      { q: "What knowledge sources can it ingest?", a: "Website URLs, product documentation, FAQs, and support articles can be ingested to train personalized chatbot models." },
-      { q: "Do I need to write code to embed it?", a: "No. A one-line script tag embeds a responsive chat widget on any web page or customer portal." },
-      { q: "Can it hand off to human agents?", a: "Yes. Conversations transition seamlessly from AI chatbot to live human support agents with a unified inbox." }
-    ]
+      {
+        q: "Do I need to know how to code?",
+        a: "Not to build the bot. You, or whoever manages your website, will need to paste one line of code into the site."
+      },
+      {
+        q: "Which AI does it use?",
+        a: "You can connect Anthropic’s Claude or OpenAI. Their usage charges apply."
+      },
+      {
+        q: "Can a person take over a chat?",
+        a: "Not live at the moment. The bot can collect contact details so that your team can follow up."
+      }
+    ],
+    seoKeywords: "no-code chatbot builder, website chatbot, AI chatbot for business",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"10\" rx=\"2\"></rect><circle cx=\"12\" cy=\"5\" r=\"2\"></circle><path d=\"M12 7v4\"></path><line x1=\"8\" y1=\"15\" x2=\"8.01\" y2=\"15\"></line><line x1=\"16\" y1=\"15\" x2=\"16.01\" y2=\"15\"></line></svg>"
   },
   {
     id: "project-11",
-    mdFile: "project11.md",
+    slug: "junglans-offline-expense-tracker",
+    seoTitle: "Junglans Offline Expense Tracker: No Account Needed",
     name: "Junglans Offline Expense Tracker",
-    badge: "Claymorphic Personal Finance",
     category: "finance",
-    color: "#14B8A6", // Teal
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line><circle cx="6" cy="15" r="1.5"></circle></svg>`,
-    tagline: "Claymorphic Lightweight Offline Personal Expense Manager",
-    summary: "Lightweight offline personal expense tracker featuring simple/quantity calculation modes and claymorphism design aesthetics.",
-    highlights: ["Dual Calculation Modes", "Claymorphic Visual Design", "Segmented Period Analytics"],
-    isMainProduct: false,
-    metrics: [
-      { label: "NETWORK REQUIREMENT", value: "NONE (100% OFFLINE)" },
-      { label: "UI STYLE", value: "CLAYMORPHISM" },
-      { label: "ENTRY MODES", value: "SIMPLE & QUANTITY" },
-      { label: "PRIVACY GUARANTEE", value: "ABSOLUTE" }
+    platform: "Android and iOS app",
+    tagline: "Private expense tracking with no account",
+    summary: "A simple expense app that works fully offline. There’s no login or cloud, and everything stays on your phone.",
+    highlights: [
+      "No account or internet needed",
+      "Price × quantity entries",
+      "Month, year and lifetime totals"
     ],
     features: [
-      { title: "Dual Entry Modes (Simple & Quantity)", desc: "Log single transaction amounts or itemized purchases with live unit price × quantity total calculation." },
-      { title: "Claymorphism Aesthetic UI", desc: "Modern visual interface featuring soft pastel elements, dual-shadow effects, and clean typography." },
-      { title: "Custom Categories & Icons", desc: "Create custom spending categories complete with tailored icons, accent colors, and calculation rules." },
-      { title: "Segmented Period Analytics", desc: "View financial breakdowns across Month, Year, and Lifetime intervals with instant progress cards." },
-      { title: "Calendar Month Grid Overview", desc: "Tap any day on the calendar grid to immediately inspect or record expenses for that specific date." },
-      { title: "100% Offline & Private Data", desc: "Complete local data isolation with zero cloud telemetry, logins, or external data sharing." }
+      {
+        title: "Quick entries",
+        desc: "Add an amount and a note in a few taps."
+      },
+      {
+        title: "Quantity mode",
+        desc: "Enter a unit price and quantity, such as litres of petrol, and the app works out the total."
+      },
+      {
+        title: "Your own categories",
+        desc: "Start with nine categories and add more with your choice of icon and colour."
+      },
+      {
+        title: "Calendar and history",
+        desc: "Tap a day to see what you spent, or filter the full list."
+      },
+      {
+        title: "Totals and charts",
+        desc: "Compare categories by month, by year or across all time."
+      }
     ],
-    promotions: {
-      heroHeadline: "Beautiful, private personal expense tracking with zero cloud dependency.",
-      valueProposition: "Designed for users who demand absolute privacy and tactile design aesthetics, Junglans Offline Expense Tracker provides effort-free expense logging.",
-      keyBenefits: [
-        "Unit price × quantity auto-calculation for grocery and inventory spending.",
-        "Zero account creation or server connections required.",
-        "Tactile claymorphic UI designed for quick daily interactions."
-      ]
-    },
-    seoKeywords: "offline expense tracker, private expense manager, quantity price calculator app, personal finance app offline, claymorphic finance app",
     howItWorks: [
-      { step: "Log an expense in simple or quantity mode.", desc: "Enter single amounts or itemized purchases with live unit price × quantity calculation." },
-      { step: "Categorize with custom icons and rules.", desc: "Create tailored spending categories with icons, accent colors, and calculation rules." },
-      { step: "Review segmented analytics.", desc: "Inspect Month, Year, and Lifetime breakdowns with instant progress cards and calendar views." }
+      {
+        step: "Pick a category",
+        desc: "Choose one or create your own."
+      },
+      {
+        step: "Enter the expense",
+        desc: "Type an amount, or a price and quantity."
+      },
+      {
+        step: "See your totals",
+        desc: "Open the dashboard to check your spending."
+      }
     ],
-    useCases: [
-      { title: "Personal Budgeting", desc: "Track daily spending privately with zero account creation and zero cloud dependency." },
-      { title: "Grocery & Inventory Logging", desc: "Log itemized purchases with automatic unit price × quantity calculation." },
-      { title: "Privacy-First Users", desc: "Maintain absolute data isolation with no logins, telemetry, or external sharing." }
-    ],
+    note: "Your data exists only on your phone. If you lose the phone or delete the app, the records may be lost.",
     faq: [
-      { q: "What is Junglans Offline Expense Tracker?", a: "It is a lightweight offline personal expense tracker featuring simple and quantity calculation modes with claymorphism design." },
-      { q: "Does it need internet or an account?", a: "No. It is 100% offline with zero cloud telemetry, logins, or external data sharing." },
-      { q: "What is quantity mode?", a: "Quantity mode logs itemized purchases with live unit price × quantity total calculation — ideal for groceries and inventory." },
-      { q: "What analytics does it provide?", a: "Segmented Month, Year, and Lifetime breakdowns with instant progress cards and a calendar month grid overview." }
-    ]
+      {
+        q: "Is any data sent online?",
+        a: "No. The app has no server, login or cloud sync."
+      },
+      {
+        q: "How is this different from Junglans Expense Tracker?",
+        a: "This one is manual and fully offline. Junglans Expense Tracker can read bank messages on Android and uses an account and server."
+      },
+      {
+        q: "Can I delete a category that has expenses?",
+        a: "Yes. You choose whether to move its expenses to “Other” or delete them."
+      }
+    ],
+    seoKeywords: "offline expense tracker, private expense app, expense app no login",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"3\"></rect><line x1=\"2\" y1=\"10\" x2=\"22\" y2=\"10\"></line><circle cx=\"6\" cy=\"15\" r=\"1.5\"></circle></svg>"
   },
   {
     id: "project-12",
-    mdFile: "project12.md",
+    slug: "junglasncode",
     name: "JunglasNCode",
-    badge: "Code Execution Visualizer",
     category: "dev-tools",
-    color: "#E11D48", // Rose Red
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>`,
-    tagline: "Interactive Line-by-Line Code Execution & Call Stack Visualizer",
-    summary: "Interactive browser visualization engine showing line-by-line code execution, variable memory states, call stack expansion, and algorithmic complexity.",
-    highlights: ["Line-by-Line Execution Trace", "Call Stack & Variable State Visualizer", "Time & Space Complexity Engine"],
-    isMainProduct: false,
-    metrics: [
-      { label: "LANGUAGES", value: "7 SUPPORTED" },
-      { label: "EXECUTION MODE", value: "STEP-BY-STEP" },
-      { label: "VISUALIZATION", value: "REAL-TIME" },
-      { label: "COMPLEXITY", value: "AUTO-ANALYZED" }
+    platform: "Runs in the browser",
+    liveUrl: "https://jungcode.junglans.in/",
+    image: "jungcode",
+    tagline: "Watch your code run, one line at a time",
+    summary: "A browser tool that runs code step by step and shows the variables, call stack, output and estimated complexity as it goes.",
+    highlights: [
+      "Step forwards and backwards",
+      "See variables and the call stack",
+      "Seven programming languages"
     ],
     features: [
-      { title: "Animated Line-by-Line Execution", desc: "Step forward and backward through algorithm execution with active line highlighting and state inspection." },
-      { title: "Live Variable Memory Inspector", desc: "Watch variables mutate live as functions execute, rendering arrays, trees, and objects visually." },
-      { title: "Dynamic Call Stack Monitor", desc: "Visualize call stack pushes, pops, recursion depths, and frame returns in real time." },
-      { title: "Algorithmic Complexity Calculator", desc: "Calculates Big-O time and space complexity automatically for executed functions and loops." },
-      { title: "Multi-Language Support", desc: "Supports step-by-step tracing across 7 major programming languages with zero external compilation delays." },
-      { title: "Exportable Visual Traces", desc: "Export execution traces and call stack animations for technical presentations, tutorials, and code reviews." }
+      {
+        title: "Step through code",
+        desc: "Run a program line by line, go back a step or jump to any point."
+      },
+      {
+        title: "See what changes",
+        desc: "Watch variables update and functions join and leave the call stack."
+      },
+      {
+        title: "Breakpoints",
+        desc: "Click beside a line to pause there."
+      },
+      {
+        title: "Complexity estimate",
+        desc: "See an estimate of how time and memory grow with the size of the input."
+      },
+      {
+        title: "Memory view",
+        desc: "See lists and arrays drawn as blocks."
+      }
     ],
-    promotions: {
-      heroHeadline: "Demystify complex algorithm execution with interactive visual step-throughs.",
-      valueProposition: "JunglasNCode provides developers, computer science educators, and engineering candidates with an unparalleled visual debugger.",
-      keyBenefits: [
-        "Grasp complex recursive algorithms instantly.",
-        "Inspect memory state mutations step by step.",
-        "Accelerate technical interview preparation and algorithm reviews."
-      ]
-    },
-    seoKeywords: "code execution visualizer, call stack visualizer, algorithm complexity calculator, DSA practice tool, line by line code debugger",
     howItWorks: [
-      { step: "Load code in one of 7 languages.", desc: "Select from supported languages with zero external compilation delays." },
-      { step: "Step through execution line-by-line.", desc: "Watch active line highlighting, variable memory states, and call stack pushes in real time." },
-      { step: "Analyze complexity and export traces.", desc: "Get automatic Big-O time and space complexity plus exportable visual traces." }
+      {
+        step: "Paste your code",
+        desc: "Or start from one of the examples."
+      },
+      {
+        step: "Press Run",
+        desc: "The tool records every step."
+      },
+      {
+        step: "Move through it",
+        desc: "Step, scrub or play at the speed you like."
+      }
     ],
-    useCases: [
-      { title: "DSA Interview Preparation", desc: "Master recursion, trees, and sorting with step-by-step execution and memory inspection." },
-      { title: "Computer Science Education", desc: "Teach algorithms visually with animated call stacks and complexity analysis." },
-      { title: "Code Reviews & Presentations", desc: "Export execution traces and call stack animations for reviews and tutorials." }
-    ],
+    note: "JavaScript and Python are traced directly. C, C++, Java, Go and Rust are translated to JavaScript first, so some programs in those languages won’t run.",
     faq: [
-      { q: "What is JunglasNCode?", a: "It is an interactive browser visualization engine showing line-by-line code execution, variable memory states, call stack expansion, and algorithmic complexity." },
-      { q: "Which languages are supported?", a: "It supports step-by-step tracing across 7 major programming languages with zero external compilation delays." },
-      { q: "Can it calculate Big-O complexity?", a: "Yes. Time and space complexity are computed automatically for executed functions and loops." },
-      { q: "Can I export traces?", a: "Yes. Execution traces and call stack animations can be exported for presentations, tutorials, and code reviews." }
-    ]
+      {
+        q: "Who is it for?",
+        a: "Students, teachers and anyone preparing for coding interviews."
+      },
+      {
+        q: "Do I need to install anything?",
+        a: "No. It runs in your browser, but you need an internet connection to load it."
+      },
+      {
+        q: "Is the complexity result exact?",
+        a: "No. It’s an estimate based on the loops and recursion in the code."
+      }
+    ],
+    seoKeywords: "code visualizer, step through code online, algorithm visualizer, call stack visualizer",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"5 3 19 12 5 21 5 3\"></polygon><line x1=\"19\" y1=\"5\" x2=\"19\" y2=\"19\"></line></svg>"
   },
   {
     id: "project-13",
-    mdFile: "project13.md",
+    slug: "cinematic-ai-engine",
     name: "Cinematic AI Engine",
-    badge: "Video Frame Intelligence",
     category: "ai-tools",
-    color: "#D97706", // Amber Gold
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>`,
-    tagline: "Automated Multi-Stage Video Frame Selection & Thumbnail Intelligence",
-    summary: "Multi-stage computer-vision AI pipeline that automatically extracts, scores, de-duplicates, and exports the highest-quality cinematic stills from video files.",
-    highlights: ["13+ Dimension Frame Scoring", "Smart Shot Deduplication", "Cinematic Thumbnail Exporter"],
-    isMainProduct: false,
-    metrics: [
-      { label: "SCORING METRICS", value: "13 DIMENSIONS" },
-      { label: "DEDUPLICATION", value: "SALIENCY-BASED" },
-      { label: "PROCESSING", value: "HARDWARE-ACCELERATED" },
-      { label: "RESOLUTION", value: "4K READY" }
+    platform: "Command line, Python",
+    tagline: "Find the best still frames in a video",
+    summary: "A command-line tool that scores the frames in a video for sharpness, faces, lighting and composition, then saves the best ones as images.",
+    highlights: [
+      "Scores frames on many qualities",
+      "Removes near-identical shots",
+      "Saves the best as JPG"
     ],
     features: [
-      { title: "13-Dimension Aesthetic Scoring", desc: "Scores video frames across face quality, rule-of-thirds composition, sharpness, lighting balance, motion, and saliency." },
-      { title: "Smart Shot Deduplication", desc: "Filters out near-identical frames and enforces temporal scene variety for optimal thumbnail selection." },
-      { title: "Automated Thumbnail Selection", desc: "Identifies top-K thumbnail candidates for video platforms, media covers, and marketing collateral." },
-      { title: "Facial Quality & Expression Auditing", desc: "Detects open eyes, smile metrics, and facial clarity to select the most engaging subject stills." },
-      { title: "High-Resolution Image Exporter", desc: "Exports high-quality color-graded stills in JPG and PNG formats with zero compression artifacts." },
-      { title: "Batch Video Processing Pipeline", desc: "Processes multi-gigabyte video files in bulk with hardware-accelerated frame extraction." }
+      {
+        title: "Frame scoring",
+        desc: "Each frame it samples is judged on faces, composition, sharpness, lighting, motion and more."
+      },
+      {
+        title: "No near-duplicates",
+        desc: "Similar shots are removed, and the picks are spread across the video."
+      },
+      {
+        title: "Text filter",
+        desc: "It can skip frames covered with overlays such as “Subscribe”."
+      },
+      {
+        title: "Final touch-up",
+        desc: "Chosen frames get a light enhancement, which you can turn off."
+      },
+      {
+        title: "A report for every pick",
+        desc: "A JSON file records the scores behind each selected frame."
+      }
     ],
-    promotions: {
-      heroHeadline: "Automatically select thumbnail-perfect cinematic stills from any video file.",
-      valueProposition: "Cinematic AI Engine eliminates manual video frame seeking by utilizing computer vision scoring to pick the most visually striking stills.",
-      keyBenefits: [
-        "Boost click-through rates with AI-curated video thumbnails.",
-        "Save hours of manual video scanning and editing.",
-        "Achieve consistent 4K visual quality across all media stills."
-      ]
-    },
-    seoKeywords: "AI video thumbnail selector, automatic frame selection, best video frame picker, computer vision thumbnail tool",
     howItWorks: [
-      { step: "Feed in a video file.", desc: "Multi-gigabyte videos are processed in bulk with hardware-accelerated frame extraction." },
-      { step: "Frames are scored across 13 dimensions.", desc: "Face quality, rule-of-thirds composition, sharpness, lighting, motion, and saliency are all evaluated." },
-      { step: "Export top-K cinematic stills.", desc: "De-duplicated, color-graded JPG and PNG stills are exported with zero compression artifacts." }
+      {
+        step: "Point it at a video",
+        desc: "Say how many images you want."
+      },
+      {
+        step: "Let it score",
+        desc: "It works through the video in batches."
+      },
+      {
+        step: "Pick your favourite",
+        desc: "Open the output folder, ranked from best to worst."
+      }
     ],
-    useCases: [
-      { title: "Content Teams", desc: "Generate thumbnail-perfect stills for YouTube, streaming, and marketing collateral automatically." },
-      { title: "Filmmakers & Editors", desc: "Find the most striking cinematic stills from hours of footage in minutes." },
-      { title: "Social Media Operations", desc: "Batch-process video libraries and export engaging, consistent cover images." }
-    ],
+    note: "It runs on an ordinary processor, but a graphics card makes it faster. Some features need extra Python packages.",
     faq: [
-      { q: "What is Cinematic AI Engine?", a: "It is a multi-stage computer-vision AI pipeline that automatically extracts, scores, de-duplicates, and exports the highest-quality cinematic stills from video files." },
-      { q: "How are frames scored?", a: "Frames are evaluated across 13 dimensions including face quality, rule-of-thirds composition, sharpness, lighting balance, motion, and saliency." },
-      { q: "Does it handle 4K video?", a: "Yes. It processes multi-gigabyte video files in bulk with hardware-accelerated extraction and exports 4K-ready stills." },
-      { q: "Can it remove duplicate frames?", a: "Yes. Smart shot deduplication filters near-identical frames and enforces temporal scene variety." }
-    ]
+      {
+        q: "What can I use the images for?",
+        a: "Video thumbnails, social media covers and stills."
+      },
+      {
+        q: "Is there an app with buttons?",
+        a: "No. It’s used from the command line or from Python code."
+      },
+      {
+        q: "Can I change what counts as a good frame?",
+        a: "Yes. You can adjust the settings in a configuration file."
+      }
+    ],
+    seoKeywords: "best frame from video, video thumbnail extractor, AI frame selector",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"2.18\" ry=\"2.18\"></rect><line x1=\"7\" y1=\"2\" x2=\"7\" y2=\"22\"></line><line x1=\"17\" y1=\"2\" x2=\"17\" y2=\"22\"></line><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"></line></svg>"
   },
   {
     id: "project-14",
-    mdFile: "project14.md",
+    slug: "automated-video-generator",
+    seoTitle: "Automated Video Generator: Daily Tamil Teaching Videos",
     name: "Automated Video Generator",
-    badge: "AI Content Automation",
     category: "ai-tools",
-    color: "#0284C7", // Sky Blue
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`,
-    tagline: "End-to-End Multilingual AI Educational Video Production System",
-    summary: "Automated video generation pipeline that writes scripts, generates AI voiceovers, synthesizes visual scenes, adds subtitles, and renders ready-to-publish videos.",
-    highlights: ["Automated Script & Scene Generation", "AI Voiceover & Animated Subtitles", "Multi-Format Export (16:9 & 9:16)"],
-    isMainProduct: false,
-    metrics: [
-      { label: "GENERATION TIME", value: "< 2 MINS" },
-      { label: "VOICEOVER", value: "NEURAL TTS" },
-      { label: "ASPECT RATIOS", value: "16:9 & 9:16" },
-      { label: "APPROVAL", value: "HUMAN-IN-THE-LOOP" }
+    platform: "Server tool with Telegram control",
+    tagline: "Daily Tamil teaching videos, approved by you",
+    summary: "A tool that writes, voices and edits short Tamil videos about civil engineering, then waits for your approval before uploading them to YouTube.",
+    highlights: [
+      "Tamil script and voice",
+      "Wide and vertical versions",
+      "Nothing uploads without approval"
     ],
     features: [
-      { title: "AI Scriptwriting & Scene Composition", desc: "Converts topics automatically into structured educational scripts with scene-by-scene visual descriptions." },
-      { title: "Neural Voiceover Synthesis", desc: "Generates natural human-like voiceovers across multiple languages with emotional pacing and clear pronunciation." },
-      { title: "Dynamic Animated Subtitles & Badges", desc: "Adds synchronized animated captions, topic badges, progress bars, and custom brand watermarks." },
-      { title: "Multi-Format Video Rendering", desc: "Renders videos simultaneously in widescreen (16:9) and vertical social media formats (9:16)." },
-      { title: "Automated Asset Sourcing", desc: "Pairs AI scripts with dynamic background imagery, smooth Ken Burns zoom effects, and crossfade transitions." },
-      { title: "Human Approval Control Workflow", desc: "Routes generated drafts to team channels for one-tap approval before automated channel publishing." }
+      {
+        title: "Script and pictures",
+        desc: "AI writes a short Tamil script and finds or creates an image for each scene."
+      },
+      {
+        title: "Tamil narration",
+        desc: "A computer voice reads the script."
+      },
+      {
+        title: "Editing",
+        desc: "Subtitles, movement, transitions and your logo are added automatically."
+      },
+      {
+        title: "Two formats",
+        desc: "It makes a wide video for YouTube and a vertical one for Shorts."
+      },
+      {
+        title: "Approval in Telegram",
+        desc: "Approve the video, edit its description or ask for a new version from your phone."
+      }
     ],
-    promotions: {
-      heroHeadline: "Scale educational video production with automated scriptwriting and voiceovers.",
-      valueProposition: "Automated Video Generator replaces costly video production pipelines with an end-to-end automated system that produces publish-ready educational videos.",
-      keyBenefits: [
-        "Publish daily video content automatically.",
-        "Seamless human-in-the-loop approval before publication.",
-        "Dual aspect-ratio rendering for landscape and short-form video channels."
-      ]
-    },
-    seoKeywords: "automated video generator, AI voiceover video maker, script to video AI, educational video automation, AI subtitle generator",
     howItWorks: [
-      { step: "Enter a topic.", desc: "The AI scriptwriter converts topics into structured educational scripts with scene-by-scene descriptions." },
-      { step: "Voiceover, scenes, and subtitles are generated.", desc: "Neural TTS voiceovers, dynamic imagery, Ken Burns effects, and animated subtitles are synthesized automatically." },
-      { step: "Approve and render in dual formats.", desc: "Drafts route to team channels for one-tap approval, then render in 16:9 and 9:16 simultaneously." }
+      {
+        step: "Add topics",
+        desc: "Give it a list. It avoids repeating them."
+      },
+      {
+        step: "Review the video",
+        desc: "It arrives in Telegram when it’s ready."
+      },
+      {
+        step: "Approve the upload",
+        desc: "It goes to YouTube only after you agree."
+      }
     ],
-    useCases: [
-      { title: "Educational Content Teams", desc: "Publish daily lesson videos with automated scriptwriting, voiceovers, and subtitles." },
-      { title: "Marketing Teams", desc: "Produce broadcast-ready product and explainer videos without a production crew." },
-      { title: "Social Media Automation", desc: "Render 16:9 and 9:16 versions for YouTube, Shorts, and Reels in one pass." }
-    ],
+    note: "It was built for Tamil civil engineering lessons, so another subject or language needs changes. It uses outside AI, image and voice services, which may charge.",
     faq: [
-      { q: "What is Automated Video Generator?", a: "It is an automated video generation pipeline that writes scripts, generates AI voiceovers, synthesizes visual scenes, adds subtitles, and renders publish-ready videos." },
-      { q: "Does it support multiple languages?", a: "Yes. Neural voiceover synthesis generates natural human-like voiceovers across multiple languages." },
-      { q: "What output formats are supported?", a: "Videos render simultaneously in widescreen 16:9 and vertical 9:16 social media formats." },
-      { q: "Can humans review before publishing?", a: "Yes. Generated drafts route to team channels for one-tap approval before automated publishing." }
-    ]
+      {
+        q: "Can it make videos in other languages?",
+        a: "Not as it stands. We can discuss adapting it to your language and subject."
+      },
+      {
+        q: "Can it publish by mistake?",
+        a: "The main version waits for a person to approve each video."
+      },
+      {
+        q: "Are the facts always right?",
+        a: "No. AI can make mistakes, so someone who knows the subject should check each video."
+      }
+    ],
+    seoKeywords: "Tamil video generator, AI educational video, YouTube automation Tamil",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 7l-7 5 7 5V7z\"></path><rect x=\"1\" y=\"5\" width=\"15\" height=\"14\" rx=\"2\" ry=\"2\"></rect></svg>"
   },
   {
     id: "project-15",
-    mdFile: "project15.md",
+    slug: "junglans-arcade",
     name: "Junglans Arcade",
-    badge: "Mobile Strategy Games",
-    category: "productivity",
-    color: "#15803D", // Jungle Green
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15" cy="13" r="1"></circle><circle cx="18" cy="11" r="1"></circle><rect x="2" y="6" width="20" height="12" rx="6"></rect></svg>`,
-    tagline: "Tactile Mobile Strategy Game Suite & Offline Arcade Collection",
-    summary: "Offline mobile game suite featuring seven classic strategy and puzzle games with high-score tracking, tactile feedback, and theme customization.",
-    highlights: ["7 Offline Playable Games", "Tactile Haptics & Visual FX", "Persistent Offline High Scores"],
-    isMainProduct: false,
-    metrics: [
-      { label: "GAMES INCLUDED", value: "7 CLASSICS" },
-      { label: "OFFLINE MODE", value: "100%" },
-      { label: "FPS PERFORMANCE", value: "60 FPS" },
-      { label: "DATA PRIVACY", value: "ON-DEVICE" }
+    category: "leisure",
+    platform: "Mobile app",
+    tagline: "Classic games that work offline",
+    summary: "A mobile collection of familiar games, including 2048, Sudoku, chess, Ludo and tic-tac-toe. No internet needed.",
+    highlights: [
+      "Several classic games in one app",
+      "Play alone or share one phone",
+      "No internet needed"
     ],
     features: [
-      { title: "7 Playable Strategy & Puzzle Games", desc: "Includes 2048, Tetris, Sudoku, Chess, Ludo, Tic-Tac-Toe, and Memory Match in a single unified app." },
-      { title: "Tactile Haptic Feedback & Audio FX", desc: "Rich physical vibration responses, tactile button feel, and custom sound effects for immersive gameplay." },
-      { title: "Persistent Offline High Score Engine", desc: "Saves records, move histories, and achievement stats locally with zero network dependency." },
-      { title: "Jungle-Green Visual Design System", desc: "Clean visual aesthetic featuring smooth bubble background animations, pastel fills, and dark themes." },
-      { title: "Multiplayer & AI Opponents", desc: "Play solo against intelligent bot levels or pass-and-play locally with friends." },
-      { title: "Zero Ads & Absolute Privacy", desc: "No ad banners, no user tracking, and no external account sign-ins required." }
+      {
+        title: "Puzzle games",
+        desc: "Play 2048, Sudoku and a falling-block game."
+      },
+      {
+        title: "Board games",
+        desc: "Play chess, Ludo and tic-tac-toe."
+      },
+      {
+        title: "Two or more players",
+        desc: "Pass the phone around. Ludo takes up to four players."
+      },
+      {
+        title: "High scores",
+        desc: "Keep your best results in the puzzle games."
+      }
     ],
-    promotions: {
-      heroHeadline: "Seven classic strategy games bundled into one offline tactile mobile arcade.",
-      valueProposition: "Junglans Arcade brings timeless puzzle and strategy games into a modern tactile collection designed for offline entertainment anywhere.",
-      keyBenefits: [
-        "Play 7 full strategy games without internet.",
-        "Zero ad interruptions or privacy tracking.",
-        "Smooth 60 FPS visual performance and haptic controls."
-      ]
-    },
-    seoKeywords: "offline game collection, ad free strategy games, mobile puzzle game suite, offline arcade games, tactile mobile games",
     howItWorks: [
-      { step: "Pick a game from the 7-classic collection.", desc: "Choose from 2048, Tetris, Sudoku, Chess, Ludo, Tic-Tac-Toe, and Memory Match." },
-      { step: "Play solo or pass-and-play.", desc: "Face intelligent AI bot levels or play locally with friends — no internet needed." },
-      { step: "Beat records and keep them forever.", desc: "High scores, move histories, and achievements persist locally with zero network dependency." }
+      {
+        step: "Pick a game",
+        desc: "They’re all on the home screen."
+      },
+      {
+        step: "Choose how to play",
+        desc: "Some games let you play the computer or a friend."
+      },
+      {
+        step: "Beat your best",
+        desc: "High scores are saved on your phone."
+      }
     ],
-    useCases: [
-      { title: "Offline Travel & Commutes", desc: "Enjoy seven classic games anywhere with 100% offline playability." },
-      { title: "Ad-Free Family Entertainment", desc: "Play without ad interruptions, tracking, or account sign-ins." },
-      { title: "Casual Strategy Fans", desc: "Sharpen strategy skills against intelligent AI bots or friends." }
-    ],
+    note: "The computer player is simple: in chess it makes random moves. It suits children and beginners, not experienced players.",
     faq: [
-      { q: "What is Junglans Arcade?", a: "It is an offline mobile game suite featuring seven classic strategy and puzzle games with high-score tracking, tactile feedback, and theme customization." },
-      { q: "Which games are included?", a: "2048, Tetris, Sudoku, Chess, Ludo, Tic-Tac-Toe, and Memory Match in a single unified app." },
-      { q: "Does it show ads or track users?", a: "No. There are zero ad banners, no user tracking, and no external account sign-ins." },
-      { q: "Can I play against others?", a: "Yes. Play solo against intelligent bot levels or pass-and-play locally with friends." }
-    ]
+      {
+        q: "Can I play online with friends?",
+        a: "No. Players share the same phone."
+      },
+      {
+        q: "Does it need an account?",
+        a: "No. High scores stay on your phone."
+      },
+      {
+        q: "Is the chess computer hard to beat?",
+        a: "No. It moves at random, so it’s best for learning how the pieces move."
+      }
+    ],
+    seoKeywords: "offline games app, offline Ludo, Sudoku offline, 2048 offline",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"6\" y1=\"12\" x2=\"10\" y2=\"12\"></line><line x1=\"8\" y1=\"10\" x2=\"8\" y2=\"14\"></line><circle cx=\"15\" cy=\"13\" r=\"1\"></circle><circle cx=\"18\" cy=\"11\" r=\"1\"></circle><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"6\"></rect></svg>"
   },
   {
     id: "project-16",
-    mdFile: "project16.md",
+    slug: "junglans-secure-notes",
+    seoTitle: "Junglans Secure Notes: Offline Notes With a Lock",
     name: "Junglans Secure Notes",
-    badge: "Biometric Offline Notes",
-    category: "dev-tools",
-    color: "#6D28D9", // Purple
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2s2-.9 2-2v-2c0-1.1-.9-2-2-2z"></path><path d="M7 11V7a5 5 0 0 1 10 0v4"></path><rect x="4" y="11" width="16" height="10" rx="2"></rect></svg>`,
-    tagline: "Biometric Hardened Offline Workspace & Note Versioning Engine",
-    summary: "Offline-first notes application with Markdown/rich-text editing, biometric lock, versioning history, folder tagging, and instant full-text search.",
-    highlights: ["Biometric Lock Vault", "Note Version History", "Full-Text Instant Search"],
-    isMainProduct: false,
-    metrics: [
-      { label: "ENCRYPTION", value: "HARDENED" },
-      { label: "BIOMETRICS", value: "FINGERPRINT / FACE" },
-      { label: "SEARCH LATENCY", value: "< 1ms" },
-      { label: "VERSIONING", value: "AUTOMATED" }
+    category: "productivity",
+    platform: "Android and iOS app",
+    status: "In development",
+    tagline: "Offline notes with a lock for the private ones",
+    summary: "A notes app that works offline, keeps earlier versions and hides chosen notes behind your fingerprint, face or password.",
+    highlights: [
+      "Works offline",
+      "Lock hidden notes",
+      "Keeps earlier versions"
     ],
     features: [
-      { title: "Biometric Vault & Hidden Folders", desc: "Lock sensitive notes and confidential project documents behind device fingerprint and face authentication." },
-      { title: "Dual-Mode Editor (Markdown & Rich Text)", desc: "Switch seamlessly between syntax-highlighted Markdown editing and rich visual formatting." },
-      { title: "Full Note Version History & Rollback", desc: "Tracks revision history for every edit, allowing instant comparison and one-click rollback to previous versions." },
-      { title: "Sub-Millisecond Full-Text Search", desc: "Instant search indexing across note titles, body content, custom tags, and folder hierarchies." },
-      { title: "Local Document Import & Export", desc: "Import and export notes in Markdown, TXT, and PDF formats with local device storage isolation." },
-      { title: "On-Device Note Summarizer", desc: "Summarize long meeting notes and extract key action items locally without cloud server calls." }
+      {
+        title: "Two ways to write",
+        desc: "Use a formatted editor or Markdown."
+      },
+      {
+        title: "Hidden notes",
+        desc: "Keep private notes out of the main list and open them with your fingerprint, face or password."
+      },
+      {
+        title: "Earlier versions",
+        desc: "Each update keeps a copy of the previous text."
+      },
+      {
+        title: "Search and folders",
+        desc: "Search the text of your notes and sort them with folders and tags."
+      },
+      {
+        title: "Automatic saving",
+        desc: "Changes are saved shortly after you stop typing."
+      }
     ],
-    promotions: {
-      heroHeadline: "Biometric security and revision control for confidential notes.",
-      valueProposition: "Junglans Secure Notes gives executives and researchers a private note workspace with biometric protection and automated version history.",
-      keyBenefits: [
-        "Protect sensitive intellectual property behind biometric locks.",
-        "Never lose edit history with automated revision versioning.",
-        "Perform instant searches across thousands of local notes."
-      ]
-    },
-    seoKeywords: "biometric secure notes app, offline notes with encryption, note version history, secure note taking app, markdown notes biometric lock",
     howItWorks: [
-      { step: "Lock your workspace with biometrics.", desc: "Sensitive notes and folders are protected behind fingerprint and face authentication." },
-      { step: "Edit in markdown or rich text with versioning.", desc: "Every revision is tracked automatically, allowing instant comparison and one-click rollback." },
-      { step: "Search and summarize on-device.", desc: "Sub-millisecond full-text search and on-device note summarization keep everything local." }
+      {
+        step: "Write a note",
+        desc: "It saves on your phone as you go."
+      },
+      {
+        step: "Organise it",
+        desc: "Add a folder, tag or colour, or pin it to the top."
+      },
+      {
+        step: "Hide it if you need to",
+        desc: "Hidden notes stay behind the lock."
+      }
     ],
-    useCases: [
-      { title: "Executives & Managers", desc: "Protect confidential documents and meeting notes behind biometric locks." },
-      { title: "Researchers", desc: "Never lose edit history with automated versioning and instant full-text search." },
-      { title: "Privacy-Critical Teams", desc: "Keep all notes on-device with no cloud server calls and full import/export control." }
-    ],
+    note: "This app is still in development. The lock hides notes inside the app, but the notes database isn’t encrypted yet, so don’t store passwords or highly sensitive information in it.",
     faq: [
-      { q: "What is Junglans Secure Notes?", a: "It is an offline-first notes application with Markdown and rich-text editing, biometric lock, versioning history, folder tagging, and instant full-text search." },
-      { q: "How does the biometric lock work?", a: "Sensitive notes and confidential documents are locked behind device fingerprint and face authentication." },
-      { q: "Can I recover previous versions?", a: "Yes. Revision history is tracked for every edit with instant comparison and one-click rollback." },
-      { q: "Is any data sent to the cloud?", a: "No. It is fully offline with local storage isolation, on-device summarization, and zero server calls." }
-    ]
+      {
+        q: "Are my notes encrypted?",
+        a: "Not yet. Database encryption is planned but isn’t switched on in the current version."
+      },
+      {
+        q: "Do my notes sync to other devices?",
+        a: "No. They stay on your phone."
+      },
+      {
+        q: "Can I get back an older version?",
+        a: "The app keeps a copy of the earlier text each time a note is updated."
+      }
+    ],
+    seoKeywords: "offline notes app, notes with fingerprint lock, markdown notes app",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 11c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2s2-.9 2-2v-2c0-1.1-.9-2-2-2z\"></path><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path><rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"></rect></svg>"
   },
   {
     id: "project-17",
-    mdFile: "project17.md",
+    slug: "stock-video-intelligence",
+    seoTitle: "Stock Video Intelligence: Market Data Into Video",
     name: "Stock Video Intelligence",
-    badge: "Financial Market AI",
     category: "ai-tools",
-    color: "#059669", // Emerald Green
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><path d="M3 3l18 18"></path></svg>`,
-    tagline: "Market Sentiment Forecast & Animated Financial Video Reports",
-    summary: "End-to-end AI pipeline fusing news sentiment, technical indicators, and macro data to predict stock signals and render animated report videos.",
-    highlights: ["Multi-Horizon Signal Forecast", "Sentiment & Macro Analytics", "Animated Report Video Generator"],
-    isMainProduct: false,
-    metrics: [
-      { label: "FORECAST HORIZONS", value: "1D / 5D / 21D" },
-      { label: "DATA SOURCES", value: "NEWS & TECHNICALS" },
-      { label: "VIDEO FORMATS", value: "16:9 & 9:16" },
-      { label: "ACCURACY RATE", value: "QUANT-AUDITED" }
+    platform: "Command line, Python",
+    status: "Research project",
+    tagline: "An experiment in turning market data into video",
+    summary: "A research project that combines news, price history and economic data into a stock outlook and presents it as an animated video.",
+    highlights: [
+      "Combines news and price data",
+      "Looks 1, 5 and 21 days ahead",
+      "Creates wide and vertical videos"
     ],
     features: [
-      { title: "Multi-Horizon Market Signal Forecasting", desc: "Generates risk-managed Buy, Sell, and Hold predictions across 1-day, 5-day, and 21-day forecast horizons." },
-      { title: "Alternative Data & Sentiment Mining", desc: "Analyzes financial news headlines, social sentiment velocity, and earnings transcripts for predictive market signals." },
-      { title: "Technical Indicator & Macro Engine", desc: "Calculates RSI, MACD, Bollinger Bands, realized volatility, and macroeconomic regime shifts." },
-      { title: "Automated Animated Video Reports", desc: "Converts market forecasts automatically into broadcast-ready animated video reports with motion graphics." },
-      { title: "Dual Video Aspect Ratios (16:9 & 9:16)", desc: "Renders financial report videos for terminal displays and vertical mobile social channels." },
-      { title: "Risk-Managed Position Sizing", desc: "Calculates recommended position sizing and stop-loss levels based on historical volatility." }
+      {
+        title: "Several data sources",
+        desc: "It gathers news, social posts, prices and economic figures."
+      },
+      {
+        title: "Reads the mood of the news",
+        desc: "A language model rates whether coverage is positive, negative or neutral."
+      },
+      {
+        title: "Three time frames",
+        desc: "It estimates direction for one day, five days and 21 days ahead."
+      },
+      {
+        title: "Testing on past data",
+        desc: "It can compare its earlier estimates with what happened next."
+      },
+      {
+        title: "Video reports",
+        desc: "Results become an animated video in wide or vertical format."
+      }
     ],
-    promotions: {
-      heroHeadline: "AI-driven market forecasting paired with automated video report generation.",
-      valueProposition: "Stock Video Intelligence combines quantitative market analysis with automated video rendering to deliver visual market reports.",
-      keyBenefits: [
-        "Actionable multi-horizon market signals backed by sentiment data.",
-        "Automated creation of broadcast-ready financial videos.",
-        "Risk-managed position sizing suggestions for portfolio managers."
-      ]
-    },
-    seoKeywords: "AI stock market forecasting tool, financial video generator, market sentiment analysis, stock prediction AI, animated financial reports",
     howItWorks: [
-      { step: "Mine news, sentiment, and technical data.", desc: "Financial news headlines, social sentiment velocity, earnings transcripts, and technical indicators are fused automatically." },
-      { step: "Generate multi-horizon signals.", desc: "Risk-managed Buy, Sell, and Hold forecasts are produced across 1-day, 5-day, and 21-day horizons." },
-      { step: "Render animated report videos.", desc: "Forecasts convert into broadcast-ready animated videos in 16:9 and 9:16 formats." }
+      {
+        step: "Choose stocks",
+        desc: "Enter the symbols you want to study."
+      },
+      {
+        step: "Run the analysis",
+        desc: "It collects the data and makes an estimate."
+      },
+      {
+        step: "Create the video",
+        desc: "It turns the results into a short report."
+      }
     ],
-    useCases: [
-      { title: "Traders & Analysts", desc: "Get daily multi-horizon market signals backed by sentiment and macro analytics." },
-      { title: "Financial Content Creators", desc: "Automate broadcast-ready animated report videos for terminals and social channels." },
-      { title: "Portfolio Managers", desc: "Apply risk-managed position sizing and stop-loss suggestions based on historical volatility." }
-    ],
+    note: "This is a research experiment, not financial advice. Its estimates can be wrong, so don’t use them to trade real money.",
     faq: [
-      { q: "What is Stock Video Intelligence?", a: "It is an end-to-end AI pipeline fusing news sentiment, technical indicators, and macro data to predict stock signals and render animated report videos." },
-      { q: "What forecast horizons does it provide?", a: "Risk-managed Buy, Sell, and Hold predictions across 1-day, 5-day, and 21-day horizons." },
-      { q: "What data sources does it use?", a: "Financial news headlines, social sentiment velocity, earnings transcripts, RSI, MACD, Bollinger Bands, and macroeconomic shifts." },
-      { q: "Does it create videos automatically?", a: "Yes. Market forecasts are converted automatically into broadcast-ready animated report videos in 16:9 and 9:16." }
-    ]
+      {
+        q: "How accurate is it?",
+        a: "We don’t publish an accuracy figure. Markets are hard to predict, and good results on past data don’t mean future success."
+      },
+      {
+        q: "Can I use it to trade?",
+        a: "No. It isn’t built or approved as a trading or advice service."
+      },
+      {
+        q: "What is it useful for?",
+        a: "Learning how market data and AI models can be combined, and how to produce data videos automatically."
+      }
+    ],
+    seoKeywords: "stock data video, market sentiment research, AI stock research project",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"></line><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"></line><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"></line><path d=\"M3 3l18 18\"></path></svg>"
   },
   {
     id: "project-18",
-    mdFile: "project18.md",
+    slug: "junglans-ml-visualizer",
     name: "Junglans ML Visualizer",
-    badge: "Machine Learning Sandbox",
     category: "ai-tools",
-    color: "#7C3AED", // Violet Ink
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`,
-    tagline: "Interactive 22-Algorithm Machine Learning Learning Visualizer",
-    summary: "Real-time browser sandbox for visualizing 22 machine learning and reinforcement learning algorithms learning step-by-step with live decision boundaries.",
-    highlights: ["22 Algorithm Visual Engines", "Live Decision Boundary Heatmaps", "Dual-Engine Comparison Mode"],
-    isMainProduct: false,
-    metrics: [
-      { label: "ALGORITHMS", value: "22 ENGINES" },
-      { label: "VISUALIZATION", value: "REAL-TIME CANVAS" },
-      { label: "COMPARISON", value: "DUAL-ENGINE" },
-      { label: "DATASETS", value: "SYNTHETIC & CSV" }
+    platform: "Runs in the browser",
+    liveUrl: "https://jungvis.junglans.in/",
+    image: "jungvis",
+    tagline: "See how machine learning works",
+    summary: "A browser lab where you can watch 22 machine learning algorithms learn, change their settings and compare the results.",
+    highlights: [
+      "22 algorithms to explore",
+      "Change settings as they learn",
+      "Compare two setups side by side"
     ],
     features: [
-      { title: "22 Machine Learning Algorithm Engines", desc: "Visualize Neural Networks, SVMs, Decision Trees, Random Forests, K-Means, Q-Learning, and DBSCAN." },
-      { title: "Real-Time Decision Boundary Heatmaps", desc: "Watch 2D classification heatmaps update live on canvas as model weights converge each epoch." },
-      { title: "Dual-Engine Comparison Mode", desc: "Run two algorithm configurations side-by-side to compare convergence rates, loss curves, and decision boundaries." },
-      { title: "Live Hyperparameter Tuning", desc: "Adjust learning rates, regularizations, tree depths, and activation functions on the fly during training." },
-      { title: "Synthetic Generator & CSV Import", desc: "Generate non-linear 2D datasets or upload custom CSV files for interactive algorithm training." },
-      { title: "High-Resolution Image & Metric Export", desc: "Export trained decision boundary canvases, loss charts, and metric tables as high-res images." }
+      {
+        title: "Watch models learn",
+        desc: "See the result change at each step instead of only at the end."
+      },
+      {
+        title: "Change the settings",
+        desc: "Move a slider and see how it affects learning."
+      },
+      {
+        title: "Compare two setups",
+        desc: "Run two versions side by side."
+      },
+      {
+        title: "Use your own data",
+        desc: "Upload a CSV file or start with sample data."
+      },
+      {
+        title: "Save a picture",
+        desc: "Export the chart as a PNG image."
+      }
     ],
-    promotions: {
-      heroHeadline: "Watch 22 machine learning algorithms learn from scratch in real time.",
-      valueProposition: "Junglans ML Visualizer provides ML researchers and data scientists with an interactive visual sandbox to inspect algorithm decision boundaries.",
-      keyBenefits: [
-        "Intuitive visual understanding of complex ML decision surfaces.",
-        "Side-by-side algorithm hyperparameter comparison.",
-        "Zero server overhead—runs entirely in-browser."
-      ]
-    },
-    seoKeywords: "machine learning visualizer, ML algorithm learning tool, decision boundary visualizer, neural network visualization, ML sandbox browser",
     howItWorks: [
-      { step: "Pick an algorithm and dataset.", desc: "Choose from 22 engines including Neural Networks, SVMs, Random Forests, K-Means, Q-Learning, and DBSCAN." },
-      { step: "Tune hyperparameters live.", desc: "Adjust learning rates, regularizations, tree depths, and activation functions during training." },
-      { step: "Watch convergence and export results.", desc: "Observe decision boundary heatmaps update each epoch and export high-res canvases and metric tables." }
+      {
+        step: "Choose an algorithm",
+        desc: "Pick from classification, regression, clustering and more."
+      },
+      {
+        step: "Press play",
+        desc: "Watch it learn, or go one step at a time."
+      },
+      {
+        step: "Experiment",
+        desc: "Change the settings or data and run it again."
+      }
     ],
-    useCases: [
-      { title: "ML Education & Courses", desc: "Teach how algorithms learn with real-time decision boundary visualizations." },
-      { title: "Hyperparameter Experiments", desc: "Compare two algorithm configurations side-by-side on convergence and loss." },
-      { title: "Data Science Prototyping", desc: "Import custom CSV datasets and sanity-check models instantly in-browser." }
-    ],
+    note: "It’s made for learning. It works best with a few hundred data points and isn’t meant for training models for real use.",
     faq: [
-      { q: "What is Junglans ML Visualizer?", a: "It is a real-time browser sandbox for visualizing 22 machine learning and reinforcement learning algorithms learning step-by-step with live decision boundaries." },
-      { q: "Which algorithms are included?", a: "Neural Networks, SVMs, Decision Trees, Random Forests, K-Means, Q-Learning, DBSCAN, and more across 22 engines." },
-      { q: "Does it run in the browser?", a: "Yes. It runs entirely in-browser with zero server overhead." },
-      { q: "Can I use my own data?", a: "Yes. Import custom CSV datasets or generate non-linear synthetic 2D datasets." }
-    ]
+      {
+        q: "Do I need to install anything?",
+        a: "No. It runs in your browser."
+      },
+      {
+        q: "Is my uploaded data sent to a server?",
+        a: "No. The calculations happen in your browser."
+      },
+      {
+        q: "Do I need to know maths or coding?",
+        a: "No. You can learn a lot by changing the settings and watching what happens."
+      }
+    ],
+    seoKeywords: "machine learning visualizer, learn machine learning, KNN visualization, ML algorithms interactive",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"></path></svg>"
   },
   {
     id: "project-19",
-    mdFile: "project19.md",
+    slug: "junglans-anonymous-chat",
     name: "Junglans Anonymous Chat",
-    badge: "Anonymous Messenger",
-    category: "productivity",
-    color: "#475569", // Slate Dark
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`,
-    tagline: "Encrypted Anonymous Messaging & Stranger Matching Platform",
-    summary: "Anonymous, encrypted stranger-chat platform with instant matching, interest filter options, karma & badge scoring, and safety moderation controls.",
-    highlights: ["Encrypted Instant Matching", "Interest & Regional Filters", "Automated Safety & Moderation"],
-    isMainProduct: false,
-    metrics: [
-      { label: "MATCH LATENCY", value: "INSTANT" },
-      { label: "PRIVACY", value: "ANONYMOUS" },
-      { label: "MODERATION", value: "AI + SOS PANIC" },
-      { label: "ENCRYPTION", value: "END-TO-END" }
+    category: "leisure",
+    platform: "Telegram bot, 18+",
+    tagline: "Meet someone new on Telegram",
+    summary: "A Telegram bot that matches adults for one-to-one chats without showing their Telegram names, with tools to report, block or leave.",
+    highlights: [
+      "Chat inside Telegram",
+      "Skip, block or report at any time",
+      "Free, with paid plans"
     ],
     features: [
-      { title: "Encrypted Stranger Matching Engine", desc: "Pairs global users anonymously based on language preferences, shared interest tags, and activity status." },
-      { title: "Karma & Badge Gamification", desc: "Earn chat karma points and unlock reputation badges through positive conversation interactions." },
-      { title: "Automated Content Safety & Moderation", desc: "Automated text and image safety filters detect policy violations and enable one-tap blocking." },
-      { title: "SOS Panic Button & Instant Disconnect", desc: "Instantly end conversations and purge session message logs with a single emergency tap." },
-      { title: "Rich Media & Voice Note Exchange", desc: "Share self-destructing photos, voice snippets, stickers, and text messages securely." },
-      { title: "Zero Data Retention Guarantee", desc: "All chat messages and media files are purged automatically upon conversation termination." }
+      {
+        title: "Matching",
+        desc: "Ask for a partner, and set preferences such as age range and language."
+      },
+      {
+        title: "Text, photos and voice",
+        desc: "Send messages, photos, voice notes and stickers through the bot."
+      },
+      {
+        title: "Leave whenever you like",
+        desc: "Move to the next person or end the chat with one command."
+      },
+      {
+        title: "Safety tools",
+        desc: "Block or report someone, or use the SOS command. Links and phone numbers are filtered."
+      }
     ],
-    promotions: {
-      heroHeadline: "Instant, safe, anonymous global communication with zero digital footprint.",
-      valueProposition: "Junglans Anonymous Chat provides a secure platform for spontaneous global conversations while maintaining absolute privacy and safety.",
-      keyBenefits: [
-        "100% anonymous matching without personal data exposure.",
-        "Automated content moderation and safety panic button.",
-        "Zero message retention after session disconnects."
-      ]
-    },
-    seoKeywords: "anonymous chat app, encrypted stranger chat, private messaging no data retention, anonymous messenger, stranger chat platform",
     howItWorks: [
-      { step: "Match instantly with encrypted profiles.", desc: "Users are paired anonymously based on language preferences, shared interests, and activity status." },
-      { step: "Chat with karma, badges, and safety controls.", desc: "Earn karma, unlock badges, and rely on automated moderation plus an SOS panic button." },
-      { step: "Disconnect with zero retention.", desc: "All messages and media are purged automatically when conversations terminate." }
+      {
+        step: "Set up a profile",
+        desc: "Confirm that you’re 18 or over and add your interests."
+      },
+      {
+        step: "Find a partner",
+        desc: "Send the find command and wait for a match."
+      },
+      {
+        step: "Chat or move on",
+        desc: "Keep talking, skip or stop."
+      }
     ],
-    useCases: [
-      { title: "Anonymous Communities", desc: "Hold spontaneous global conversations with zero personal data exposure." },
-      { title: "Safe Stranger Chat", desc: "Rely on automated content moderation and one-tap blocking for safer interactions." },
-      { title: "Zero-Footprint Messaging", desc: "Use self-destructing photos and session purging for absolute privacy." }
-    ],
+    note: "When nobody is available, an automated chatbot may reply instead of a real person. Chats pass through Telegram and our server, so they aren’t end-to-end encrypted. Don’t share personal details.",
     faq: [
-      { q: "What is Junglans Anonymous Chat?", a: "It is an anonymous, encrypted stranger-chat platform with instant matching, interest filters, karma and badge scoring, and safety moderation." },
-      { q: "Is it really anonymous?", a: "Yes. Users are paired without personal data exposure and all chat data is purged upon session termination." },
-      { q: "How does safety moderation work?", a: "Automated text and image safety filters detect policy violations and enable one-tap blocking plus an SOS panic button." },
-      { q: "Is anything retained?", a: "No. There is a zero data retention guarantee — messages and media are purged automatically when conversations end." }
-    ]
+      {
+        q: "Am I always talking to a real person?",
+        a: "No. When there aren’t enough people online, an automated chatbot can reply until a real match is found."
+      },
+      {
+        q: "Is it completely anonymous?",
+        a: "Your chat partner doesn’t see your Telegram name, but the service keeps the profile details you enter."
+      },
+      {
+        q: "What does it cost?",
+        a: "There’s a free plan with a daily limit on skips. Paid plans remove the limit and add extras."
+      }
+    ],
+    seoKeywords: "Telegram chat bot, anonymous chat Telegram, stranger chat bot",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"></path></svg>"
   },
   {
     id: "project-20",
-    mdFile: "project20.md",
+    slug: "pollachi-express",
+    seoTitle: "Pollachi Express: Food Ordering and Delivery App",
     name: "Pollachi Express",
-    badge: "Food Ordering & Delivery",
     category: "finance",
-    color: "#EA580C", // Orange Spice
-    iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"></path><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>`,
-    tagline: "Real-Time Food Ordering & Delivery Dispatch Platform",
-    summary: "Complete real-time food ordering and logistics platform connecting Customers, Restaurant Admins, and Delivery Riders with live WebSocket order tracking.",
-    highlights: ["3-Role Unified Ecosystem", "Live WebSocket Order Tracking", "Automated Dispatch & Push Alerts"],
-    isMainProduct: false,
-    metrics: [
-      { label: "TRACKING LATENCY", value: "REAL-TIME" },
-      { label: "ROLES", value: "CUSTOMER / ADMIN / RIDER" },
-      { label: "NOTIFICATIONS", value: "INSTANT PUSH" },
-      { label: "ENCRYPTION", value: "FIELD-LEVEL" }
+    platform: "Mobile app with admin and rider views",
+    tagline: "Food ordering and delivery for a local business",
+    summary: "A food ordering system designed for Pollachi, with one app for customers, the business and delivery riders.",
+    highlights: [
+      "Views for customers, staff and riders",
+      "Live order updates",
+      "Discounts and reviews"
     ],
     features: [
-      { title: "3-Role Unified Ecosystem", desc: "Tailored interfaces for Customers (menu & ordering), Admins (kitchen & menu management), and Riders (dispatch & routes)." },
-      { title: "Live Real-Time Order & Rider Tracking", desc: "Bi-directional WebSocket streaming provides live order status updates and real-time delivery rider tracking." },
-      { title: "Smart Order Dispatch Engine", desc: "Assigns incoming orders automatically to nearby delivery riders based on proximity and active order load." },
-      { title: "Automated Push Notifications", desc: "Instant foreground and background notifications for order confirmation, kitchen prep, and arrival." },
-      { title: "Menu & Inventory Management", desc: "Allows restaurant owners to manage food categories, item availability, add-ons, and pricing live." },
-      { title: "Encrypted Digital Checkout & Cart", desc: "Persisted cart experience with encrypted checkout session management and instant order receipts." }
+      {
+        title: "Ordering",
+        desc: "Customers browse the menu, save favourites and place an order."
+      },
+      {
+        title: "Live updates",
+        desc: "The order status changes on screen as the business and rider update it."
+      },
+      {
+        title: "Order management",
+        desc: "Staff confirm orders, manage stock and assign riders."
+      },
+      {
+        title: "Rider view",
+        desc: "Riders see the deliveries assigned to them and update each one."
+      },
+      {
+        title: "Offers and fees",
+        desc: "Set discounts, delivery fees and platform fees. The server works out the final price."
+      }
     ],
-    promotions: {
-      heroHeadline: "Complete end-to-end real-time food ordering and delivery logistics platform.",
-      valueProposition: "Pollachi Express delivers a modern hyper-local food delivery ecosystem connecting restaurants, customers, and fleet riders with real-time tracking.",
-      keyBenefits: [
-        "Real-time GPS tracking for customer peace of mind.",
-        "Automated rider dispatch reduces delivery wait times.",
-        "Complete administrative control over menus, orders, and sales."
-      ]
-    },
-    seoKeywords: "food delivery platform, restaurant ordering app, real time delivery tracking, food delivery dispatch software, hyperlocal delivery ecosystem",
     howItWorks: [
-      { step: "Customers place orders on the menu app.", desc: "A persisted cart with encrypted checkout gives instant order confirmations." },
-      { step: "Admins manage menus; the dispatch engine assigns riders.", desc: "Orders are routed automatically to nearby riders based on proximity and load." },
-      { step: "Everyone tracks delivery in real time.", desc: "Bi-directional WebSocket streaming provides live order status and rider tracking with push alerts." }
+      {
+        step: "A customer orders",
+        desc: "The business sees it straight away."
+      },
+      {
+        step: "Staff prepare it",
+        desc: "They confirm the order and assign a rider."
+      },
+      {
+        step: "The rider delivers",
+        desc: "The customer gets updates until it arrives."
+      }
     ],
-    useCases: [
-      { title: "Local Restaurants", desc: "Manage menus, availability, add-ons, and pricing live while accepting digital orders." },
-      { title: "Delivery Fleets", desc: "Automate rider dispatch and reduce wait times with smart proximity assignment." },
-      { title: "Hyper-Local Ordering", desc: "Connect customers, admins, and riders in one real-time food ordering ecosystem." }
-    ],
+    note: "It was designed for a single town. We can adapt the menu, branding, fees and languages for another business.",
     faq: [
-      { q: "What is Pollachi Express?", a: "It is a complete real-time food ordering and logistics platform connecting Customers, Restaurant Admins, and Delivery Riders with live WebSocket tracking." },
-      { q: "Who are the three roles?", a: "Customers order from menus, Admins manage kitchens and menus, and Riders receive dispatched orders and routes." },
-      { q: "How does rider dispatch work?", a: "A smart dispatch engine assigns incoming orders to nearby riders based on proximity and active order load." },
-      { q: "Is tracking real time?", a: "Yes. Bi-directional WebSocket streaming provides live order status updates and real-time delivery rider tracking." }
-    ]
+      {
+        q: "Can we have a version for our restaurant?",
+        a: "Yes. Tell us about your menu, delivery area and current ordering process, and we’ll discuss what to change."
+      },
+      {
+        q: "Does it work on Android and iPhone?",
+        a: "It’s built from one codebase that supports both."
+      },
+      {
+        q: "Can customers pay online?",
+        a: "Payment options depend on the business. We’d agree the right method with you as part of the setup."
+      }
+    ],
+    seoKeywords: "food delivery app development, restaurant ordering app, Pollachi food delivery",
+    iconSvg: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 3h15v13H1z\"></path><path d=\"M16 8h4l3 3v5h-7V8z\"></path><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"></circle><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"></circle></svg>"
   }
 ];
